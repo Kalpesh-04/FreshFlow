@@ -19,7 +19,6 @@ import {
 import PublicHeader from '../components/PublicHeader';
 import PublicFooter from '../components/PublicFooter';
 import SeoHead from '../components/SeoHead';
-import AnimatedCounter from '../components/AnimatedCounter';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -448,37 +447,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 7. ANIMATED STATISTICS SECTION */}
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-forest-50 via-white to-emerald-50 p-10 shadow-sm sm:p-14">
-            <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">Platform Impact</p>
-              <h2 className="mt-2 text-2xl font-extrabold text-gray-900 sm:text-3xl">
-                Built for Measurable Sustainability
-              </h2>
-            </div>
-
-            <div className="mt-10 grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                { end: 3950, suffix: ' kg', label: 'Active Cold-Chain Stock Monitored' },
-                { end: 6, suffix: ' Roles', label: 'Connected Supply-Chain Stakeholders' },
-                { end: 14, suffix: '+ Tables', label: 'Normalized MySQL Schema' },
-                { end: 40, suffix: '%', label: 'Target Wastage Reduction Potential' },
-              ].map((stat) => (
-                <div key={stat.label} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
-                  <div className="text-4xl font-extrabold text-forest-800">
-                    <AnimatedCounter end={stat.end} suffix={stat.suffix} />
-                  </div>
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. CALL TO ACTION SECTION */}
+      {/* 7. CALL TO ACTION SECTION */}
       <section className="bg-gray-50 py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <motion.div

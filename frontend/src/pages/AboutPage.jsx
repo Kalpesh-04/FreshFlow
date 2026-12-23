@@ -9,7 +9,6 @@ import {
   Store,
   HeartHandshake,
   CheckCircle2,
-  Code2,
   GraduationCap,
   AlertTriangle,
   ShieldCheck,
@@ -61,17 +60,6 @@ export default function AboutPage() {
     'Recovers economic value via structured retailer discount markdowns',
     'Direct, dignified food redistribution pipeline for verified NGOs',
     '8 ready-to-export analytical reports for audit and decision-making',
-  ];
-
-  const techStack = [
-    { name: 'React.js + Vite', layer: 'Frontend' },
-    { name: 'Tailwind CSS', layer: 'UI & Styling' },
-    { name: 'Framer Motion', layer: 'Animations' },
-    { name: 'Chart.js', layer: 'Data Visualization' },
-    { name: 'Node.js + Express', layer: 'REST Backend' },
-    { name: 'MySQL 8 (InnoDB)', layer: 'Relational Database' },
-    { name: 'JWT + bcrypt', layer: 'Security & RBAC' },
-    { name: 'Multer + Validator', layer: 'Uploads & Validation' },
   ];
 
   return (
@@ -218,19 +206,6 @@ export default function AboutPage() {
             </ul>
           </div>
 
-          <div className="card p-8">
-            <h3 className="flex items-center gap-2 text-xl font-bold text-gray-900">
-              <Code2 className="h-5 w-5 text-forest-800" /> Technology Used
-            </h3>
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              {techStack.map((t) => (
-                <div key={t.name} className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
-                  <div className="text-sm font-bold text-forest-900">{t.name}</div>
-                  <div className="text-xs text-gray-500">{t.layer}</div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
