@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Leaf, Lock, Mail, ArrowRight, Info, Truck, Snowflake, Thermometer, Warehouse } from 'lucide-react';
+import { Leaf, Lock, Mail, Eye, EyeOff, ArrowRight, Info, Truck, Snowflake, Thermometer, Warehouse } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { extractErrorMessage } from '../api/client';
@@ -15,6 +15,7 @@ export default function LoginPage() {
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -166,13 +167,22 @@ export default function LoginPage() {
               <div className="freshflow-input-wrap relative">
                 <Lock className="absolute left-4 top-3 h-4 w-4 text-white/60" />
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="freshflow-input pl-10"
+                  className="freshflow-input pl-10 pr-11"
                   placeholder="••••••••"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3 top-2.5 rounded-md p-0.5 text-white/60 transition hover:text-emerald-300 focus:outline-none"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
               </div>
             </div>
             <button type="submit" disabled={submitting} className="freshflow-submit w-full py-3">
