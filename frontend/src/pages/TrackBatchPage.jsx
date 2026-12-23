@@ -1,21 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import QRCode from 'qrcode';
-import { Line } from 'react-chartjs-2';
 import {
   CheckCircle2,
-  Clock,
   Copy,
   Download,
   Leaf,
-  MapPin,
   Printer,
-  ScanLine,
   ShieldCheck,
-  Sparkles,
   Thermometer,
   TriangleAlert,
-  Truck,
   Warehouse,
   Wifi,
 } from 'lucide-react';
@@ -62,7 +56,7 @@ export default function TrackBatchPage() {
     };
   }, [batchCode]);
 
-  // Public read-only live WebSocket subscription for temperature updates
+  // Public read-only live WebSocket subscription for current temperature updates
   useEffect(() => {
     if (!batch?.batch_code) return undefined;
     let ws;
@@ -80,7 +74,6 @@ export default function TrackBatchPage() {
             const reading = msg.data;
             setBatch((prev) => {
               if (!prev) return prev;
-              const nextHistory = [...(prev.temperature_history || []), reading].slice(-30);
               const safe =
                 reading.temperature_c >= prev.required_min_temp_c &&
                 reading.temperature_c <= prev.required_max_temp_c;
@@ -89,13 +82,6 @@ export default function TrackBatchPage() {
                 current_temp_c: reading.temperature_c,
                 temperature_safe: safe,
                 temperature_status: safe ? 'Within safe range' : 'Temperature review required',
-                temperature_history: nextHistory,
-                temperature_summary: {
-                  ...prev.temperature_summary,
-                  total_readings: (prev.temperature_summary?.total_readings || 0) + 1,
-                  violation_count:
-                    (prev.temperature_summary?.violation_count || 0) + (reading.is_violation ? 1 : 0),
-                },
               };
             });
           }
@@ -135,49 +121,12 @@ export default function TrackBatchPage() {
   };
 
   const expired = batch?.status === 'expired';
-  const latestScan = batch?.ai_scans?.[0] || null;
-  const tempHistory = batch?.temperature_history || [];
-  const rec = batch?.ai_recommendation;
-
-  const chartData = {
-    labels: tempHistory.map((l) =>
-      new Date(l.recorded_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    ),
-    datasets: [
-      {
-        label: 'Observed Temp (°C)',
-        data: tempHistory.map((l) => Number(l.temperature_c)),
-        borderColor: '#047857',
-        backgroundColor: 'rgba(16, 185, 129, 0.12)',
-        pointBackgroundColor: tempHistory.map((l) => (l.is_violation ? '#ef4444' : '#10b981')),
-        pointRadius: 4,
-        tension: 0.35,
-        fill: true,
-      },
-      {
-        label: 'Max Safe Limit (°C)',
-        data: tempHistory.map(() => Number(batch?.required_max_temp_c ?? 8)),
-        borderColor: '#f97316',
-        borderDash: [5, 5],
-        pointRadius: 0,
-        fill: false,
-      },
-      {
-        label: 'Min Safe Limit (°C)',
-        data: tempHistory.map(() => Number(batch?.required_min_temp_c ?? 0)),
-        borderColor: '#0284c7',
-        borderDash: [5, 5],
-        pointRadius: 0,
-        fill: false,
-      },
-    ],
-  };
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">
       <SeoHead
         title={batch ? `${batch.product_name} QR Passport` : 'Batch Traceability Passport'}
-        description="Public FreshFlow cold-chain batch traceability passport with origin, temperature history, AI quality scan, and journey timeline."
+        description="Public FreshFlow cold-chain batch traceability passport."
       />
       <PublicHeader />
 
@@ -223,7 +172,7 @@ export default function TrackBatchPage() {
                 </p>
               </div>
 
-              {/* Top Summary + QR Panel */}
+              {/* Summary + QR Panel */}
               <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_290px]">
                 <section className="card p-6 sm:p-7 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
@@ -236,10 +185,9 @@ export default function TrackBatchPage() {
                         />
                       )}
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-gray-500">Origin Partner</p>
-                        <p className="font-bold text-gray-900">{batch.origin_name}</p>
-                        <p className="flex items-center gap-1 text-xs text-gray-500">
-                          <MapPin className="h-3.5 w-3.5" /> {batch.origin_region}
+                        <p className="text-xs font-bold uppercase tracking-wider text-gray-500">Product Category</p>
+                        <p className="mt-0.5 font-bold capitalize text-gray-900">
+                          {batch.product_category?.replace(/_/g, ' ')}
                         </p>
                       </div>
                     </div>
@@ -318,18 +266,12 @@ export default function TrackBatchPage() {
                     </span>
                   </div>
 
-                  {/* Smart AI Recommendation */}
-                  {rec && (
-                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800">
-                        <Sparkles className="h-4 w-4" /> AI Handling Recommendation
-                      </div>
-                      <p className="mt-1 text-base font-extrabold text-gray-900">{rec.headline}</p>
-                      {rec.gujarati_hint && (
-                        <p className="mt-0.5 text-sm font-medium text-emerald-900">{rec.gujarati_hint}</p>
-                      )}
-                    </div>
-                  )}
+                  <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-xs text-emerald-900">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <p>
+                      This passport shares only safe traceability details. Private supplier, contact, quantity, and commercial details are protected.
+                    </p>
+                  </div>
                 </section>
 
                 {/* QR Download Card */}
@@ -355,162 +297,6 @@ export default function TrackBatchPage() {
                     </button>
                   </div>
                 </aside>
-              </div>
-
-              {/* 5-Stage Journey Timeline */}
-              <section className="card mt-6 p-6">
-                <h2 className="text-lg font-bold text-gray-900">Farm-to-Table Journey</h2>
-                <div className="mt-5 grid gap-4 md:grid-cols-5">
-                  {(batch.journey_stages || []).map((stage, idx) => (
-                    <div
-                      key={stage.key}
-                      className={`rounded-xl border p-4 ${
-                        stage.completed
-                          ? 'border-emerald-200 bg-emerald-50/50'
-                          : 'border-gray-200 bg-gray-50/60'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-extrabold text-gray-400">STEP {idx + 1}</span>
-                        {stage.completed ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                        ) : (
-                          <Clock className="h-4 w-4 text-gray-400" />
-                        )}
-                      </div>
-                      <p className="mt-2 text-sm font-bold text-gray-900">{stage.label}</p>
-                      <p className="mt-1 text-xs text-gray-600">{stage.detail}</p>
-                      {stage.timestamp && (
-                        <p className="mt-2 text-[10px] text-gray-400">
-                          {new Date(stage.timestamp).toLocaleDateString()}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              {/* Cold-Chain Temperature History Chart */}
-              <section className="card mt-6 p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="flex items-center gap-2 text-lg font-bold text-gray-900">
-                      <Thermometer className="h-5 w-5 text-emerald-700" /> Cold-Chain Temperature History
-                    </h2>
-                    <p className="text-xs text-gray-500">
-                      {batch.temperature_summary?.total_readings || 0} reading(s) recorded •{' '}
-                      {batch.temperature_summary?.violation_count || 0} violation(s)
-                      {batch.temperature_summary?.avg_temp_c !== null &&
-                        ` • Avg ${batch.temperature_summary.avg_temp_c}°C`}
-                    </p>
-                  </div>
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${
-                      batch.temperature_summary?.violation_count > 0
-                        ? 'bg-red-100 text-red-700'
-                        : 'bg-emerald-100 text-emerald-700'
-                    }`}
-                  >
-                    {batch.temperature_status}
-                  </span>
-                </div>
-                {tempHistory.length === 0 ? (
-                  <p className="mt-6 text-center text-sm text-gray-400">
-                    No temperature sensor readings logged for this batch yet.
-                  </p>
-                ) : (
-                  <div className="mt-5 h-[260px]">
-                    <Line
-                      data={chartData}
-                      options={{
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: 'top' } },
-                      }}
-                    />
-                  </div>
-                )}
-              </section>
-
-              {/* Transport & Latest AI Scan Grid */}
-              <div className="mt-6 grid gap-6 md:grid-cols-2">
-                <section className="card p-6">
-                  <h2 className="flex items-center gap-2 text-base font-bold text-gray-900">
-                    <Truck className="h-5 w-5 text-forest-700" /> Transport History
-                  </h2>
-                  {(batch.transport_timeline || []).length === 0 ? (
-                    <p className="mt-4 text-sm text-gray-400">No transport orders recorded yet.</p>
-                  ) : (
-                    <div className="mt-4 space-y-3">
-                      {batch.transport_timeline.map((t) => (
-                        <div key={t.order_code} className="rounded-xl border border-gray-200 p-3.5 text-sm">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-gray-900">{t.order_code}</span>
-                            <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[11px] font-bold uppercase text-gray-700">
-                              {t.status?.replace(/_/g, ' ')}
-                            </span>
-                          </div>
-                          <p className="mt-1 text-xs text-gray-600">
-                            {t.origin} → {t.destination}
-                          </p>
-                          <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-gray-500">
-                            {t.current_temp_c !== null && <span>Temp: {t.current_temp_c}°C</span>}
-                            {Number(t.delay_hours) > 0 && (
-                              <span className="font-semibold text-amber-700">Delay: +{t.delay_hours}h</span>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </section>
-
-                <section className="card p-6">
-                  <h2 className="flex items-center gap-2 text-base font-bold text-gray-900">
-                    <ScanLine className="h-5 w-5 text-emerald-700" /> Latest AI Quality Scan
-                  </h2>
-                  {latestScan ? (
-                    <div className="mt-4 flex gap-4">
-                      {latestScan.image_url && (
-                        <img
-                          src={latestScan.image_url}
-                          alt={latestScan.produce_name}
-                          className="h-24 w-24 shrink-0 rounded-xl object-cover border border-gray-200"
-                        />
-                      )}
-                      <div className="text-sm">
-                        <p className="font-bold text-gray-900">
-                          {latestScan.grade} — {Math.round(latestScan.freshness_score)}% Fresh
-                        </p>
-                        <p className="mt-1 text-xs text-gray-600">{latestScan.defect_classification}</p>
-                        <p className="mt-2 text-xs text-gray-500">
-                          Shelf life est: <strong>{latestScan.estimated_shelf_life_days} day(s)</strong> • Engine:{' '}
-                          {latestScan.ai_engine}
-                        </p>
-                        <p className="mt-1 text-[11px] text-gray-400">
-                          Scanned {new Date(latestScan.created_at).toLocaleString()}
-                        </p>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="mt-4 rounded-xl border border-dashed border-gray-200 bg-gray-50 p-4 text-sm text-gray-500">
-                      <p>No AI camera scan linked to this batch yet.</p>
-                      <Link
-                        to={`/scan?batch=${encodeURIComponent(batch.batch_code)}`}
-                        className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline no-print"
-                      >
-                        <ScanLine className="h-3.5 w-3.5" /> Scan this batch now
-                      </Link>
-                    </div>
-                  )}
-                </section>
-              </div>
-
-              <div className="mt-6 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-xs text-emerald-900">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                <p>
-                  This public traceability passport verifies food origin, cold-chain temperature logs, and quality status while protecting private contact details and commercial pricing.
-                </p>
               </div>
             </>
           )}
