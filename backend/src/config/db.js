@@ -16,6 +16,9 @@ function getPool() {
       queueLimit: 0,
       decimalNumbers: true,
       timezone: 'Z',
+      // Railway's public MySQL endpoint uses caching_sha2_password.
+      // Allow mysql2 to retrieve the RSA public key during authentication.
+      allowPublicKeyRetrieval: true,
     });
   }
   return pool;
