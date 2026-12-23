@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, PlusCircle, Eye, Thermometer, Truck } from 'lucide-react';
+import { Search, PlusCircle, Eye, Thermometer, Truck, QrCode } from 'lucide-react';
 import api, { extractErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import StatusBadge, { RiskBadge, ActionBadge, formatLabel } from '../components/StatusBadge';
@@ -159,9 +159,14 @@ export default function ProductListPage() {
                       <ActionBadge action={b.recommended_action} />
                     </td>
                     <td className="table-td text-right">
-                      <button onClick={() => openDetail(b.id)} className="btn-secondary px-2.5 py-1.5 text-xs">
-                        <Eye className="h-3.5 w-3.5" /> View
-                      </button>
+                      <div className="flex justify-end gap-2">
+                        <button onClick={() => openDetail(b.id)} className="btn-secondary px-2.5 py-1.5 text-xs">
+                          <Eye className="h-3.5 w-3.5" /> View
+                        </button>
+                        <Link to={`/track/${encodeURIComponent(b.batch_code)}`} target="_blank" rel="noreferrer" className="btn-secondary px-2.5 py-1.5 text-xs" title="Open public QR passport">
+                          <QrCode className="h-3.5 w-3.5" /> QR
+                        </Link>
+                      </div>
                     </td>
                   </tr>
                 ))}

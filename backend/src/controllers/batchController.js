@@ -140,6 +140,43 @@ const getBatchById = asyncHandler(async (req, res) => {
   });
 });
 
+const getPublicBatchByCode = asyncHandler(async (req, res) => {
+  const code = String(req.params.batchCode || '').trim();
+  if (!code || code.length > 64) throw new AppError('Invalid batch code', 400);
+
+  const rows = await db.query(
+    `SELECT b.batch_code, b.harvest_date, b.expiry_date, b.current_temp_c,
+       b.required_min_temp_c, b.required_max_temp_c, b.warehouse_status,
+       b.batch_status, b.risk_level, p.name AS product_name, p.category AS product_category
+     FROM product_batches b JOIN products p ON p.id = b.product_id
+     WHERE b.batch_code = ? LIMIT 1`,
+    [code]
+  );
+  if (!rows.length) throw new AppError('Batch not found', 404);
+
+  const batch = rows[0];
+  const currentTemp = Number(batch.current_temp_c);
+  const minTemp = Number(batch.required_min_temp_c);
+  const maxTemp = Number(batch.required_max_temp_c);
+  const temperatureSafe = Number.isFinite(currentTemp) && currentTemp >= minTemp && currentTemp <= maxTemp;
+  const expired = new Date(batch.expiry_date) < new Date();
+
+  res.json({
+    success: true,
+    data: {
+      batch_code: batch.batch_code,
+      product_name: batch.product_name,
+      product_category: batch.product_category,
+      harvest_date: batch.harvest_date,
+      expiry_date: batch.expiry_date,
+      status: expired ? 'expired' : batch.batch_status,
+      risk_level: batch.risk_level,
+      temperature_safe: temperatureSafe,
+      temperature_status: temperatureSafe ? 'Within safe range' : 'Temperature review required',
+    },
+  });
+});
+
 const createBatch = asyncHandler(async (req, res) => {
   const {
     product_id,
@@ -451,4 +488,4 @@ const deleteBatch = asyncHandler(async (req, res) => {
   res.json({ success: true, message: 'Batch deleted successfully' });
 });
 
-module.exports = { listBatches, getBatchById, createBatch, reviewBatch, updateBatchLocation, deleteBatch };
+module.exports = { listBatches, getBatchById, getPublicBatchByCode, createBatch, reviewBatch, updateBatchLocation, deleteBatch };

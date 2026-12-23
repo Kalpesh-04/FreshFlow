@@ -107,6 +107,9 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+// Public QR passport with limited, non-sensitive traceability details.
+app.get('/api/public/track/:batchCode', batchController.getPublicBatchByCode);
+
 // Public & Auth routes
 app.use('/api/auth/login', loginLimiter);
 app.use('/api/auth/register', loginLimiter);

@@ -25,6 +25,7 @@ import ReportsPage from './pages/ReportsPage';
 import AdminUsersPage from './pages/AdminUsersPage';
 import ProfileSettingsPage from './pages/ProfileSettingsPage';
 import ScanPage from './pages/ScanPage';
+import TrackBatchPage from './pages/TrackBatchPage';
 
 function RoleDashboardRedirect() {
   const { user } = useAuth();
@@ -38,6 +39,7 @@ export default function App() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/scan" element={<ScanPage />} />
+      <Route path="/track/:batchCode" element={<TrackBatchPage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
