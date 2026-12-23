@@ -31,6 +31,10 @@
   .scan-preview-panel { position: relative; overflow: hidden; border: 1px solid rgba(34,211,238,.2); border-radius: 1rem; background: radial-gradient(circle, rgba(8,145,178,.2), transparent 58%), #061d2b; padding: 2rem; text-align: center; }
   .scan-crosshair { display: flex; height: 120px; align-items: center; justify-content: center; color: #67e8f9; }
   .scan-line-animation { position: absolute; left: 8%; right: 8%; top: 12%; height: 2px; background: #67e8f9; box-shadow: 0 0 22px 6px rgba(103,232,249,.7); animation: freshflow-scanline 1.1s linear infinite; }
+  .scan-camera-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; background: rgba(1, 10, 18, .78); padding: 1rem; backdrop-filter: blur(10px); }
+  .scan-camera-dialog { width: min(100%, 680px); border: 1px solid rgba(103,232,249,.42); border-radius: 1.25rem; background: linear-gradient(145deg, rgba(10, 42, 56, .98), rgba(3, 20, 32, .98)); padding: 1.25rem; box-shadow: 0 24px 80px rgba(0,0,0,.5), 0 0 50px rgba(34,211,238,.12); }
+  .scan-video-frame { overflow: hidden; border: 1px solid rgba(103,232,249,.35); border-radius: 1rem; background: #020a10; aspect-ratio: 4 / 3; }
+  .scan-video-frame video { height: 100%; width: 100%; object-fit: cover; }
   .scan-metric { border: 1px solid rgba(148,163,184,.16); border-radius: .65rem; background: rgba(255,255,255,.04); padding: .7rem; }
   .scan-metric span { display: block; color: #94a3b8; font-size: .7rem; } .scan-metric strong { display: block; margin-top: .25rem; color: #a5f3fc; font-size: .9rem; }
   .scan-score { display: flex; align-items: baseline; color: #6ee7b7; } .scan-score span { font-size: 2.5rem; font-weight: 900; line-height: 1; } .scan-score small { font-size: 1rem; font-weight: 800; }

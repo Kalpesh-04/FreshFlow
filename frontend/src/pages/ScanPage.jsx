@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Camera, CheckCircle2, FileImage, Leaf, LoaderCircle, ScanLine, Sparkles, Upload, X } from 'lucide-react';
+import { Camera, FileImage, ScanLine, Sparkles, Upload, X } from 'lucide-react';
 import PublicHeader from '../components/PublicHeader';
 import PublicFooter from '../components/PublicFooter';
 import SeoHead from '../components/SeoHead';
@@ -14,13 +14,61 @@ const DEMO_SAMPLES = [
 
 export default function ScanPage() {
   const inputRef = useRef(null);
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
   const [preview, setPreview] = useState('');
   const [fileName, setFileName] = useState('');
   const [selected, setSelected] = useState(DEMO_SAMPLES[0]);
   const [scanning, setScanning] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const [cameraError, setCameraError] = useState('');
 
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  useEffect(() => () => {
+    if (preview) URL.revokeObjectURL(preview);
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+  }, [preview]);
+
+  const openCamera = async () => {
+    setCameraError('');
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraError('Live camera is not supported in this browser. Please upload an image instead.');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      streamRef.current = stream;
+      setCameraOpen(true);
+      window.setTimeout(() => {
+        if (videoRef.current) videoRef.current.srcObject = stream;
+      }, 0);
+    } catch {
+      setCameraError('Camera permission was denied or the camera is unavailable.');
+    }
+  };
+
+  const closeCamera = () => {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    setCameraOpen(false);
+  };
+
+  const capturePhoto = () => {
+    const video = videoRef.current;
+    if (!video || !video.videoWidth) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const nextPreview = URL.createObjectURL(blob);
+      if (preview) URL.revokeObjectURL(preview);
+      setFileName('Live camera capture');
+      runScan({ ...selected, name: 'Live camera produce capture', grade: 'AI review ready' }, nextPreview);
+      closeCamera();
+    }, 'image/jpeg', .92);
+  };
 
   const runScan = (sample, nextPreview = '') => {
     setSelected(sample);
@@ -81,7 +129,8 @@ export default function ScanPage() {
                     <p className="mt-2 text-sm text-slate-400">Supports PNG, JPG, WEBP up to 25MB · High-resolution macro photos recommended</p>
                     <button type="button" className="mt-5 scan-primary-button"><FileImage className="h-4 w-4" /> Browse Local Files</button>
                     <p className="mt-4 text-xs uppercase tracking-[.25em] text-slate-500">or</p>
-                    <button type="button" onClick={(event) => { event.stopPropagation(); runScan(DEMO_SAMPLES[0]); }} className="mt-3 scan-camera-button"><Camera className="h-4 w-4" /> Launch Live Camera</button>
+                    <button type="button" onClick={(event) => { event.stopPropagation(); openCamera(); }} className="mt-3 scan-camera-button"><Camera className="h-4 w-4" /> Launch Live Camera</button>
+                    {cameraError && <p className="mt-3 text-xs text-rose-300">{cameraError}</p>}
                   </>
                 )}
                 <input ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(event) => handleFile(event.target.files?.[0])} />
@@ -127,12 +176,24 @@ export default function ScanPage() {
                 <div className="mt-5 grid grid-cols-2 gap-4 text-sm"><div><span className="text-slate-400">AI confidence</span><strong className="mt-1 block text-white">99.4%</strong></div><div><span className="text-slate-400">Shelf life remaining</span><strong className="mt-1 block text-white">{selected.shelfLife} days</strong></div><div><span className="text-slate-400">Brix index</span><strong className="mt-1 block text-white">{selected.brix}</strong></div><div><span className="text-slate-400">Carbon offset</span><strong className="mt-1 block text-emerald-300">1,125 kg CO₂</strong></div></div>
                 <div className="mt-5 border-t border-white/10 pt-4 text-sm"><p className="text-slate-400">Surface defect classification:</p><p className="mt-1 font-semibold text-white">{selected.defect}</p><p className="mt-3 text-slate-400">Recommended discount:</p><p className="mt-1 font-semibold text-emerald-300">0% off MSRP</p></div>
               </div>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2"><button type="button" className="scan-primary-button"><CheckCircle2 className="h-4 w-4" /> Save Batch to ERP</button><button type="button" className="scan-secondary-button"><Leaf className="h-4 w-4" /> Auto-list on Rescue Market</button></div>
             </section>
           </div>
         </div>
       </main>
       <PublicFooter />
+
+      {cameraOpen && (
+        <div className="scan-camera-modal" role="dialog" aria-modal="true" aria-label="Live produce camera">
+          <div className="scan-camera-dialog">
+            <div className="flex items-center justify-between gap-4">
+              <div><p className="scan-kicker"><Camera className="h-4 w-4" /> LIVE CAMERA</p><h2 className="mt-1 text-xl font-bold text-white">Capture produce photo</h2></div>
+              <button type="button" onClick={closeCamera} className="rounded-full p-2 text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Close camera"><X className="h-5 w-5" /></button>
+            </div>
+            <div className="scan-video-frame mt-5"><video ref={videoRef} autoPlay playsInline muted /></div>
+            <div className="mt-5 flex justify-center gap-3"><button type="button" onClick={closeCamera} className="scan-camera-button">Cancel</button><button type="button" onClick={capturePhoto} className="scan-primary-button"><Camera className="h-4 w-4" /> Capture Photo</button></div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
