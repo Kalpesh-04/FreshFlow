@@ -84,7 +84,6 @@ export default function PublicFooter() {
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                 <div className="flex flex-col gap-1">
-                  <a href="mailto:support@freshflow.in" className="hover:text-emerald-300 transition">support@freshflow.in</a>
                   <a href="mailto:officialworker28@gmail.com" className="hover:text-emerald-300 transition">officialworker28@gmail.com</a>
                 </div>
               </li>
