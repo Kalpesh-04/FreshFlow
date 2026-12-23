@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { UserPlus, ShieldCheck, Ban } from 'lucide-react';
+import { UserPlus, ShieldCheck, Ban, Trash2 } from 'lucide-react';
 import api, { extractErrorMessage } from '../api/client';
+import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorBanner from '../components/ErrorBanner';
@@ -10,12 +11,15 @@ import { formatLabel } from '../components/StatusBadge';
 const ROLES = ['admin', 'supplier', 'warehouse_manager', 'transporter', 'retailer', 'ngo'];
 
 export default function AdminUsersPage() {
+  const { user: currentUser } = useAuth();
   const toast = useToast();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [createOpen, setCreateOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
   const [form, setForm] = useState({ full_name: '', email: '', password: '', role: 'supplier', phone: '', organization_name: '' });
 
   const load = useCallback(async () => {
@@ -56,6 +60,21 @@ export default function AdminUsersPage() {
       load();
     } catch (err) {
       toast.error(extractErrorMessage(err));
+    }
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await api.delete(`/users/${deleteTarget.id}`);
+      toast.success(`${deleteTarget.full_name} deleted permanently`);
+      setDeleteTarget(null);
+      load();
+    } catch (err) {
+      toast.error(extractErrorMessage(err));
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -128,12 +147,24 @@ export default function AdminUsersPage() {
                       )}
                     </td>
                     <td className="table-td text-right">
-                      <button
-                        onClick={() => toggleActive(u)}
-                        className={u.is_active ? 'btn-danger px-2.5 py-1 text-xs' : 'btn-accent px-2.5 py-1 text-xs'}
-                      >
-                        {u.is_active ? 'Deactivate' : 'Activate'}
-                      </button>
+                      <div className="flex items-center justify-end gap-2">
+                        <button
+                          onClick={() => toggleActive(u)}
+                          disabled={Number(u.id) === Number(currentUser?.id)}
+                          className={u.is_active ? 'btn-danger px-2.5 py-1 text-xs' : 'btn-accent px-2.5 py-1 text-xs'}
+                        >
+                          {u.is_active ? 'Deactivate' : 'Activate'}
+                        </button>
+                        {Number(u.id) !== Number(currentUser?.id) && (
+                          <button
+                            onClick={() => setDeleteTarget(u)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1 text-xs font-medium text-red-600 shadow-sm transition hover:bg-red-50 hover:border-red-300"
+                            title={`Delete ${u.full_name}`}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" /> Delete
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -161,6 +192,30 @@ export default function AdminUsersPage() {
             <button type="submit" className="btn-primary">Create User</button>
           </div>
         </form>
+      </Modal>
+
+      <Modal open={Boolean(deleteTarget)} onClose={() => !deleting && setDeleteTarget(null)} title="Delete User Account" maxWidth="max-w-md">
+        {deleteTarget && (
+          <div className="space-y-4">
+            <p className="text-sm text-gray-600">
+              Are you sure you want to permanently delete{' '}
+              <span className="font-bold text-gray-900">{deleteTarget.full_name}</span>{' '}
+              (<span className="text-gray-700">{deleteTarget.email}</span>)? This action cannot be undone.
+            </p>
+            <div className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
+              Tip: If this user has linked batches or inspection records, deletion will be blocked—use{' '}
+              <strong>Deactivate</strong> instead to preserve audit history.
+            </div>
+            <div className="flex justify-end gap-2">
+              <button type="button" disabled={deleting} onClick={() => setDeleteTarget(null)} className="btn-secondary">
+                Cancel
+              </button>
+              <button type="button" disabled={deleting} onClick={confirmDelete} className="btn-danger">
+                <Trash2 className="h-4 w-4" /> {deleting ? 'Deleting...' : 'Delete Permanently'}
+              </button>
+            </div>
+          </div>
+        )}
       </Modal>
     </div>
   );

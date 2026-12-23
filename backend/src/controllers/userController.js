@@ -137,15 +137,27 @@ const deleteUser = asyncHandler(async (req, res) => {
   if (Number(id) === req.user.id) {
     throw new AppError('You cannot delete your own account', 400);
   }
-  const existing = await db.query('SELECT id FROM users WHERE id = ?', [id]);
+  const existing = await db.query('SELECT id, full_name, email, role FROM users WHERE id = ?', [id]);
   if (!existing.length) throw new AppError('User not found', 404);
 
-  await db.query('DELETE FROM users WHERE id = ?', [id]);
+  try {
+    await db.query('DELETE FROM users WHERE id = ?', [id]);
+  } catch (err) {
+    if (err.code === 'ER_ROW_IS_REFERENCED_2' || err.errno === 1451) {
+      throw new AppError(
+        'Cannot delete this user because they have linked batches, checklists, or records. Please deactivate the account instead.',
+        409
+      );
+    }
+    throw err;
+  }
+
   await logAudit({
     userId: req.user.id,
     action: 'USER_DELETED',
     entityType: 'user',
     entityId: Number(id),
+    details: { email: existing[0].email, role: existing[0].role, full_name: existing[0].full_name },
     ipAddress: req.ip,
   });
 
