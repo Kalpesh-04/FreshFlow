@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   Camera,
   CheckCircle2,
   FileImage,
   History,
-  Link2,
   QrCode,
   ScanLine,
   Sparkles,
@@ -19,13 +18,6 @@ import { useAuth } from '../context/AuthContext';
 import PublicHeader from '../components/PublicHeader';
 import PublicFooter from '../components/PublicFooter';
 import SeoHead from '../components/SeoHead';
-
-const PRIORITY_STYLES = {
-  critical: 'border-red-400/40 bg-red-500/10 text-red-200',
-  high: 'border-amber-400/40 bg-amber-500/10 text-amber-200',
-  medium: 'border-cyan-400/40 bg-cyan-500/10 text-cyan-200',
-  low: 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200',
-};
 
 const QUICK_PRESETS = [
   {
@@ -41,15 +33,6 @@ const QUICK_PRESETS = [
     defect_classification: 'Healthy surface appearance',
     detected_issues: ['No major visible surface defects detected'],
     ai_engine: 'sample_preset',
-    recommendations: [
-      {
-        code: 'normal_sale',
-        title: 'Send to retailer',
-        gujarati_hint: 'આ batch retailerને મોકલવા માટે યોગ્ય છે',
-        detail: 'Preset preview — upload or capture a real photo to run backend AI analysis.',
-        priority: 'low',
-      },
-    ],
     color: 'from-red-400 to-orange-200',
     emoji: '🍎',
   },
@@ -66,15 +49,6 @@ const QUICK_PRESETS = [
     defect_classification: 'Early surface spotting / minor blemish',
     detected_issues: ['Early browning or ripening patches (11.4% area)'],
     ai_engine: 'sample_preset',
-    recommendations: [
-      {
-        code: 'discount_sale',
-        title: 'Apply 20% discount',
-        gujarati_hint: '20% discount આપીને ઝડપથી sale કરો',
-        detail: 'Preset preview — upload a real photo for pixel-level browning and defect scoring.',
-        priority: 'medium',
-      },
-    ],
     color: 'from-yellow-300 to-amber-500',
     emoji: '🍌',
   },
@@ -91,15 +65,6 @@ const QUICK_PRESETS = [
     defect_classification: 'Moderate surface ripening / soft spot risk',
     detected_issues: ['Early browning or ripening patches (15.8% area)'],
     ai_engine: 'sample_preset',
-    recommendations: [
-      {
-        code: 'ngo_donation',
-        title: 'Suitable for NGO donation',
-        gujarati_hint: 'આ batch NGO donation માટે યોગ્ય છે',
-        detail: 'Preset preview — short remaining life makes quick NGO pickup ideal.',
-        priority: 'high',
-      },
-    ],
     color: 'from-red-600 to-yellow-300',
     emoji: '🍅',
   },
@@ -107,7 +72,6 @@ const QUICK_PRESETS = [
 
 export default function ScanPage() {
   const { isAuthenticated } = useAuth();
-  const [searchParams] = useSearchParams();
   const inputRef = useRef(null);
   const videoRef = useRef(null);
   const streamRef = useRef(null);
@@ -115,8 +79,6 @@ export default function ScanPage() {
 
   const [preview, setPreview] = useState('');
   const [fileName, setFileName] = useState('');
-  const [batchCode, setBatchCode] = useState(searchParams.get('batch') || '');
-  const [produceHint, setProduceHint] = useState('');
   const [result, setResult] = useState(QUICK_PRESETS[0]);
   const [scanning, setScanning] = useState(false);
   const [scanError, setScanError] = useState('');
@@ -124,7 +86,6 @@ export default function ScanPage() {
   const [cameraOpen, setCameraOpen] = useState(false);
   const [cameraError, setCameraError] = useState('');
   const [visionModel, setVisionModel] = useState(null);
-  const [modelStatus, setModelStatus] = useState('loading');
   const [recentScans, setRecentScans] = useState([]);
 
   useEffect(() => {
@@ -132,14 +93,9 @@ export default function ScanPage() {
     mobilenet
       .load({ version: 2, alpha: 1.0 })
       .then((model) => {
-        if (active) {
-          setVisionModel(model);
-          setModelStatus('ready');
-        }
+        if (active) setVisionModel(model);
       })
-      .catch(() => {
-        if (active) setModelStatus('offline');
-      });
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -204,8 +160,6 @@ export default function ScanPage() {
 
       const formData = new FormData();
       formData.append('image', file, displayName || 'produce.jpg');
-      if (batchCode.trim()) formData.append('batch_code', batchCode.trim());
-      if (produceHint.trim()) formData.append('produce_name', produceHint.trim());
       if (hint.label) formData.append('vision_label', hint.label);
       if (hint.confidence !== null) formData.append('vision_confidence', String(hint.confidence));
 
@@ -314,43 +268,8 @@ export default function ScanPage() {
                 AI Produce Scanner &amp; Quality Inspector
               </h1>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">
-                Upload or capture a real photo to calculate pixel-level freshness, browning, bruising, shelf life, and instant retailer / discount / NGO recommendations.
+                Upload or capture a real photo to calculate pixel-level freshness, browning, bruising, and estimated shelf life.
               </p>
-            </div>
-            <div className="flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-200">
-              <span className={`h-2 w-2 rounded-full ${modelStatus === 'ready' ? 'bg-emerald-400' : 'bg-amber-300 animate-pulse'}`} />
-              Backend CV v2 Active {modelStatus === 'ready' ? '+ MobileNet TF.js' : ''}
-            </div>
-          </div>
-
-          {/* Optional Batch Linking Row */}
-          <div className="mb-6 grid gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div>
-              <label className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-                <Link2 className="h-3.5 w-3.5" /> Link to Batch Code (Optional)
-              </label>
-              <input
-                type="text"
-                value={batchCode}
-                onChange={(e) => setBatchCode(e.target.value)}
-                placeholder="e.g. FF-20260401-1234"
-                className="w-full rounded-lg border border-white/15 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                Produce Name Hint (Optional)
-              </label>
-              <input
-                type="text"
-                value={produceHint}
-                onChange={(e) => setProduceHint(e.target.value)}
-                placeholder="e.g. Apple, Tomato, Banana"
-                className="w-full rounded-lg border border-white/15 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400"
-              />
-            </div>
-            <div className="flex items-end text-xs text-slate-400">
-              Linking a batch code blends visual AI results with real cold-chain temperature &amp; expiry records and saves the scan to its QR passport.
             </div>
           </div>
 
@@ -560,32 +479,6 @@ export default function ScanPage() {
                       ))}
                     </ul>
                   )}
-                </div>
-              </div>
-
-              {/* Actionable AI Recommendations */}
-              <div className="mt-5">
-                <p className="scan-kicker mb-3">
-                  <Sparkles className="h-3.5 w-3.5" /> AI ACTION RECOMMENDATIONS
-                </p>
-                <div className="space-y-2.5">
-                  {(result.recommendations || []).map((rec, idx) => (
-                    <div
-                      key={`${rec.code}-${idx}`}
-                      className={`rounded-xl border p-3.5 ${PRIORITY_STYLES[rec.priority] || PRIORITY_STYLES.low}`}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-bold text-sm">{rec.title}</span>
-                        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                          {rec.priority}
-                        </span>
-                      </div>
-                      {rec.gujarati_hint && (
-                        <p className="mt-1 text-xs font-medium opacity-95">{rec.gujarati_hint}</p>
-                      )}
-                      <p className="mt-1 text-xs opacity-80">{rec.detail}</p>
-                    </div>
-                  ))}
                 </div>
               </div>
             </section>
