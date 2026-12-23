@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Leaf, Lock, Mail, ArrowRight, Info } from 'lucide-react';
+import { Leaf, Lock, Mail, ArrowRight, Info, Truck, Snowflake, Thermometer, Warehouse } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { extractErrorMessage } from '../api/client';
@@ -67,82 +67,105 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-gradient-to-br from-forest-50 via-white to-emerald-50 px-4 py-12">
+    <div className="freshflow-login flex min-h-screen items-center px-4 py-8 sm:px-8 lg:px-12">
       <SeoHead
         title="Login"
         description="Sign in to your FreshFlow cold-chain account to manage batches, monitor temperatures, predict spoilage risk, and coordinate food redistribution."
       />
-      <div className="mx-auto w-full max-w-xl">
-        {/* Login Card */}
-        <div className="card p-8">
-          <Link to="/" className="mb-6 inline-flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-800 text-emerald-300 shadow">
-              <Leaf className="h-5 w-5" />
+      <div className="freshflow-login-shell mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1fr_0.82fr] lg:gap-16">
+        <section className="freshflow-login-brand relative hidden min-h-[520px] items-center lg:flex">
+          <div className="freshflow-aurora freshflow-aurora-one" />
+          <div className="freshflow-aurora freshflow-aurora-two" />
+          <div className="relative z-10">
+            <Link to="/" className="inline-flex items-center gap-3 text-white">
+              <div className="freshflow-brand-mark"><Leaf className="h-9 w-9" /></div>
+              <span className="text-5xl font-extrabold tracking-tight">Fresh<span className="text-emerald-400">Flow</span></span>
+            </Link>
+            <div className="mt-5 h-1 w-16 rounded-full bg-emerald-400" />
+            <p className="mt-6 text-3xl font-light tracking-wide text-white/90">Keep it fresh, all the way</p>
+            <div className="freshflow-chain mt-24">
+              <div className="freshflow-chain-line" />
+              <div className="freshflow-chain-node"><Leaf /></div>
+              <div className="freshflow-chain-node"><Truck /></div>
+              <div className="freshflow-chain-node"><Thermometer /></div>
+              <div className="freshflow-chain-node"><Warehouse /></div>
+              <div className="freshflow-chain-node"><Snowflake /></div>
             </div>
+          </div>
+        </section>
+
+        <div className="freshflow-login-card p-7 sm:p-9">
+          <Link to="/" className="mb-7 flex items-center gap-3 lg:hidden">
+            <div className="freshflow-brand-mark h-11 w-11"><Leaf className="h-6 w-6" /></div>
             <div>
-              <div className="text-lg font-extrabold text-forest-900">FreshFlow</div>
-              <div className="text-[11px] font-medium text-emerald-700">Cold-Chain Management Portal</div>
+              <div className="text-xl font-extrabold text-white">Fresh<span className="text-emerald-400">Flow</span></div>
+              <div className="text-[11px] font-medium tracking-wide text-emerald-300">Cold-Chain Management SaaS</div>
             </div>
           </Link>
 
-          <h2 className="text-2xl font-bold text-gray-900">Sign in to your account</h2>
-          <p className="mt-1 text-sm text-gray-500">Monitor produce freshness, risks, and redistribution workflows.</p>
+          <div className="mb-6 hidden text-center lg:block">
+            <Leaf className="mx-auto mb-2 h-10 w-10 text-emerald-400" />
+            <div className="text-xl font-extrabold text-white">Fresh<span className="text-emerald-400">Flow</span></div>
+            <div className="mt-1 text-[10px] uppercase tracking-[0.28em] text-white/60">Cold-Chain Management SaaS</div>
+          </div>
+
+          <h2 className="text-3xl font-bold text-white">Sign in</h2>
+          <p className="mt-1 text-sm text-white/70">Access your FreshFlow workspace</p>
 
           {redirectReason && !error && (
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-medium text-amber-900">
-              <Info className="h-4 w-4 shrink-0 text-amber-600" />
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-amber-300/30 bg-amber-400/10 px-4 py-2.5 text-sm font-medium text-amber-200">
+              <Info className="h-4 w-4 shrink-0 text-amber-300" />
               <span>{redirectReason}</span>
             </div>
           )}
 
           {error && (
-            <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+            <div className="mt-4 rounded-lg border border-red-300/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
             <div>
-              <label className="label">Email Address</label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+              <label className="freshflow-label">Email Address</label>
+              <div className="freshflow-input-wrap relative">
+                <Mail className="absolute left-4 top-3 h-4 w-4 text-white/60" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="input-field pl-9"
+                  className="freshflow-input pl-10"
                   placeholder="you@freshflow.in"
                 />
               </div>
             </div>
             <div>
-              <label className="label">Password</label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+              <label className="freshflow-label">Password</label>
+              <div className="freshflow-input-wrap relative">
+                <Lock className="absolute left-4 top-3 h-4 w-4 text-white/60" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="input-field pl-9"
+                  className="freshflow-input pl-10"
                   placeholder="••••••••"
                 />
               </div>
             </div>
-            <button type="submit" disabled={submitting} className="btn-primary w-full py-2.5">
+            <button type="submit" disabled={submitting} className="freshflow-submit w-full py-3">
               {submitting ? 'Signing in...' : 'Sign In'} <ArrowRight className="h-4 w-4" />
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-gray-600">
+          <p className="mt-6 text-center text-sm text-white/70">
             New to FreshFlow?{' '}
-            <Link to="/register" className="font-semibold text-forest-800 hover:underline">
+            <Link to="/register" className="font-semibold text-emerald-300 hover:text-emerald-200 hover:underline">
               Create an account
             </Link>
           </p>
         </div>
-
       </div>
     </div>
   );
