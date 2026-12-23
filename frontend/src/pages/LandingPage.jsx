@@ -19,6 +19,7 @@ import {
 import PublicHeader from '../components/PublicHeader';
 import PublicFooter from '../components/PublicFooter';
 import SeoHead from '../components/SeoHead';
+import AnimatedBackdrop from '../components/AnimatedBackdrop';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -130,9 +131,10 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-forest-950/92 via-forest-950/75 to-emerald-950/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-forest-950/40" />
 
-        {/* Subtle Animated Ambient Shapes */}
+        {/* Subtle Animated Ambient Shapes + Cold-Chain Grid & Particles */}
         <div className="pointer-events-none absolute -left-24 top-28 h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl animate-float-slow" />
         <div className="pointer-events-none absolute -right-16 bottom-20 h-96 w-96 rounded-full bg-teal-300/15 blur-3xl animate-float-slower" />
+        <AnimatedBackdrop variant="hero" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <motion.div
@@ -201,8 +203,9 @@ export default function LandingPage() {
       </section>
 
       {/* 3. HOW FRESHFLOW WORKS */}
-      <section id="how-it-works" className="scroll-mt-20 py-20 sm:py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="how-it-works" className="relative scroll-mt-20 overflow-hidden bg-white py-20 sm:py-24">
+        <AnimatedBackdrop variant="light" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center">
             <span className="inline-block rounded-full bg-forest-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-forest-800">
               End-to-End Workflow
@@ -249,8 +252,9 @@ export default function LandingPage() {
       </section>
 
       {/* 4. FEATURES SECTION WITH IMAGES */}
-      <section id="features" className="scroll-mt-20 bg-gray-50 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="features" className="relative scroll-mt-20 overflow-hidden bg-gray-50 py-20 sm:py-24">
+        <AnimatedBackdrop variant="soft" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center">
             <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
               Platform Capabilities
@@ -329,8 +333,9 @@ export default function LandingPage() {
       </section>
 
       {/* 5. SPOILAGE PREDICTION SECTION */}
-      <section id="spoilage-section" className="scroll-mt-20 py-20 sm:py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="spoilage-section" className="relative scroll-mt-20 overflow-hidden bg-white py-20 sm:py-24">
+        <AnimatedBackdrop variant="light" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-orange-800">

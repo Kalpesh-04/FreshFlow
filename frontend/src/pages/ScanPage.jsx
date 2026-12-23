@@ -18,6 +18,7 @@ import { useAuth } from '../context/AuthContext';
 import PublicHeader from '../components/PublicHeader';
 import PublicFooter from '../components/PublicFooter';
 import SeoHead from '../components/SeoHead';
+import AnimatedBackdrop from '../components/AnimatedBackdrop';
 
 const QUICK_PRESETS = [
   {
@@ -257,8 +258,9 @@ export default function ScanPage() {
       />
       <PublicHeader />
 
-      <main className="scan-page-bg px-4 pb-20 pt-28 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
+      <main className="scan-page-bg relative overflow-hidden px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+        <AnimatedBackdrop variant="dark" />
+        <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
             <div>
               <p className="scan-kicker">

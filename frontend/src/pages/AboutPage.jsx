@@ -19,6 +19,7 @@ import {
 import PublicHeader from '../components/PublicHeader';
 import PublicFooter from '../components/PublicFooter';
 import SeoHead from '../components/SeoHead';
+import AnimatedBackdrop from '../components/AnimatedBackdrop';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -72,7 +73,8 @@ export default function AboutPage() {
 
       {/* Page Hero */}
       <section className="relative mt-16 overflow-hidden bg-gradient-to-br from-forest-950 via-forest-900 to-emerald-800 py-20 text-white sm:mt-[72px] sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <AnimatedBackdrop variant="dark" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
             <span className="inline-block rounded-full bg-emerald-400/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-200 ring-1 ring-inset ring-emerald-300/30">
               About FreshFlow
@@ -89,8 +91,9 @@ export default function AboutPage() {
       </section>
 
       {/* What is FreshFlow + Problem */}
-      <section className="py-20">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+      <section className="relative overflow-hidden py-20">
+        <AnimatedBackdrop variant="light" />
+        <div className="relative z-10 mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
             <h2 className="text-3xl font-extrabold text-gray-900">What is FreshFlow?</h2>
             <p className="mt-4 text-sm leading-relaxed text-gray-600 sm:text-base">
@@ -132,8 +135,9 @@ export default function AboutPage() {
       </section>
 
       {/* Vision & Mission */}
-      <section className="bg-forest-50 py-16">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+      <section className="relative overflow-hidden bg-forest-50 py-16">
+        <AnimatedBackdrop variant="soft" />
+        <div className="relative z-10 mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="card p-8">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-forest-800 text-emerald-300">
               <Eye className="h-6 w-6" />
@@ -159,8 +163,9 @@ export default function AboutPage() {
       </section>
 
       {/* How It Helps Every Stakeholder */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden py-20">
+        <AnimatedBackdrop variant="light" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-extrabold text-gray-900">Who FreshFlow Helps</h2>
             <p className="mx-auto mt-2 max-w-2xl text-gray-600">

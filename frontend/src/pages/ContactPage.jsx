@@ -17,6 +17,7 @@ import {
 import PublicHeader from '../components/PublicHeader';
 import PublicFooter from '../components/PublicFooter';
 import SeoHead from '../components/SeoHead';
+import AnimatedBackdrop from '../components/AnimatedBackdrop';
 import api, { extractErrorMessage } from '../api/client';
 
 const OFFICE_MAPS_URL =
@@ -87,8 +88,9 @@ export default function ContactPage() {
       <PublicHeader />
 
       {/* Header Banner */}
-      <section className="mt-16 bg-gradient-to-br from-forest-950 via-forest-900 to-emerald-800 py-16 text-white sm:mt-[72px] sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative mt-16 overflow-hidden bg-gradient-to-br from-forest-950 via-forest-900 to-emerald-800 py-16 text-white sm:mt-[72px] sm:py-20">
+        <AnimatedBackdrop variant="dark" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="max-w-2xl">
             <span className="inline-block rounded-full bg-emerald-400/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-200 ring-1 ring-inset ring-emerald-300/30">
               Contact FreshFlow
@@ -101,7 +103,9 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden">
+        <AnimatedBackdrop variant="light" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-5">
           {/* Contact Form */}
           <motion.div
@@ -340,6 +344,7 @@ export default function ContactPage() {
               </div>
             </section>
           </div>
+        </div>
         </div>
       </section>
 
