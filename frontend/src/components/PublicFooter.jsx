@@ -51,6 +51,7 @@ export default function PublicFooter() {
             <ul className="mt-4 space-y-2.5 text-sm text-forest-200/85">
               <li><Link to="/" className="hover:text-emerald-300 transition">Home</Link></li>
               <li><Link to="/about" className="hover:text-emerald-300 transition">About FreshFlow</Link></li>
+              <li><Link to="/scan" className="hover:text-emerald-300 transition">AI Produce Scanner</Link></li>
               <li><a href="/#features" className="hover:text-emerald-300 transition">Features</a></li>
               <li><a href="/#how-it-works" className="hover:text-emerald-300 transition">How It Works</a></li>
               <li><Link to="/contact" className="hover:text-emerald-300 transition">Contact Us</Link></li>

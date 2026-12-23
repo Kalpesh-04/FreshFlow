@@ -11,6 +11,30 @@
 @keyframes freshflow-node { 0%, 100% { box-shadow: 0 0 12px rgba(52,211,153,.25); } 50% { box-shadow: 0 0 28px rgba(52,211,153,.85), 0 0 4px white; } }
 
 @layer components {
+  .scan-page-bg { background: radial-gradient(circle at 12% 12%, rgba(16,185,129,.18), transparent 28%), radial-gradient(circle at 88% 24%, rgba(34,211,238,.13), transparent 25%), #07151f; }
+  .scan-kicker { display: inline-flex; align-items: center; gap: .45rem; color: #6ee7b7; font-size: .68rem; font-weight: 800; letter-spacing: .16em; }
+  .scan-glass-card { border: 1px solid rgba(148, 163, 184, .22); border-radius: 1.25rem; background: linear-gradient(145deg, rgba(15, 40, 54, .9), rgba(6, 22, 34, .86)); box-shadow: 0 24px 70px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.08); backdrop-filter: blur(16px); }
+  .scan-dropzone { display: flex; min-height: 370px; flex-direction: column; align-items: center; justify-content: center; border: 1px dashed rgba(110, 231, 183, .38); border-radius: 1rem; background: radial-gradient(circle at 50% 40%, rgba(16,185,129,.12), transparent 48%), rgba(3, 20, 30, .5); padding: 1.5rem; text-align: center; transition: .25s; cursor: pointer; }
+  .scan-dropzone:hover, .scan-dropzone-active { border-color: #67e8f9; background-color: rgba(8, 47, 60, .72); box-shadow: 0 0 40px rgba(34,211,238,.12); transform: translateY(-2px); }
+  .scan-upload-icon { display: flex; height: 60px; width: 60px; align-items: center; justify-content: center; border-radius: 1.25rem; background: rgba(52,211,153,.14); color: #6ee7b7; box-shadow: 0 0 30px rgba(52,211,153,.2); }
+  .scan-primary-button, .scan-secondary-button, .scan-camera-button, .scan-outline-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .7rem; padding: .7rem 1rem; font-size: .83rem; font-weight: 700; transition: .2s; }
+  .scan-primary-button { background: linear-gradient(90deg, #10b981, #22c55e); color: #032b2b; box-shadow: 0 8px 24px rgba(16,185,129,.2); }
+  .scan-primary-button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(16,185,129,.35); }
+  .scan-secondary-button, .scan-camera-button { border: 1px solid rgba(103,232,249,.35); background: rgba(34,211,238,.08); color: #a5f3fc; }
+  .scan-secondary-button:hover, .scan-camera-button:hover { border-color: #67e8f9; background: rgba(34,211,238,.15); transform: translateY(-2px); }
+  .scan-outline-button { border: 1px solid rgba(110,231,183,.45); color: #a7f3d0; }
+  .scan-outline-button:hover { border-color: #6ee7b7; background: rgba(16,185,129,.1); }
+  .scan-sample-card { border: 1px solid rgba(148,163,184,.18); border-radius: .8rem; background: rgba(255,255,255,.035); padding: .55rem; text-align: left; transition: .2s; }
+  .scan-sample-card:hover, .scan-sample-selected { border-color: rgba(110,231,183,.75); background: rgba(16,185,129,.1); transform: translateY(-3px); }
+  .scan-sample-art { display: flex; height: 66px; align-items: center; justify-content: center; border-radius: .6rem; font-size: 2rem; box-shadow: inset 0 1px rgba(255,255,255,.25); }
+  .scan-live-dot { border-radius: 9999px; background: rgba(52,211,153,.12); padding: .32rem .6rem; color: #6ee7b7; font-size: .65rem; font-weight: 800; letter-spacing: .12em; }
+  .scan-preview-panel { position: relative; overflow: hidden; border: 1px solid rgba(34,211,238,.2); border-radius: 1rem; background: radial-gradient(circle, rgba(8,145,178,.2), transparent 58%), #061d2b; padding: 2rem; text-align: center; }
+  .scan-crosshair { display: flex; height: 120px; align-items: center; justify-content: center; color: #67e8f9; }
+  .scan-line-animation { position: absolute; left: 8%; right: 8%; top: 12%; height: 2px; background: #67e8f9; box-shadow: 0 0 22px 6px rgba(103,232,249,.7); animation: freshflow-scanline 1.1s linear infinite; }
+  .scan-metric { border: 1px solid rgba(148,163,184,.16); border-radius: .65rem; background: rgba(255,255,255,.04); padding: .7rem; }
+  .scan-metric span { display: block; color: #94a3b8; font-size: .7rem; } .scan-metric strong { display: block; margin-top: .25rem; color: #a5f3fc; font-size: .9rem; }
+  .scan-score { display: flex; align-items: baseline; color: #6ee7b7; } .scan-score span { font-size: 2.5rem; font-weight: 900; line-height: 1; } .scan-score small { font-size: 1rem; font-weight: 800; }
+  @keyframes freshflow-scanline { 0% { top: 10%; opacity: .2; } 45% { opacity: 1; } 100% { top: 88%; opacity: .2; } }
   .freshflow-login { background: radial-gradient(ellipse at 75% 8%, #0d7767 0%, transparent 24%), radial-gradient(ellipse at 18% 88%, #064b55 0%, transparent 32%), linear-gradient(135deg, #021b2b 0%, #04333d 48%, #011525 100%); overflow: hidden; position: relative; }
   .freshflow-login::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(110, 231, 183, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 231, 183, .08) 1px, transparent 1px), radial-gradient(rgba(110, 231, 183, .8) 1px, transparent 1px); background-size: 70px 70px, 70px 70px, 100px 100px; mask-image: linear-gradient(to bottom, black, transparent 92%); opacity: .32; animation: freshflow-flow 9s ease-in-out infinite; }
   .freshflow-login::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .16; background: repeating-linear-gradient(90deg, transparent 0 74px, rgba(103,232,249,.25) 75px, transparent 76px 148px), repeating-linear-gradient(180deg, transparent 0 34px, rgba(52,211,153,.18) 35px, transparent 36px 70px); mask-image: linear-gradient(to bottom, black, transparent 88%); animation: freshflow-flow 13s linear infinite reverse; }

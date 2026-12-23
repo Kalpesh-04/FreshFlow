@@ -62,6 +62,9 @@ export default function PublicHeader({ transparentOnTop = false }) {
           <Link to="/about" className={`transition ${location.pathname === '/about' ? activeCls : navLinkCls}`}>
             About
           </Link>
+          <Link to="/scan" className={`transition ${location.pathname === '/scan' ? activeCls : navLinkCls}`}>
+            AI Scanner
+          </Link>
           <a href="/#features" onClick={(e) => handleSectionLink(e, 'features')} className={`transition ${navLinkCls}`}>
             Features
           </a>
@@ -123,6 +126,9 @@ export default function PublicHeader({ transparentOnTop = false }) {
               </Link>
               <Link to="/about" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-forest-50">
                 About
+              </Link>
+              <Link to="/scan" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-forest-50">
+                AI Scanner
               </Link>
               <a href="/#features" onClick={(e) => handleSectionLink(e, 'features')} className="rounded-lg px-3 py-2.5 hover:bg-forest-50">
                 Features
