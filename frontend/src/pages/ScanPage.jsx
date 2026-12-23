@@ -402,6 +402,22 @@ export default function ScanPage() {
                 </span>
               </div>
 
+              {/* Animated AI Camera Scanner Frame with moving green scan line */}
+              <div className="relative mt-5 overflow-hidden rounded-2xl border border-emerald-400/35 bg-slate-950 shadow-lg shadow-emerald-950/40">
+                <img
+                  src={preview || '/images/ai-scanner-preview.jpg'}
+                  alt={preview ? 'Uploaded produce being scanned' : 'AI produce camera scanner preview'}
+                  className="h-60 w-full object-cover sm:h-64"
+                />
+                <div className="scan-line-animation" aria-hidden="true" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-slate-950/20" />
+                {preview && (
+                  <div className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-slate-950/75 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 backdrop-blur">
+                    <ScanLine className="h-3 w-3" /> {scanning ? 'Scanning Live' : 'Scan Complete'}
+                  </div>
+                )}
+              </div>
+
               <div className="mt-5 rounded-2xl border border-emerald-300/20 bg-emerald-400/5 p-5">
                 {scanning && (
                   <div className="mb-4 flex items-center gap-3 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-3 text-sm text-cyan-200">
