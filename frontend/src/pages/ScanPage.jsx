@@ -100,11 +100,9 @@ export default function ScanPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="scan-kicker"><Sparkles className="h-4 w-4" /> MODULE 02 · COMPUTER VISION DIAGNOSTIC</p>
               <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">AI Camera Scanner &amp; Quality Assessment</h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">Turn a produce photo into an actionable freshness report—so good food moves faster and less food goes to waste.</p>
             </div>
-            <a href="#scan-upload" className="scan-outline-button">Start a scan <ScanLine className="h-4 w-4" /></a>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
@@ -174,7 +172,7 @@ export default function ScanPage() {
                 <div className="mt-3 flex items-center justify-between gap-4"><div><h2 className="text-2xl font-extrabold text-white">{selected.grade}</h2><p className="text-sm text-slate-400">{selected.name}</p></div><div className="scan-score"><span>{selected.freshness}</span><small>%</small></div></div>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-300">Freshness Index</p>
                 <div className="mt-5 grid grid-cols-2 gap-4 text-sm"><div><span className="text-slate-400">AI confidence</span><strong className="mt-1 block text-white">99.4%</strong></div><div><span className="text-slate-400">Shelf life remaining</span><strong className="mt-1 block text-white">{selected.shelfLife} days</strong></div><div><span className="text-slate-400">Brix index</span><strong className="mt-1 block text-white">{selected.brix}</strong></div><div><span className="text-slate-400">Carbon offset</span><strong className="mt-1 block text-emerald-300">1,125 kg CO₂</strong></div></div>
-                <div className="mt-5 border-t border-white/10 pt-4 text-sm"><p className="text-slate-400">Surface defect classification:</p><p className="mt-1 font-semibold text-white">{selected.defect}</p><p className="mt-3 text-slate-400">Recommended discount:</p><p className="mt-1 font-semibold text-emerald-300">0% off MSRP</p></div>
+                <div className="mt-5 border-t border-white/10 pt-4 text-sm"><p className="text-slate-400">Surface defect classification:</p><p className="mt-1 font-semibold text-white">{selected.defect}</p></div>
               </div>
             </section>
           </div>
