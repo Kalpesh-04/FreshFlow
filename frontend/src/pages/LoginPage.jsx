@@ -68,6 +68,9 @@ export default function LoginPage() {
 
   return (
     <div className="freshflow-login flex min-h-screen items-center px-4 py-8 sm:px-8 lg:px-12">
+      <div className="freshflow-ambient" aria-hidden="true">
+        <span /><span /><span /><span /><span /><span /><span /><span />
+      </div>
       <SeoHead
         title="Login"
         description="Sign in to your FreshFlow cold-chain account to manage batches, monitor temperatures, predict spoilage risk, and coordinate food redistribution."
