@@ -315,9 +315,6 @@ export default function ScanPage() {
                       <Upload className="h-7 w-7" />
                     </div>
                     <h2 className="mt-4 text-xl font-bold text-white">Upload or Capture Produce Photo</h2>
-                    <p className="mt-2 text-sm text-slate-400">
-                      PNG, JPG, WEBP up to 5MB — sent directly to <code className="text-emerald-300">/api/scanner/analyze</code>
-                    </p>
                     <button type="button" className="mt-5 scan-primary-button">
                       <FileImage className="h-4 w-4" /> Browse Local Files
                     </button>
