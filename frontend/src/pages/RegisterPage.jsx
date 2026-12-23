@@ -59,12 +59,18 @@ export default function RegisterPage() {
 
   return (
     <div className="freshflow-login flex min-h-screen items-center justify-center px-4 py-10 sm:px-8">
+      <div className="freshflow-ambient" aria-hidden="true">
+        <span /><span /><span /><span /><span /><span /><span /><span />
+      </div>
       <SeoHead
         title="Register"
         description="Create your FreshFlow account as a supplier, warehouse manager, transporter, retailer, or NGO partner."
       />
       <div
-        className="freshflow-login-card w-full max-w-2xl p-7 sm:p-9"
+        className="freshflow-login-shell w-full max-w-2xl"
+      >
+      <div
+        className="freshflow-login-card w-full p-7 sm:p-9"
         onPointerMove={(event) => {
           const card = event.currentTarget;
           const rect = card.getBoundingClientRect();
@@ -149,6 +155,7 @@ export default function RegisterPage() {
             Sign in
           </Link>
         </p>
+      </div>
       </div>
     </div>
   );
