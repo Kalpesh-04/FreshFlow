@@ -2,19 +2,10 @@ import React, { createContext, useContext, useEffect, useRef, useState, useCallb
 import { useAuth } from './AuthContext';
 import { useToast } from './ToastContext';
 import { getToken } from '../utils/authStorage';
+import { buildWsUrl } from '../utils/wsUrl';
 import api from '../api/client';
 
 const RealtimeContext = createContext(null);
-
-function buildWsUrl(queryParams) {
-  const customBase = import.meta.env.VITE_WS_URL;
-  if (customBase) {
-    const base = customBase.replace(/\/$/, '');
-    return `${base}?${queryParams}`;
-  }
-  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  return `${protocol}//${window.location.host}/ws?${queryParams}`;
-}
 
 export function RealtimeProvider({ children }) {
   const { isAuthenticated, token } = useAuth();

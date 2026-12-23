@@ -20,17 +20,14 @@ import {
   Wifi,
 } from 'lucide-react';
 import api, { extractErrorMessage } from '../api/client';
+import { buildWsUrl } from '../utils/wsUrl';
 import { useToast } from '../context/ToastContext';
 import PublicHeader from '../components/PublicHeader';
 import PublicFooter from '../components/PublicFooter';
 import SeoHead from '../components/SeoHead';
 
 function buildPublicWsUrl(batchCode) {
-  const customBase = import.meta.env.VITE_WS_URL;
-  const query = `track=${encodeURIComponent(batchCode)}`;
-  if (customBase) return `${customBase.replace(/\/$/, '')}?${query}`;
-  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  return `${protocol}//${window.location.host}/ws?${query}`;
+  return buildWsUrl(`track=${encodeURIComponent(batchCode)}`);
 }
 
 export default function TrackBatchPage() {
