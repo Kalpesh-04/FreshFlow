@@ -8,15 +8,6 @@ import { consumeAuthNotice } from '../utils/authStorage';
 import { getDashboardPathForRole } from '../utils/routeAccess';
 import SeoHead from '../components/SeoHead';
 
-const DEMO_ACCOUNTS = [
-  { role: 'Admin', email: 'admin@freshflow.in' },
-  { role: 'Supplier', email: 'supplier1@freshflow.in' },
-  { role: 'Warehouse', email: 'warehouse1@freshflow.in' },
-  { role: 'Transporter', email: 'transporter1@freshflow.in' },
-  { role: 'Retailer', email: 'retailer1@freshflow.in' },
-  { role: 'NGO', email: 'ngo1@freshflow.in' },
-];
-
 export default function LoginPage() {
   const { login } = useAuth();
   const toast = useToast();
@@ -75,21 +66,15 @@ export default function LoginPage() {
     }
   };
 
-  const fillDemo = (demoEmail) => {
-    setEmail(demoEmail);
-    setPassword('FreshFlow@123');
-    setError('');
-  };
-
   return (
     <div className="flex min-h-screen flex-col justify-center bg-gradient-to-br from-forest-50 via-white to-emerald-50 px-4 py-12">
       <SeoHead
         title="Login"
         description="Sign in to your FreshFlow cold-chain account to manage batches, monitor temperatures, predict spoilage risk, and coordinate food redistribution."
       />
-      <div className="mx-auto grid w-full max-w-4xl gap-6 lg:grid-cols-5">
+      <div className="mx-auto w-full max-w-xl">
         {/* Login Card */}
-        <div className="card p-8 lg:col-span-3">
+        <div className="card p-8">
           <Link to="/" className="mb-6 inline-flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-800 text-emerald-300 shadow">
               <Leaf className="h-5 w-5" />
@@ -158,26 +143,6 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* Demo Accounts Sidebar */}
-        <div className="rounded-2xl bg-forest-900 p-6 text-white shadow-lg lg:col-span-2">
-          <h3 className="text-base font-bold text-emerald-300">Demo Login Accounts</h3>
-          <p className="mt-1 text-xs text-forest-200">
-            Click any role below to autofill credentials (password: <code className="rounded bg-forest-800 px-1.5 py-0.5 text-emerald-200">FreshFlow@123</code>).
-          </p>
-          <div className="mt-4 space-y-2">
-            {DEMO_ACCOUNTS.map((acc) => (
-              <button
-                key={acc.email}
-                type="button"
-                onClick={() => fillDemo(acc.email)}
-                className="flex w-full items-center justify-between rounded-xl border border-forest-700 bg-forest-800/70 px-3.5 py-2.5 text-left text-xs transition hover:border-emerald-400 hover:bg-forest-800"
-              >
-                <span className="font-semibold text-white">{acc.role}</span>
-                <span className="truncate text-forest-200 ml-2">{acc.email}</span>
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );
