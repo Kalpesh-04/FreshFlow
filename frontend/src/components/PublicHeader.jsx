@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Leaf, Menu, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ThemeToggle from './ThemeToggle';
 
 export default function PublicHeader({ transparentOnTop = false }) {
   const location = useLocation();
@@ -77,7 +78,9 @@ export default function PublicHeader({ transparentOnTop = false }) {
         </nav>
 
         {/* Auth Actions */}
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+          <div className="hidden items-center gap-2.5 md:flex">
           <Link
             to="/login"
             className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
@@ -94,6 +97,7 @@ export default function PublicHeader({ transparentOnTop = false }) {
           >
             Register <ArrowRight className="h-4 w-4" />
           </Link>
+          </div>
         </div>
 
         {/* Mobile Hamburger */}

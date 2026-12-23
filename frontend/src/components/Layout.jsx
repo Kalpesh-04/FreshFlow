@@ -23,6 +23,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { getDashboardPathForRole } from '../utils/routeAccess';
 import api from '../api/client';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['admin', 'supplier', 'warehouse_manager', 'transporter', 'retailer', 'ngo'] },
@@ -178,6 +179,7 @@ export default function Layout() {
           </div>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <NavLink
               to="/notifications"
               className="relative rounded-lg border border-gray-200 bg-white p-2 text-gray-600 hover:bg-gray-50 hover:text-forest-800"
