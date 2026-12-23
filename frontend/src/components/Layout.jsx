@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { NavLink, useNavigate, Outlet } from 'react-router-dom';
 import {
   Leaf,
@@ -19,10 +19,13 @@ import {
   LogOut,
   Menu,
   X,
+  Wifi,
+  WifiOff,
+  ScanLine,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useRealtime } from '../context/RealtimeContext';
 import { getDashboardPathForRole } from '../utils/routeAccess';
-import api from '../api/client';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['admin', 'supplier', 'warehouse_manager', 'transporter', 'retailer', 'ngo'] },
@@ -35,6 +38,7 @@ const NAV_ITEMS = [
   { to: '/compliance', label: 'FSSAI Compliance', icon: ShieldCheck, roles: ['admin', 'warehouse_manager', 'supplier', 'retailer', 'ngo'] },
   { to: '/discounts', label: 'Discount Sales', icon: Tag, roles: ['admin', 'retailer'] },
   { to: '/donations', label: 'NGO Donations', icon: HeartHandshake, roles: ['admin', 'ngo', 'warehouse_manager'] },
+  { to: '/scan', label: 'AI Produce Scanner', icon: ScanLine, roles: ['admin', 'supplier', 'warehouse_manager', 'retailer', 'ngo'] },
   { to: '/notifications', label: 'Notifications', icon: Bell, roles: ['admin', 'supplier', 'warehouse_manager', 'transporter', 'retailer', 'ngo'] },
   { to: '/reports', label: 'Reports', icon: FileBarChart2, roles: ['admin', 'warehouse_manager', 'supplier', 'retailer', 'ngo'] },
   { to: '/admin/users', label: 'User Management', icon: Users, roles: ['admin'] },
@@ -43,27 +47,9 @@ const NAV_ITEMS = [
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const { connected, unreadCount } = useRealtime();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [unreadCount, setUnreadCount] = useState(0);
-
-  useEffect(() => {
-    let active = true;
-    const fetchUnread = async () => {
-      try {
-        const { data } = await api.get('/notifications?unread_only=true&limit=100');
-        if (active) setUnreadCount(data?.data?.unread_count || 0);
-      } catch {
-        // Silent fail
-      }
-    };
-    fetchUnread();
-    const timer = setInterval(fetchUnread, 30000);
-    return () => {
-      active = false;
-      clearInterval(timer);
-    };
-  }, []);
 
   const visibleItems = NAV_ITEMS.filter((item) => item.roles.includes(user?.role)).map((item) =>
     item.to === '/dashboard' ? { ...item, to: getDashboardPathForRole(user?.role) } : item
@@ -177,7 +163,18 @@ export default function Layout() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <span
+              className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                connected
+                  ? 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200'
+                  : 'bg-gray-100 text-gray-500 ring-1 ring-inset ring-gray-200'
+              }`}
+              title={connected ? 'Real-time WebSocket connected' : 'Connecting to live alert stream...'}
+            >
+              {connected ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
+              {connected ? 'Live' : 'Reconnecting'}
+            </span>
             <NavLink
               to="/notifications"
               className="relative rounded-lg border border-gray-200 bg-white p-2 text-gray-600 hover:bg-gray-50 hover:text-forest-800"

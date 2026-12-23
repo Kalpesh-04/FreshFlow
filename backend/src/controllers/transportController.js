@@ -4,6 +4,7 @@ const { getTemperatureDeviation, recalculateBatchRisk } = require('../services/s
 const { createNotification } = require('../services/notificationService');
 const { generateSimulatedReading } = require('../services/simulatorService');
 const { logAudit } = require('../services/auditService');
+const { broadcastTemperatureReading } = require('../services/realtimeService');
 
 function genOrderCode() {
   const rand = Math.floor(10000 + Math.random() * 90000);
@@ -263,7 +264,7 @@ const simulateTransitTemperature = asyncHandler(async (req, res) => {
   }
   await db.query('UPDATE product_batches SET current_temp_c = ? WHERE id = ?', [reading.temperature_c, order.batch_id]);
 
-  await db.query(
+  const ins = await db.query(
     `INSERT INTO temperature_logs
        (batch_id, warehouse_id, source, temperature_c, humidity_percent, safe_min_c, safe_max_c, is_violation, deviation_c, recorded_by, recorded_at)
      VALUES (?, ?, 'transport_sensor', ?, ?, ?, ?, ?, ?, ?, NOW())`,
@@ -279,6 +280,22 @@ const simulateTransitTemperature = asyncHandler(async (req, res) => {
       req.user.id,
     ]
   );
+
+  broadcastTemperatureReading({
+    id: ins.insertId,
+    batch_id: order.batch_id,
+    batch_code: order.batch_code,
+    product_name: order.product_name,
+    warehouse_id: order.warehouse_id,
+    source: 'transport_sensor',
+    temperature_c: reading.temperature_c,
+    humidity_percent: reading.humidity_percent,
+    safe_min_c: order.required_min_temp_c,
+    safe_max_c: order.required_max_temp_c,
+    is_violation: isViolation,
+    deviation_c: deviation,
+    recorded_at: new Date().toISOString(),
+  });
 
   if (isViolation) {
     await createNotification({

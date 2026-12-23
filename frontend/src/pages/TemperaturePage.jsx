@@ -1,8 +1,9 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Line } from 'react-chartjs-2';
-import { Thermometer, Zap, AlertTriangle, Plus } from 'lucide-react';
+import { Thermometer, Zap, AlertTriangle, Plus, Wifi, WifiOff } from 'lucide-react';
 import api, { extractErrorMessage } from '../api/client';
 import { useToast } from '../context/ToastContext';
+import { useRealtime } from '../context/RealtimeContext';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorBanner from '../components/ErrorBanner';
 import Modal from '../components/Modal';
@@ -10,6 +11,7 @@ import { formatLabel } from '../components/StatusBadge';
 
 export default function TemperaturePage() {
   const toast = useToast();
+  const { connected, subscribe } = useRealtime();
   const [logs, setLogs] = useState([]);
   const [batches, setBatches] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -18,10 +20,11 @@ export default function TemperaturePage() {
   const [selectedBatch, setSelectedBatch] = useState('');
   const [simulating, setSimulating] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [liveFlash, setLiveFlash] = useState(null);
   const [manualForm, setManualForm] = useState({ batch_id: '', temperature_c: '', humidity_percent: 82 });
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) setLoading(true);
     setError('');
     try {
       const params = new URLSearchParams({ limit: '80' });
@@ -36,13 +39,37 @@ export default function TemperaturePage() {
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, [violationsOnly, selectedBatch]);
 
   useEffect(() => {
     load();
   }, [load]);
+
+  // Real-time WebSocket stream — instant updates without polling!
+  useEffect(() => {
+    const unsubscribeReading = subscribe('temperature:reading', (reading) => {
+      if (!reading) return;
+      if (selectedBatch && String(reading.batch_id) !== String(selectedBatch)) return;
+      if (violationsOnly && !reading.is_violation) return;
+
+      setLogs((prev) => {
+        const exists = prev.some((row) => Number(row.id) === Number(reading.id));
+        if (exists) return prev;
+        return [reading, ...prev].slice(0, 80);
+      });
+
+      if (reading.is_violation) {
+        setLiveFlash(reading);
+        window.setTimeout(() => {
+          setLiveFlash((curr) => (curr?.id === reading.id ? null : curr));
+        }, 8000);
+      }
+    });
+
+    return unsubscribeReading;
+  }, [subscribe, selectedBatch, violationsOnly]);
 
   const handleSimulate = async (spike = false) => {
     setSimulating(true);
@@ -52,7 +79,7 @@ export default function TemperaturePage() {
         simulate_spike: spike,
       });
       toast.success(data.message);
-      load();
+      if (!connected) load({ silent: true });
     } catch (err) {
       toast.error(extractErrorMessage(err));
     } finally {
@@ -71,7 +98,7 @@ export default function TemperaturePage() {
       });
       toast[data.data.is_violation ? 'warning' : 'success'](data.message);
       setModalOpen(false);
-      load();
+      if (!connected) load({ silent: true });
     } catch (err) {
       toast.error(extractErrorMessage(err));
     }
@@ -106,8 +133,29 @@ export default function TemperaturePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Temperature Monitoring</h2>
-          <p className="text-sm text-gray-500">Simulated cold-chain IoT readings, excursion detection, and trend analytics.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-2xl font-bold text-gray-900">Temperature Monitoring</h2>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${
+                connected
+                  ? 'bg-emerald-100 text-emerald-700'
+                  : 'bg-amber-100 text-amber-700'
+              }`}
+            >
+              {connected ? (
+                <>
+                  <Wifi className="h-3.5 w-3.5" /> WebSocket Live
+                </>
+              ) : (
+                <>
+                  <WifiOff className="h-3.5 w-3.5" /> Reconnecting...
+                </>
+              )}
+            </span>
+          </div>
+          <p className="text-sm text-gray-500">
+            Zero-polling real-time telemetry powered by WebSockets — breaches trigger instant dashboard & push alerts.
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => setModalOpen(true)} className="btn-secondary">
@@ -121,6 +169,22 @@ export default function TemperaturePage() {
           </button>
         </div>
       </div>
+
+      {liveFlash && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900 shadow-sm">
+          <div className="flex items-center gap-2.5">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-red-600 animate-pulse" />
+            <div>
+              <strong>Live Temperature Breach:</strong>{' '}
+              {liveFlash.product_name || liveFlash.batch_code || 'Cold storage'} hit{' '}
+              <strong>{liveFlash.temperature_c}°C</strong> (safe range {liveFlash.safe_min_c}°C–{liveFlash.safe_max_c}°C, Δ {liveFlash.deviation_c}°C)
+            </div>
+          </div>
+          <button onClick={() => setLiveFlash(null)} className="text-xs font-bold text-red-700 hover:underline">
+            Dismiss
+          </button>
+        </div>
+      )}
 
       <ErrorBanner message={error} onRetry={load} />
 
@@ -145,8 +209,15 @@ export default function TemperaturePage() {
 
       {/* Chart */}
       <div className="card p-5">
-        <div className="mb-3 flex items-center gap-2 text-sm font-bold text-gray-900">
-          <Thermometer className="h-4 w-4 text-forest-700" /> Live Temperature Trend (Last 20 Readings)
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-sm font-bold text-gray-900">
+            <Thermometer className="h-4 w-4 text-forest-700" /> Live Temperature Trend (Last 20 Readings)
+          </div>
+          {connected && (
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> Streaming
+            </span>
+          )}
         </div>
         <div className="h-[260px]">
           {loading ? (

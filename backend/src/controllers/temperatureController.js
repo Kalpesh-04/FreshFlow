@@ -5,6 +5,7 @@ const { createNotification } = require('../services/notificationService');
 const { generateSimulatedReading } = require('../services/simulatorService');
 const { checkTemperatureCompliance } = require('../services/complianceService');
 const { logAudit } = require('../services/auditService');
+const { broadcastTemperatureReading } = require('../services/realtimeService');
 
 const listTemperatureLogs = asyncHandler(async (req, res) => {
   const { batch_id, warehouse_id, violations_only, limit } = req.query;
@@ -168,7 +169,24 @@ const recordTemperature = asyncHandler(async (req, res) => {
     });
   }
 
-  const created = await db.query('SELECT * FROM temperature_logs WHERE id = ?', [result.insertId]);
+  const created = await db.query(
+    `SELECT t.*, b.batch_code, p.name AS product_name, w.name AS warehouse_name, w.code AS warehouse_code
+     FROM temperature_logs t
+     LEFT JOIN product_batches b ON b.id = t.batch_id
+     LEFT JOIN products p ON p.id = b.product_id
+     LEFT JOIN warehouses w ON w.id = t.warehouse_id
+     WHERE t.id = ?`,
+    [result.insertId]
+  );
+
+  if (created[0]) {
+    broadcastTemperatureReading({
+      ...created[0],
+      is_violation: Boolean(isViolation),
+      deviation_c: deviation,
+    });
+  }
+
   res.status(201).json({
     success: true,
     message: isViolation
@@ -255,18 +273,25 @@ const simulateTemperatures = asyncHandler(async (req, res) => {
     }
 
     const prediction = await recalculateBatchRisk(batch.id, { emitAlerts: true });
-    results.push({
+    const readingPayload = {
       id: ins.insertId,
       batch_id: batch.id,
       batch_code: batch.batch_code,
       product_name: batch.product_name,
+      warehouse_id: batch.warehouse_id,
+      source: 'simulator',
       temperature_c: reading.temperature_c,
       humidity_percent: reading.humidity_percent,
+      safe_min_c: batch.required_min_temp_c,
+      safe_max_c: batch.required_max_temp_c,
       is_violation: isViolation,
       deviation_c: deviation,
       risk_score: prediction?.total_risk_score,
       risk_level: prediction?.risk_level,
-    });
+      recorded_at: new Date().toISOString(),
+    };
+    broadcastTemperatureReading(readingPayload);
+    results.push(readingPayload);
   }
 
   res.status(201).json({

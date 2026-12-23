@@ -1,5 +1,11 @@
 const db = require('../config/db');
 const { AppError, asyncHandler } = require('../middleware/errorHandler');
+const {
+  getPublicVapidKey,
+  saveSubscription,
+  removeSubscription,
+  sendTestPush,
+} = require('../services/pushService');
 
 const listNotifications = asyncHandler(async (req, res) => {
   const { type, unread_only, limit } = req.query;
@@ -57,4 +63,54 @@ const markAllAsRead = asyncHandler(async (req, res) => {
   res.json({ success: true, message: 'All notifications marked as read' });
 });
 
-module.exports = { listNotifications, markAsRead, markAllAsRead };
+const getVapidPublicKey = asyncHandler(async (_req, res) => {
+  const info = getPublicVapidKey();
+  res.json({ success: true, data: info });
+});
+
+const subscribePush = asyncHandler(async (req, res) => {
+  const { subscription } = req.body || {};
+  if (!subscription?.endpoint || !subscription?.keys?.p256dh || !subscription?.keys?.auth) {
+    throw new AppError('Valid Web Push subscription object is required', 400);
+  }
+  try {
+    await saveSubscription({
+      userId: req.user.id,
+      role: req.user.role,
+      subscription,
+      userAgent: req.headers['user-agent'] || '',
+    });
+  } catch (err) {
+    throw new AppError(`Could not save push subscription: ${err.message}`, 500);
+  }
+  res.status(201).json({ success: true, message: 'Push notifications enabled for this device' });
+});
+
+const unsubscribePush = asyncHandler(async (req, res) => {
+  const { endpoint } = req.body || {};
+  if (!endpoint) throw new AppError('Subscription endpoint is required', 400);
+  await removeSubscription({ userId: req.user.id, endpoint });
+  res.json({ success: true, message: 'Push notifications disabled for this device' });
+});
+
+const triggerTestPush = asyncHandler(async (req, res) => {
+  const result = await sendTestPush(req.user.id);
+  if (result.noSubscriptions) {
+    throw new AppError('No active push subscription found. Enable push notifications first.', 400);
+  }
+  res.json({
+    success: true,
+    message: result.sent > 0 ? 'Test push notification sent!' : 'Push endpoint could not be reached.',
+    data: result,
+  });
+});
+
+module.exports = {
+  listNotifications,
+  markAsRead,
+  markAllAsRead,
+  getVapidPublicKey,
+  subscribePush,
+  unsubscribePush,
+  triggerTestPush,
+};

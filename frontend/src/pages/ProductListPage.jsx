@@ -1,8 +1,10 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, PlusCircle, Eye, Thermometer, Truck, QrCode } from 'lucide-react';
+import QRCode from 'qrcode';
+import { Search, PlusCircle, Eye, Thermometer, Truck, QrCode, Download, Copy, ExternalLink, ScanLine } from 'lucide-react';
 import api, { extractErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import StatusBadge, { RiskBadge, ActionBadge, formatLabel } from '../components/StatusBadge';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorBanner from '../components/ErrorBanner';
@@ -11,6 +13,7 @@ import Modal from '../components/Modal';
 
 export default function ProductListPage() {
   const { user } = useAuth();
+  const toast = useToast();
   const [batches, setBatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -19,6 +22,8 @@ export default function ProductListPage() {
   const [statusFilter, setStatusFilter] = useState('');
   const [selected, setSelected] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const [qrBatch, setQrBatch] = useState(null);
+  const [qrDataUrl, setQrDataUrl] = useState('');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -55,12 +60,47 @@ export default function ProductListPage() {
     }
   };
 
+  const openQrModal = async (batch) => {
+    setQrBatch(batch);
+    setQrDataUrl('');
+    try {
+      const url = `${window.location.origin}/track/${encodeURIComponent(batch.batch_code)}`;
+      const dataUrl = await QRCode.toDataURL(url, {
+        width: 320,
+        margin: 2,
+        color: { dark: '#063b36', light: '#ffffff' },
+      });
+      setQrDataUrl(dataUrl);
+    } catch {
+      toast.error('Could not generate QR code');
+    }
+  };
+
+  const downloadQr = () => {
+    if (!qrDataUrl || !qrBatch) return;
+    const a = document.createElement('a');
+    a.href = qrDataUrl;
+    a.download = `FreshFlow-${qrBatch.batch_code}-QR.png`;
+    a.click();
+  };
+
+  const copyPassportLink = async () => {
+    if (!qrBatch) return;
+    const url = `${window.location.origin}/track/${encodeURIComponent(qrBatch.batch_code)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success('QR Passport link copied!');
+    } catch {
+      toast.info(url);
+    }
+  };
+
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Products & Batch History</h2>
-          <p className="text-sm text-gray-500">Track cold-chain batches, expiry countdown, warehouse acceptance, and risk scores.</p>
+          <h2 className="text-2xl font-bold text-gray-900">Products &amp; Batch History</h2>
+          <p className="text-sm text-gray-500">Track cold-chain batches, QR traceability passports, warehouse acceptance, and risk scores.</p>
         </div>
         {['supplier', 'admin'].includes(user?.role) && (
           <Link to="/batches/new" className="btn-primary">
@@ -163,9 +203,9 @@ export default function ProductListPage() {
                         <button onClick={() => openDetail(b.id)} className="btn-secondary px-2.5 py-1.5 text-xs">
                           <Eye className="h-3.5 w-3.5" /> View
                         </button>
-                        <Link to={`/track/${encodeURIComponent(b.batch_code)}`} target="_blank" rel="noreferrer" className="btn-secondary px-2.5 py-1.5 text-xs" title="Open public QR passport">
+                        <button onClick={() => openQrModal(b)} className="btn-secondary px-2.5 py-1.5 text-xs" title="View & download QR passport">
                           <QrCode className="h-3.5 w-3.5" /> QR
-                        </Link>
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -175,6 +215,52 @@ export default function ProductListPage() {
           </div>
         </div>
       )}
+
+      {/* QR Traceability Passport Modal */}
+      <Modal
+        open={Boolean(qrBatch)}
+        onClose={() => setQrBatch(null)}
+        title={qrBatch ? `QR Traceability Passport — ${qrBatch.batch_code}` : 'QR Passport'}
+        maxWidth="max-w-md"
+      >
+        {qrBatch && (
+          <div className="flex flex-col items-center text-center">
+            <p className="text-sm font-semibold text-gray-900">{qrBatch.product_name}</p>
+            <p className="text-xs text-gray-500">Scan to view origin, cold-chain history, AI quality scan &amp; status</p>
+            {qrDataUrl ? (
+              <img
+                src={qrDataUrl}
+                alt={`QR code for ${qrBatch.batch_code}`}
+                className="mt-4 h-56 w-56 rounded-2xl border border-gray-200 bg-white p-3 shadow-sm"
+              />
+            ) : (
+              <div className="my-12"><LoadingSpinner label="Generating QR code..." /></div>
+            )}
+            <div className="mt-5 grid w-full grid-cols-2 gap-2">
+              <button onClick={downloadQr} disabled={!qrDataUrl} className="btn-primary text-xs">
+                <Download className="h-3.5 w-3.5" /> Download PNG
+              </button>
+              <button onClick={copyPassportLink} className="btn-secondary text-xs">
+                <Copy className="h-3.5 w-3.5" /> Copy Link
+              </button>
+              <Link
+                to={`/track/${encodeURIComponent(qrBatch.batch_code)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-accent text-xs"
+              >
+                <ExternalLink className="h-3.5 w-3.5" /> Open Passport
+              </Link>
+              <Link
+                to={`/scan?batch=${encodeURIComponent(qrBatch.batch_code)}`}
+                className="btn-secondary text-xs"
+              >
+                <ScanLine className="h-3.5 w-3.5" /> AI Scan Batch
+              </Link>
+            </div>
+          </div>
+        )}
+      </Modal>
 
       {/* Batch Detail Modal */}
       <Modal

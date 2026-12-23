@@ -25,6 +25,7 @@ const reportRoutes = require('./routes/reportRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const complianceRoutes = require('./routes/complianceRoutes');
+const scannerRoutes = require('./routes/scannerRoutes');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -109,6 +110,9 @@ app.get('/api/health', async (_req, res) => {
 
 // Public QR passport with limited, non-sensitive traceability details.
 app.get('/api/public/track/:batchCode', batchController.getPublicBatchByCode);
+
+// Real AI Produce Scanner (public/optional-auth upload + authenticated history)
+app.use('/api/scanner', scannerRoutes);
 
 // Public & Auth routes
 app.use('/api/auth/login', loginLimiter);

@@ -4,13 +4,11 @@
 -- Engine: InnoDB | Charset: utf8mb4
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS freshflow_db
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE freshflow_db;
+USE railway;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS push_subscriptions;
+DROP TABLE IF EXISTS produce_scans;
 DROP TABLE IF EXISTS hygiene_checklists;
 DROP TABLE IF EXISTS contact_messages;
 DROP TABLE IF EXISTS audit_logs;
@@ -469,4 +467,59 @@ CREATE TABLE hygiene_checklists (
   KEY idx_hygiene_submitted (submitted_at),
   CONSTRAINT fk_hygiene_warehouse FOREIGN KEY (warehouse_id) REFERENCES warehouses(id) ON DELETE CASCADE,
   CONSTRAINT fk_hygiene_user FOREIGN KEY (submitted_by) REFERENCES users(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 17. produce_scans: Real AI Produce Scanner history linked to batches
+-- ----------------------------------------------------------------------------
+CREATE TABLE produce_scans (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  batch_id INT UNSIGNED DEFAULT NULL,
+  batch_code VARCHAR(40) DEFAULT NULL,
+  scanned_by INT UNSIGNED DEFAULT NULL,
+  produce_name VARCHAR(120) NOT NULL,
+  produce_category VARCHAR(60) DEFAULT NULL,
+  image_url VARCHAR(255) DEFAULT NULL,
+  freshness_score DECIMAL(5,2) NOT NULL,
+  defect_score DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  browning_percent DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  fresh_color_percent DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  surface_uniformity DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  estimated_shelf_life_days SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  grade VARCHAR(40) NOT NULL,
+  defect_classification VARCHAR(200) DEFAULT NULL,
+  confidence_percent DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  recommended_action ENUM('normal_sale', 'temperature_correction', 'discount_sale', 'ngo_donation', 'disposal') NOT NULL DEFAULT 'normal_sale',
+  suggested_discount_percent TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  recommendations_json JSON DEFAULT NULL,
+  metrics_json JSON DEFAULT NULL,
+  ai_engine VARCHAR(60) NOT NULL DEFAULT 'freshflow_cv_v2',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_scans_batch (batch_id),
+  KEY idx_scans_batch_code (batch_code),
+  KEY idx_scans_user (scanned_by),
+  KEY idx_scans_created (created_at),
+  CONSTRAINT fk_scans_batch FOREIGN KEY (batch_id) REFERENCES product_batches(id) ON DELETE SET NULL,
+  CONSTRAINT fk_scans_user FOREIGN KEY (scanned_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 18. push_subscriptions: Web Push API subscriptions for real-time alerts
+-- ----------------------------------------------------------------------------
+CREATE TABLE push_subscriptions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  role VARCHAR(32) NOT NULL,
+  endpoint VARCHAR(700) NOT NULL,
+  p256dh VARCHAR(255) NOT NULL,
+  auth VARCHAR(255) NOT NULL,
+  user_agent VARCHAR(255) DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_push_endpoint (endpoint(500)),
+  KEY idx_push_user (user_id),
+  KEY idx_push_role (role),
+  CONSTRAINT fk_push_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
