@@ -97,7 +97,25 @@ export default function LoginPage() {
           </div>
         </section>
 
-        <div className="freshflow-login-card p-7 sm:p-9">
+        <div
+          className="freshflow-login-card p-7 sm:p-9"
+          onPointerMove={(event) => {
+            const card = event.currentTarget;
+            const rect = card.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+            const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+            card.style.setProperty('--card-rotate-x', `${(-y * 2.5).toFixed(2)}deg`);
+            card.style.setProperty('--card-rotate-y', `${(x * 2.5).toFixed(2)}deg`);
+            card.style.setProperty('--card-shine-x', `${((x + 1) * 50).toFixed(1)}%`);
+            card.style.setProperty('--card-shine-y', `${((y + 1) * 50).toFixed(1)}%`);
+          }}
+          onPointerLeave={(event) => {
+            event.currentTarget.style.setProperty('--card-rotate-x', '0deg');
+            event.currentTarget.style.setProperty('--card-rotate-y', '0deg');
+            event.currentTarget.style.setProperty('--card-shine-x', '50%');
+            event.currentTarget.style.setProperty('--card-shine-y', '50%');
+          }}
+        >
           <Link to="/" className="mb-7 flex items-center gap-3 lg:hidden">
             <div className="freshflow-brand-mark h-11 w-11"><Leaf className="h-6 w-6" /></div>
             <div>
