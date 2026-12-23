@@ -27,6 +27,7 @@ const contactRoutes = require('./routes/contactRoutes');
 const complianceRoutes = require('./routes/complianceRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Strict security headers
 app.disable('x-powered-by');
