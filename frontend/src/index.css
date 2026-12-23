@@ -32,6 +32,7 @@
   .freshflow-input-wrap { border-radius: .7rem; background: rgba(255,255,255,.08); }
   .freshflow-input { width: 100%; border: 1px solid rgba(167, 243, 208, .35); border-radius: .7rem; background: transparent; padding-top: .72rem; padding-bottom: .72rem; color: white; outline: none; transition: .2s; }
   .freshflow-input::placeholder { color: rgba(255,255,255,.55); }
+  select.freshflow-input option { background: #06333d; color: white; }
   .freshflow-input:focus { border-color: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.15); }
   .freshflow-submit { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .7rem; background: linear-gradient(90deg, #10b981, #22c55e); color: #032b2b; font-weight: 800; box-shadow: 0 8px 24px rgba(16,185,129,.25); transition: transform .2s, box-shadow .2s; }
   .freshflow-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(16,185,129,.38); }

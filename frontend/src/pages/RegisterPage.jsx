@@ -58,73 +58,94 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-forest-50 via-white to-emerald-50 px-4 py-12">
+    <div className="freshflow-login flex min-h-screen items-center justify-center px-4 py-10 sm:px-8">
       <SeoHead
         title="Register"
         description="Create your FreshFlow account as a supplier, warehouse manager, transporter, retailer, or NGO partner."
       />
-      <div className="card w-full max-w-xl p-8">
-        <Link to="/" className="mb-6 inline-flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-800 text-emerald-300 shadow">
+      <div
+        className="freshflow-login-card w-full max-w-2xl p-7 sm:p-9"
+        onPointerMove={(event) => {
+          const card = event.currentTarget;
+          const rect = card.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+          const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+          card.style.setProperty('--card-rotate-x', `${(-y * 2.5).toFixed(2)}deg`);
+          card.style.setProperty('--card-rotate-y', `${(x * 2.5).toFixed(2)}deg`);
+          card.style.setProperty('--card-shine-x', `${((x + 1) * 50).toFixed(1)}%`);
+          card.style.setProperty('--card-shine-y', `${((y + 1) * 50).toFixed(1)}%`);
+        }}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.setProperty('--card-rotate-x', '0deg');
+          event.currentTarget.style.setProperty('--card-rotate-y', '0deg');
+          event.currentTarget.style.setProperty('--card-shine-x', '50%');
+          event.currentTarget.style.setProperty('--card-shine-y', '50%');
+        }}
+      >
+        <Link to="/" className="mb-7 inline-flex items-center gap-3">
+          <div className="freshflow-brand-mark h-11 w-11">
             <Leaf className="h-5 w-5" />
           </div>
-          <span className="text-lg font-extrabold text-forest-900">FreshFlow</span>
+          <div>
+            <div className="text-xl font-extrabold text-white">Fresh<span className="text-emerald-400">Flow</span></div>
+            <div className="text-[11px] font-medium tracking-wide text-emerald-300">Cold-Chain Management SaaS</div>
+          </div>
         </Link>
 
-        <h2 className="text-2xl font-bold text-gray-900">Create your FreshFlow account</h2>
-        <p className="mt-1 text-sm text-gray-500">Join the cold-chain network to track produce and cut food waste.</p>
+        <h2 className="text-3xl font-bold text-white">Create your account</h2>
+        <p className="mt-1 text-sm text-white/70">Join the cold-chain network to track produce and cut food waste.</p>
 
         {error && (
-          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</div>
+          <div className="mt-4 rounded-lg border border-red-300/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">{error}</div>
         )}
 
         <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label className="label">Full Name *</label>
-            <input name="full_name" required value={form.full_name} onChange={handleChange} className="input-field" placeholder="e.g., Arjun Mehta" />
+            <label className="freshflow-label">Full Name *</label>
+            <input name="full_name" required value={form.full_name} onChange={handleChange} className="freshflow-input" placeholder="e.g., Arjun Mehta" />
           </div>
           <div>
-            <label className="label">Email *</label>
-            <input name="email" type="email" required value={form.email} onChange={handleChange} className="input-field" placeholder="arjun@example.com" />
+            <label className="freshflow-label">Email *</label>
+            <input name="email" type="email" required value={form.email} onChange={handleChange} className="freshflow-input" placeholder="arjun@example.com" />
           </div>
           <div>
-            <label className="label">Password *</label>
-            <input name="password" type="password" required minLength={6} value={form.password} onChange={handleChange} className="input-field" placeholder="Min. 6 characters" />
+            <label className="freshflow-label">Password *</label>
+            <input name="password" type="password" required minLength={6} value={form.password} onChange={handleChange} className="freshflow-input" placeholder="Min. 6 characters" />
           </div>
           <div>
-            <label className="label">Role *</label>
-            <select name="role" value={form.role} onChange={handleChange} className="input-field">
+            <label className="freshflow-label">Role *</label>
+            <select name="role" value={form.role} onChange={handleChange} className="freshflow-input">
               {ROLE_OPTIONS.map((r) => (
                 <option key={r.value} value={r.value}>{r.label}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="label">Phone</label>
-            <input name="phone" value={form.phone} onChange={handleChange} className="input-field" placeholder="+91-98XXXXXXXX" />
+            <label className="freshflow-label">Phone</label>
+            <input name="phone" value={form.phone} onChange={handleChange} className="freshflow-input" placeholder="+91-98XXXXXXXX" />
           </div>
           <div>
-            <label className="label">Organization / Store / NGO Name</label>
-            <input name="organization_name" value={form.organization_name} onChange={handleChange} className="input-field" placeholder="Organization name" />
+            <label className="freshflow-label">Organization / Store / NGO Name</label>
+            <input name="organization_name" value={form.organization_name} onChange={handleChange} className="freshflow-input" placeholder="Organization name" />
           </div>
           <div>
-            <label className="label">City</label>
-            <input name="city" value={form.city} onChange={handleChange} className="input-field" placeholder="Bengaluru" />
+            <label className="freshflow-label">City</label>
+            <input name="city" value={form.city} onChange={handleChange} className="freshflow-input" placeholder="Bengaluru" />
           </div>
           <div className="sm:col-span-2">
-            <label className="label">Address</label>
-            <input name="address" value={form.address} onChange={handleChange} className="input-field" placeholder="Street, area" />
+            <label className="freshflow-label">Address</label>
+            <input name="address" value={form.address} onChange={handleChange} className="freshflow-input" placeholder="Street, area" />
           </div>
           <div className="sm:col-span-2">
-            <button type="submit" disabled={submitting} className="btn-primary w-full py-2.5">
+            <button type="submit" disabled={submitting} className="freshflow-submit w-full py-3">
               {submitting ? 'Creating account...' : 'Register'} <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </form>
 
-        <p className="mt-5 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-white/70">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-forest-800 hover:underline">
+          <Link to="/login" className="font-semibold text-emerald-300 hover:text-emerald-200 hover:underline">
             Sign in
           </Link>
         </p>
