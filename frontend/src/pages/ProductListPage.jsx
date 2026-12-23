@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import QRCode from 'qrcode';
-import { Search, PlusCircle, Eye, Thermometer, Truck, QrCode, Download, Copy, ExternalLink, ScanLine } from 'lucide-react';
+import { Search, PlusCircle, Eye, Thermometer, Truck, QrCode, Download, Copy, ExternalLink } from 'lucide-react';
 import api, { extractErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -247,15 +247,9 @@ export default function ProductListPage() {
                 to={`/track/${encodeURIComponent(qrBatch.batch_code)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-accent text-xs"
+                className="btn-accent col-span-2 text-xs"
               >
                 <ExternalLink className="h-3.5 w-3.5" /> Open Passport
-              </Link>
-              <Link
-                to={`/scan?batch=${encodeURIComponent(qrBatch.batch_code)}`}
-                className="btn-secondary text-xs"
-              >
-                <ScanLine className="h-3.5 w-3.5" /> AI Scan Batch
               </Link>
             </div>
           </div>

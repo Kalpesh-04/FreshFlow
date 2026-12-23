@@ -21,7 +21,6 @@ import {
   X,
   Wifi,
   WifiOff,
-  ScanLine,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useRealtime } from '../context/RealtimeContext';
@@ -38,7 +37,6 @@ const NAV_ITEMS = [
   { to: '/compliance', label: 'FSSAI Compliance', icon: ShieldCheck, roles: ['admin', 'warehouse_manager', 'supplier', 'retailer', 'ngo'] },
   { to: '/discounts', label: 'Discount Sales', icon: Tag, roles: ['admin', 'retailer'] },
   { to: '/donations', label: 'NGO Donations', icon: HeartHandshake, roles: ['admin', 'ngo', 'warehouse_manager'] },
-  { to: '/scan', label: 'AI Produce Scanner', icon: ScanLine, roles: ['admin', 'supplier', 'warehouse_manager', 'retailer', 'ngo'] },
   { to: '/notifications', label: 'Notifications', icon: Bell, roles: ['admin', 'supplier', 'warehouse_manager', 'transporter', 'retailer', 'ngo'] },
   { to: '/reports', label: 'Reports', icon: FileBarChart2, roles: ['admin', 'warehouse_manager', 'supplier', 'retailer', 'ngo'] },
   { to: '/admin/users', label: 'User Management', icon: Users, roles: ['admin'] },
