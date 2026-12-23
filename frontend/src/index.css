@@ -13,6 +13,7 @@
 @layer components {
   .freshflow-login { background: radial-gradient(ellipse at 75% 8%, #0d7767 0%, transparent 24%), radial-gradient(ellipse at 18% 88%, #064b55 0%, transparent 32%), linear-gradient(135deg, #021b2b 0%, #04333d 48%, #011525 100%); overflow: hidden; position: relative; }
   .freshflow-login::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(110, 231, 183, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 231, 183, .08) 1px, transparent 1px), radial-gradient(rgba(110, 231, 183, .8) 1px, transparent 1px); background-size: 70px 70px, 70px 70px, 100px 100px; mask-image: linear-gradient(to bottom, black, transparent 92%); opacity: .32; animation: freshflow-flow 9s ease-in-out infinite; }
+  .freshflow-login::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .16; background: repeating-linear-gradient(90deg, transparent 0 74px, rgba(103,232,249,.25) 75px, transparent 76px 148px), repeating-linear-gradient(180deg, transparent 0 34px, rgba(52,211,153,.18) 35px, transparent 36px 70px); mask-image: linear-gradient(to bottom, black, transparent 88%); animation: freshflow-flow 13s linear infinite reverse; }
   .freshflow-ambient { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
   .freshflow-ambient::before, .freshflow-ambient::after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 9999px; filter: blur(70px); background: rgba(16, 185, 129, .22); animation: freshflow-orb 12s ease-in-out infinite; }
   .freshflow-ambient::before { left: -80px; top: 18%; } .freshflow-ambient::after { right: -90px; bottom: 5%; animation-delay: -6s; background: rgba(34, 211, 238, .17); }
@@ -26,14 +27,15 @@
   .freshflow-brand-mark { display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; background: linear-gradient(135deg, #22c55e, #10b981); color: #042f2e; box-shadow: 0 0 30px rgba(52, 211, 153, .38); }
   .freshflow-login-card { --card-rotate-x: 0deg; --card-rotate-y: 0deg; --card-shine-x: 50%; --card-shine-y: 50%; position: relative; overflow: hidden; border: 1px solid rgba(167, 243, 208, .48); border-radius: 25px; background: linear-gradient(145deg, rgba(15, 69, 79, .78), rgba(2, 36, 48, .76)); backdrop-filter: blur(22px); transform: perspective(1100px) rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y)); transition: transform .18s ease-out, border-color .25s ease, box-shadow .25s ease; animation: freshflow-card-in .8s cubic-bezier(.2,.8,.2,1) both, freshflow-pulse 5s ease-in-out 1s infinite; }
   .freshflow-login-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--card-shine-x) var(--card-shine-y), rgba(167,243,208,.22), transparent 34%); opacity: .65; transition: background-position .18s ease-out; pointer-events: none; }
-  .freshflow-login-card:hover { border-color: rgba(167, 243, 208, .82); }
+  .freshflow-login-card:hover { border-color: rgba(103, 232, 249, .88); }
+  .freshflow-login-card:active { transform: perspective(1100px) rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y)) scale(.985); border-color: rgba(103, 232, 249, .95); }
   .freshflow-login-card > * { position: relative; z-index: 1; }
   .freshflow-label { display: block; margin-bottom: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.75); }
   .freshflow-input-wrap { border-radius: .7rem; background: rgba(255,255,255,.08); }
   .freshflow-input { width: 100%; border: 1px solid rgba(167, 243, 208, .35); border-radius: .7rem; background: transparent; padding-top: .72rem; padding-bottom: .72rem; color: white; outline: none; transition: .2s; }
   .freshflow-input::placeholder { color: rgba(255,255,255,.55); }
   select.freshflow-input option { background: #06333d; color: white; }
-  .freshflow-input:focus { border-color: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.15); }
+  .freshflow-input:focus { border-color: #67e8f9; box-shadow: 0 0 0 3px rgba(34,211,238,.18), 0 0 22px rgba(34,211,238,.12); }
   .freshflow-submit { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .7rem; background: linear-gradient(90deg, #10b981, #22c55e); color: #032b2b; font-weight: 800; box-shadow: 0 8px 24px rgba(16,185,129,.25); transition: transform .2s, box-shadow .2s; }
   .freshflow-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(16,185,129,.38); }
   .freshflow-submit:active { transform: translateY(1px) scale(.97); box-shadow: 0 4px 14px rgba(16,185,129,.22); }
