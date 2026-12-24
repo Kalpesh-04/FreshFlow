@@ -152,12 +152,12 @@ export default function DashboardPage() {
   const firstName = user?.full_name?.split(' ')[0] || 'User';
 
   const cardCls = darkMode
-    ? 'rounded-2xl border border-white/[0.08] bg-[#181922] text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)]'
-    : 'rounded-2xl border border-indigo-100 bg-white text-gray-900 shadow-sm';
+    ? 'rounded-2xl border border-white/[0.09] bg-[#181924]/62 backdrop-blur-lg text-white shadow-[0_10px_30px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.06)]'
+    : 'rounded-2xl border border-indigo-100/90 bg-white/75 backdrop-blur-lg text-gray-900 shadow-sm';
 
   const innerCardCls = darkMode
-    ? 'rounded-xl border border-white/[0.07] bg-[#1f202c]'
-    : 'rounded-xl border border-gray-200 bg-[#f7f8fc]';
+    ? 'rounded-xl border border-white/[0.07] bg-[#1f2030]/60 backdrop-blur-md'
+    : 'rounded-xl border border-gray-200/80 bg-[#f7f8fc]/80';
 
   const mutedText = darkMode ? 'text-white/55' : 'text-gray-500';
 
@@ -203,10 +203,10 @@ export default function DashboardPage() {
         <div className="grid gap-3 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
           <Link
             to={['supplier', 'admin'].includes(user?.role) ? '/batches/new' : '/products'}
-            className={`group flex h-[78px] items-center justify-center rounded-2xl border transition hover:scale-[1.02] ${
+            className={`group flex h-[78px] items-center justify-center rounded-2xl border backdrop-blur-md transition hover:scale-[1.02] ${
               darkMode
-                ? 'border-amber-300/35 bg-gradient-to-br from-[#2a231b] to-[#1a1820] hover:border-amber-300/60'
-                : 'border-indigo-200 bg-indigo-50 hover:bg-indigo-100'
+                ? 'border-amber-300/40 bg-gradient-to-br from-[#2a2117]/72 to-[#181722]/64 hover:border-amber-300/70'
+                : 'border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100'
             }`}
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#6b5eff] to-[#4a3be8] text-white shadow-[0_0_20px_rgba(93,79,248,0.5)] transition group-hover:scale-110">
@@ -216,10 +216,10 @@ export default function DashboardPage() {
 
           <Link
             to="/compliance"
-            className={`flex h-[78px] items-center gap-3 rounded-2xl border px-4 transition hover:scale-[1.02] ${
+            className={`flex h-[78px] items-center gap-3 rounded-2xl border px-4 backdrop-blur-md transition hover:scale-[1.02] ${
               darkMode
-                ? 'border-amber-300/30 bg-[#181922] hover:border-amber-300/60'
-                : 'border-amber-200 bg-amber-50/60 hover:bg-amber-50'
+                ? 'border-amber-300/35 bg-[#181924]/58 hover:border-amber-300/65'
+                : 'border-amber-200 bg-amber-50/75 hover:bg-amber-50'
             }`}
           >
             <ShieldCheck className="h-5 w-5 shrink-0 text-amber-300" />
@@ -231,10 +231,10 @@ export default function DashboardPage() {
 
           <Link
             to="/temperature"
-            className={`flex h-[78px] items-center gap-3 rounded-2xl border px-4 transition hover:scale-[1.02] ${
+            className={`flex h-[78px] items-center gap-3 rounded-2xl border px-4 backdrop-blur-md transition hover:scale-[1.02] ${
               darkMode
-                ? 'border-emerald-400/25 bg-[#181922] hover:border-emerald-400/55'
-                : 'border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50'
+                ? 'border-amber-200/30 bg-[#181924]/58 hover:border-emerald-400/55'
+                : 'border-emerald-200 bg-emerald-50/75 hover:bg-emerald-50'
             }`}
           >
             <ThermometerSnowflake className="h-5 w-5 shrink-0 text-emerald-400" />
@@ -246,10 +246,10 @@ export default function DashboardPage() {
 
           <Link
             to={user?.role === 'retailer' ? '/discounts' : '/donations'}
-            className={`flex h-[78px] items-center gap-3 rounded-2xl border px-4 transition hover:scale-[1.02] ${
+            className={`flex h-[78px] items-center gap-3 rounded-2xl border px-4 backdrop-blur-md transition hover:scale-[1.02] ${
               darkMode
-                ? 'border-violet-400/30 bg-[#181922] hover:border-violet-400/60'
-                : 'border-violet-200 bg-violet-50/60 hover:bg-violet-50'
+                ? 'border-amber-200/30 bg-[#181924]/58 hover:border-violet-400/60'
+                : 'border-violet-200 bg-violet-50/75 hover:bg-violet-50'
             }`}
           >
             <HeartHandshake className="h-5 w-5 shrink-0 text-violet-400" />

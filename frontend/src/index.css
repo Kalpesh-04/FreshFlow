@@ -653,15 +653,17 @@
 }
 
 .ff-obsidian-dark .card {
-  background: #181922;
+  background: rgba(24, 25, 36, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-color: rgba(255, 255, 255, 0.09);
   border-radius: 18px;
   color: #e6e7ef;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .ff-obsidian-dark .bg-white {
-  background-color: #181922;
+  background-color: rgba(24, 25, 36, 0.68);
 }
 
 .ff-obsidian-dark .bg-gray-50,
@@ -670,7 +672,7 @@
 .ff-obsidian-dark .bg-forest-50\/50,
 .ff-obsidian-dark .bg-forest-50\/40,
 .ff-obsidian-dark .bg-forest-50\/30 {
-  background-color: #1f202c;
+  background-color: rgba(31, 32, 46, 0.60);
 }
 
 .ff-obsidian-dark .border-gray-200,
