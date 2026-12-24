@@ -155,37 +155,42 @@ export default function Layout() {
 
       {/* OUTER PADDING SO THE GOLD-RIBBON BACKDROP FRAMES ALL 4 EDGES */}
       <div className="relative z-10 flex min-h-screen md:h-full w-full items-stretch justify-center p-2 sm:p-4 lg:p-6 xl:p-7">
-        {/* LUMINOUS GOLD-TO-VIOLET GRADIENT BORDER RIM AROUND THE SINGLE FLOATING GLASS WINDOW */}
+        {/* LUMINOUS GOLD-TO-INDIGO HAIRLINE RIM AROUND THE SINGLE FLOATING GLASS WINDOW */}
         <div
-          className={`flex w-full max-w-[1480px] min-h-[calc(100vh-16px)] md:h-full md:min-h-0 rounded-[28px] p-[1.5px] transition-all duration-300 ${
+          className={`flex w-full max-w-[1480px] min-h-[calc(100vh-16px)] md:h-full md:min-h-0 rounded-[24px] p-[1px] transition-all duration-300 ${
             darkMode
-              ? 'bg-[linear-gradient(135deg,rgba(253,224,132,0.58)_0%,rgba(255,255,255,0.18)_24%,rgba(101,87,255,0.28)_52%,rgba(253,224,132,0.48)_100%)] shadow-[0_32px_95px_rgba(0,0,0,0.85),0_0_50px_rgba(245,190,90,0.10)]'
-              : 'bg-[linear-gradient(135deg,rgba(217,179,98,0.48)_0%,rgba(255,255,255,0.85)_35%,rgba(99,85,255,0.30)_70%,rgba(217,179,98,0.42)_100%)] shadow-[0_24px_65px_rgba(32,26,90,0.18)]'
+              ? 'bg-[linear-gradient(135deg,rgba(253,224,132,0.72)_0%,rgba(255,255,255,0.22)_18%,rgba(101,87,255,0.32)_46%,rgba(255,255,255,0.16)_72%,rgba(253,224,132,0.68)_100%)] shadow-[0_34px_100px_rgba(0,0,0,0.90),0_0_48px_rgba(250,204,107,0.12)]'
+              : 'bg-[linear-gradient(135deg,rgba(217,179,98,0.52)_0%,rgba(255,255,255,0.90)_35%,rgba(99,85,255,0.32)_70%,rgba(217,179,98,0.44)_100%)] shadow-[0_24px_65px_rgba(32,26,90,0.18)]'
           }`}
         >
-          {/* SINGLE FLOATING FROSTED GLASS APPLICATION FRAME */}
+          {/* SINGLE FLOATING SMOKED FROSTED-GLASS APPLICATION FRAME */}
           <div
-            className={`relative flex w-full md:h-full overflow-hidden rounded-[26.5px] backdrop-blur-2xl transition-colors duration-300 ${
+            className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-300 ${
               darkMode
-                ? 'bg-[#0e0f17]/80 shadow-[inset_0_1px_0_rgba(253,230,138,0.20),inset_0_-1px_0_rgba(255,255,255,0.06)]'
-                : 'bg-white/76 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
+                ? 'bg-[#0b0b10]/72 shadow-[inset_0_1px_0_rgba(253,230,138,0.24),inset_0_-1px_0_rgba(255,255,255,0.08)]'
+                : 'bg-white/74 shadow-[inset_0_1px_0_rgba(255,255,255,0.92)]'
             }`}
           >
-            {/* Subtle Inner Frosted Glass Ambient Glows */}
+            {/* Subtle Inner Warm-Gold & Indigo Glass Reflection Glows (matches reference screenshot!) */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden z-0 no-print">
               <div
-                className={`absolute -left-16 top-1/4 h-[460px] w-[460px] rounded-full blur-[110px] ${
-                  darkMode ? 'bg-[#5446f5]/24' : 'bg-[#5446f5]/12'
+                className={`absolute -left-16 top-[20%] h-[500px] w-[420px] rounded-full blur-[110px] ${
+                  darkMode ? 'bg-[#5d4ff8]/28' : 'bg-[#5446f5]/12'
                 }`}
               />
               <div
-                className={`absolute right-[-90px] top-[-60px] h-[340px] w-[340px] rounded-full blur-[110px] ${
+                className={`absolute left-[18%] -top-24 h-[260px] w-[420px] rounded-full blur-[95px] ${
                   darkMode ? 'bg-amber-300/14' : 'bg-amber-200/24'
                 }`}
               />
               <div
-                className={`absolute bottom-[-90px] right-[20%] h-[300px] w-[300px] rounded-full blur-[110px] ${
-                  darkMode ? 'bg-[#4f41f2]/16' : 'bg-indigo-200/22'
+                className={`absolute right-[-60px] -top-16 h-[320px] w-[360px] rounded-full blur-[105px] ${
+                  darkMode ? 'bg-amber-300/18' : 'bg-amber-200/26'
+                }`}
+              />
+              <div
+                className={`absolute bottom-[-90px] right-[18%] h-[280px] w-[340px] rounded-full blur-[110px] ${
+                  darkMode ? 'bg-[#4f41f2]/20' : 'bg-indigo-200/22'
                 }`}
               />
             </div>
@@ -315,12 +320,12 @@ export default function Layout() {
 
             {/* RIGHT GLASS CONTENT WORKSPACE (header stays pinned, only content scrolls!) */}
             <div className="relative z-10 flex flex-1 min-w-0 min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5">
-              {/* TOP COMMAND HEADER BAR (Translucent Frosted Glass!) */}
+              {/* TOP COMMAND HEADER BAR (Ultra-thin smoked glass bar matching reference!) */}
               <header
                 className={`mb-4 shrink-0 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-2 sm:px-4 backdrop-blur-xl no-print ${
                   darkMode
-                    ? 'bg-[#171824]/65 border-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                    : 'bg-white/70 border-indigo-100/90 shadow-sm'
+                    ? 'bg-white/[0.03] border-white/[0.10] shadow-[inset_0_1px_0_rgba(255,245,220,0.12)]'
+                    : 'bg-white/62 border-white/80 shadow-sm'
                 }`}
               >
                 {/* Left: Mobile Menu + Segmented Nav Pills */}
@@ -395,7 +400,7 @@ export default function Layout() {
                     placeholder="Search or jump to panel..."
                     className={`w-full rounded-xl border py-1.5 pl-9 pr-11 text-xs outline-none transition ${
                       darkMode
-                        ? 'border-white/[0.10] bg-[#0e0f17]/75 text-white placeholder-white/40 focus:border-[#5d4ff8]'
+                        ? 'border-white/[0.11] bg-white/[0.04] text-white placeholder-white/40 focus:border-amber-300/45'
                         : 'border-gray-200/80 bg-white/85 text-gray-900 placeholder-gray-400 focus:border-[#4a3be8]'
                     }`}
                   />
@@ -427,7 +432,7 @@ export default function Layout() {
 
                 {/* Right: Theme Toggle, Bell, Settings, Export, + Add Batch */}
                 <div className="flex items-center gap-2">
-                  <div className={`hidden sm:flex items-center rounded-xl border p-0.5 text-[11px] font-semibold ${darkMode ? 'border-white/10 bg-[#0e0f17]/70' : 'border-gray-200/80 bg-white/80'}`}>
+                  <div className={`hidden sm:flex items-center rounded-xl border p-0.5 text-[11px] font-semibold ${darkMode ? 'border-white/12 bg-white/[0.04]' : 'border-gray-200/80 bg-white/80'}`}>
                     <button
                       onClick={() => setDarkMode(false)}
                       className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 transition ${!darkMode ? 'bg-[#4a3be8] text-white' : 'text-white/55 hover:text-white'}`}
@@ -446,7 +451,7 @@ export default function Layout() {
                     to="/notifications"
                     title="Notifications"
                     className={`relative flex h-8 w-8 items-center justify-center rounded-xl border transition ${
-                      darkMode ? 'border-white/10 bg-[#0e0f17]/65 text-white/80 hover:border-white/25 hover:text-white' : 'border-gray-200/80 bg-white/80 text-gray-600 hover:text-gray-900'
+                      darkMode ? 'border-white/12 bg-white/[0.04] text-white/80 hover:border-amber-300/40 hover:text-white' : 'border-gray-200/80 bg-white/80 text-gray-600 hover:text-gray-900'
                     }`}
                   >
                     <Bell className="h-4 w-4" />
@@ -459,7 +464,7 @@ export default function Layout() {
                     to="/profile"
                     title={`${user?.full_name} (${formatLabel(user?.role)})`}
                     className={`hidden sm:flex h-8 w-8 items-center justify-center rounded-xl border transition ${
-                      darkMode ? 'border-white/10 bg-[#0e0f17]/65 text-white/80 hover:border-white/25 hover:text-white' : 'border-gray-200/80 bg-white/80 text-gray-600 hover:text-gray-900'
+                      darkMode ? 'border-white/12 bg-white/[0.04] text-white/80 hover:border-amber-300/40 hover:text-white' : 'border-gray-200/80 bg-white/80 text-gray-600 hover:text-gray-900'
                     }`}
                   >
                     <Settings className="h-4 w-4" />
@@ -469,7 +474,7 @@ export default function Layout() {
                     <button
                       onClick={handleQuickExport}
                       className={`hidden xl:inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                        darkMode ? 'border-white/15 bg-[#0e0f17]/65 text-white/90 hover:border-amber-300/45' : 'border-gray-200/80 bg-white/80 text-gray-800 hover:bg-white'
+                        darkMode ? 'border-white/14 bg-white/[0.04] text-white/90 hover:border-amber-300/45' : 'border-gray-200/80 bg-white/80 text-gray-800 hover:bg-white'
                       }`}
                     >
                       <Download className="h-3.5 w-3.5" />

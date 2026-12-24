@@ -152,11 +152,11 @@ export default function DashboardPage() {
   const firstName = user?.full_name?.split(' ')[0] || 'User';
 
   const cardCls = darkMode
-    ? 'rounded-[20px] border border-white/[0.11] bg-[linear-gradient(145deg,rgba(28,30,44,0.56)_0%,rgba(18,19,30,0.46)_100%)] backdrop-blur-xl text-white shadow-[0_14px_36px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.12)]'
-    : 'rounded-[20px] border border-white/75 bg-[linear-gradient(145deg,rgba(255,255,255,0.70)_0%,rgba(244,245,255,0.56)_100%)] backdrop-blur-xl text-gray-900 shadow-[0_10px_30px_rgba(74,59,232,0.08),inset_0_1px_0_rgba(255,255,255,0.9)]';
+    ? 'ff-spec-glass text-white'
+    : 'rounded-[18px] border border-white/75 bg-[linear-gradient(145deg,rgba(255,255,255,0.70)_0%,rgba(244,245,255,0.56)_100%)] backdrop-blur-xl text-gray-900 shadow-[0_10px_30px_rgba(74,59,232,0.08),inset_0_1px_0_rgba(255,255,255,0.9)]';
 
   const innerCardCls = darkMode
-    ? 'rounded-xl border border-white/[0.08] bg-[#1e2030]/50 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+    ? 'rounded-xl ff-spec-inner'
     : 'rounded-xl border border-white/80 bg-white/60 backdrop-blur-md';
 
   const mutedText = darkMode ? 'text-white/55' : 'text-gray-500';
@@ -203,23 +203,23 @@ export default function DashboardPage() {
         <div className="grid gap-3 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
           <Link
             to={['supplier', 'admin'].includes(user?.role) ? '/batches/new' : '/products'}
-            className={`group flex h-[78px] items-center justify-center rounded-2xl border backdrop-blur-md transition hover:scale-[1.02] ${
+            className={`group flex h-[78px] items-center justify-center rounded-2xl transition hover:scale-[1.02] ${
               darkMode
-                ? 'border-amber-300/40 bg-gradient-to-br from-[#2a2117]/72 to-[#181722]/64 hover:border-amber-300/70'
-                : 'border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100'
+                ? 'ff-spec-gold-dashed'
+                : 'border border-dashed border-indigo-300 bg-indigo-50/75 hover:bg-indigo-100'
             }`}
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#6b5eff] to-[#4a3be8] text-white shadow-[0_0_20px_rgba(93,79,248,0.5)] transition group-hover:scale-110">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#6b5eff] to-[#4a3be8] text-white shadow-[0_0_24px_rgba(93,79,248,0.6)] transition group-hover:scale-110">
               <Plus className="h-5 w-5" />
             </span>
           </Link>
 
           <Link
             to="/compliance"
-            className={`flex h-[78px] items-center gap-3 rounded-2xl border px-4 backdrop-blur-md transition hover:scale-[1.02] ${
+            className={`flex h-[78px] items-center gap-3 rounded-2xl px-4 transition hover:scale-[1.02] ${
               darkMode
-                ? 'border-amber-300/35 bg-[#181924]/58 hover:border-amber-300/65'
-                : 'border-amber-200 bg-amber-50/75 hover:bg-amber-50'
+                ? 'ff-spec-gold-tile'
+                : 'border border-amber-200 bg-amber-50/75 hover:bg-amber-50'
             }`}
           >
             <ShieldCheck className="h-5 w-5 shrink-0 text-amber-300" />
@@ -231,10 +231,10 @@ export default function DashboardPage() {
 
           <Link
             to="/temperature"
-            className={`flex h-[78px] items-center gap-3 rounded-2xl border px-4 backdrop-blur-md transition hover:scale-[1.02] ${
+            className={`flex h-[78px] items-center gap-3 rounded-2xl px-4 transition hover:scale-[1.02] ${
               darkMode
-                ? 'border-amber-200/30 bg-[#181924]/58 hover:border-emerald-400/55'
-                : 'border-emerald-200 bg-emerald-50/75 hover:bg-emerald-50'
+                ? 'ff-spec-gold-tile'
+                : 'border border-emerald-200 bg-emerald-50/75 hover:bg-emerald-50'
             }`}
           >
             <ThermometerSnowflake className="h-5 w-5 shrink-0 text-emerald-400" />
@@ -246,10 +246,10 @@ export default function DashboardPage() {
 
           <Link
             to={user?.role === 'retailer' ? '/discounts' : '/donations'}
-            className={`flex h-[78px] items-center gap-3 rounded-2xl border px-4 backdrop-blur-md transition hover:scale-[1.02] ${
+            className={`flex h-[78px] items-center gap-3 rounded-2xl px-4 transition hover:scale-[1.02] ${
               darkMode
-                ? 'border-amber-200/30 bg-[#181924]/58 hover:border-violet-400/60'
-                : 'border-violet-200 bg-violet-50/75 hover:bg-violet-50'
+                ? 'ff-spec-gold-tile'
+                : 'border border-violet-200 bg-violet-50/75 hover:bg-violet-50'
             }`}
           >
             <HeartHandshake className="h-5 w-5 shrink-0 text-violet-400" />
@@ -423,8 +423,8 @@ export default function DashboardPage() {
             </Link>
           </div>
 
-          {/* Vibrant Indigo Feature CTA Card ("Go premium!" equivalent!) */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#6355ff] via-[#5142f2] to-[#3f31d4] p-6 text-center text-white shadow-[0_14px_40px_rgba(81,66,242,0.42)]">
+          {/* Vibrant Indigo Feature CTA Card with warm-gold upper-right glow flare! */}
+          <div className="ff-spec-cta relative overflow-hidden rounded-[18px] p-6 text-center text-white">
             <div className="mx-auto mb-2.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
               <Gift className="h-6 w-6 text-amber-300" />
             </div>
