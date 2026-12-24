@@ -163,14 +163,23 @@ export default function Layout() {
               : 'bg-[linear-gradient(135deg,rgba(217,179,98,0.52)_0%,rgba(255,255,255,0.90)_35%,rgba(99,85,255,0.32)_70%,rgba(217,179,98,0.44)_100%)] shadow-[0_24px_65px_rgba(32,26,90,0.18)]'
           }`}
         >
-          {/* SINGLE FLOATING SMOKED FROSTED-GLASS APPLICATION FRAME */}
+          {/* SINGLE FLOATING PURE GLOSSY CRYSTAL-GLASS APPLICATION FRAME */}
           <div
-            className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-300 ${
+            className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] backdrop-blur-2xl backdrop-saturate-[185%] transition-colors duration-300 ${
               darkMode
-                ? 'bg-[#0b0b10]/72 shadow-[inset_0_1px_0_rgba(253,230,138,0.24),inset_0_-1px_0_rgba(255,255,255,0.08)]'
-                : 'bg-white/74 shadow-[inset_0_1px_0_rgba(255,255,255,0.92)]'
+                ? 'bg-[linear-gradient(155deg,rgba(255,255,255,0.09)_0%,rgba(14,15,24,0.44)_30%,rgba(9,10,16,0.58)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.34),inset_1px_0_0_rgba(255,245,220,0.18),inset_0_-1px_0_rgba(255,255,255,0.10)]'
+                : 'bg-[linear-gradient(155deg,rgba(255,255,255,0.72)_0%,rgba(248,249,255,0.48)_45%,rgba(238,240,255,0.56)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98)]'
             }`}
           >
+            {/* Subtle glossy top diagonal light reflection sheen */}
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[38%] z-0 no-print"
+              style={{
+                background: darkMode
+                  ? 'linear-gradient(170deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 50%, transparent 100%)'
+                  : 'linear-gradient(170deg, rgba(255,255,255,0.55) 0%, transparent 100%)',
+              }}
+            />
             {/* Subtle Inner Warm-Gold & Indigo Glass Reflection Glows (matches reference screenshot!) */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden z-0 no-print">
               <div
@@ -320,12 +329,12 @@ export default function Layout() {
 
             {/* RIGHT GLASS CONTENT WORKSPACE (header stays pinned, only content scrolls!) */}
             <div className="relative z-10 flex flex-1 min-w-0 min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5">
-              {/* TOP COMMAND HEADER BAR (Ultra-thin smoked glass bar matching reference!) */}
+              {/* TOP COMMAND HEADER BAR (Pure glossy crystal bar!) */}
               <header
-                className={`mb-4 shrink-0 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-2 sm:px-4 backdrop-blur-xl no-print ${
+                className={`mb-4 shrink-0 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-2 sm:px-4 backdrop-blur-xl backdrop-saturate-[175%] no-print ${
                   darkMode
-                    ? 'bg-white/[0.03] border-white/[0.10] shadow-[inset_0_1px_0_rgba(255,245,220,0.12)]'
-                    : 'bg-white/62 border-white/80 shadow-sm'
+                    ? 'bg-[linear-gradient(160deg,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.035)_45%,rgba(10,11,18,0.22)_100%)] border-white/[0.20] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.24)]'
+                    : 'bg-[linear-gradient(160deg,rgba(255,255,255,0.82)_0%,rgba(255,255,255,0.46)_100%)] border-white/90 shadow-[inset_0_1.5px_0_rgba(255,255,255,1),0_8px_20px_rgba(74,59,232,0.06)]'
                 }`}
               >
                 {/* Left: Mobile Menu + Segmented Nav Pills */}
