@@ -7,8 +7,6 @@ import {
   ArrowRight,
   AlertCircle,
   Loader2,
-  Pause,
-  Play,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -46,9 +44,8 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [activeScene, setActiveScene] = useState(0);
-  const [motionPaused, setMotionPaused] = useState(false);
 
-  const motionEnabled = !reducedMotion && !motionPaused && pageVisible;
+  const motionEnabled = !reducedMotion && pageVisible;
 
   useEffect(() => {
     if (!motionEnabled) return undefined;
@@ -135,18 +132,6 @@ export default function RegisterPage() {
             <span className="ff-auth-logo"><Leaf className="h-6 w-6" /></span>
             <span>Fresh<span className="ff-auth-accent">Flow</span></span>
           </Link>
-
-          <button
-            type="button"
-            className="ff-auth-motion-toggle"
-            onClick={() => setMotionPaused((prev) => !prev)}
-            disabled={reducedMotion}
-            aria-pressed={motionPaused}
-            title={reducedMotion ? 'Reduced motion is enabled in your system preferences' : undefined}
-          >
-            {motionPaused || reducedMotion ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            <span>{reducedMotion ? 'Reduced motion' : motionPaused ? 'Resume motion' : 'Pause motion'}</span>
-          </button>
         </header>
 
         <main className="ff-auth-main ff-auth-main-register">
