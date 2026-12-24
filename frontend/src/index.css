@@ -639,6 +639,36 @@
   animation: floatSlow 14s ease-in-out infinite reverse;
 }
 
+/* Spatial Glassmorphic Panel Harmony (applies clean crisp contrast to every inner module inside Layout) */
+.ff-spatial-panel .card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.65);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  color: #1f2937;
+}
+
+.ff-spatial-dark > div > div > h2,
+.ff-spatial-dark > div > h2,
+.ff-spatial-dark > div > div > h3,
+.ff-spatial-dark > div > h3,
+.ff-spatial-dark > div > div > div > h2 {
+  color: #ffffff;
+}
+
+.ff-spatial-dark > div > div > p,
+.ff-spatial-dark > div > p,
+.ff-spatial-dark > div > div > div > p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ff-spatial-dark .card p,
+.ff-spatial-dark .card h2,
+.ff-spatial-dark .card h3,
+.ff-spatial-dark .card h4 {
+  color: inherit;
+}
+
 /* ==========================================================================
    FreshFlow Animated Section Backgrounds (GPU-friendly, reduced-motion safe)
    ========================================================================== */
