@@ -90,29 +90,9 @@ export default function RegisterPage() {
     page.style.setProperty('--pointer-y', `${y.toFixed(1)}%`);
   };
 
-  const handleCardPointerMove = (event) => {
-    if (!motionEnabled) return;
-    const card = event.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-    card.style.setProperty('--tilt-x', `${(-y * 2.4).toFixed(2)}deg`);
-    card.style.setProperty('--tilt-y', `${(x * 2.4).toFixed(2)}deg`);
-    card.style.setProperty('--shine-x', `${((x + 1) * 50).toFixed(1)}%`);
-    card.style.setProperty('--shine-y', `${((y + 1) * 50).toFixed(1)}%`);
-  };
-
-  const handleCardPointerLeave = (event) => {
-    const card = event.currentTarget;
-    card.style.setProperty('--tilt-x', '0deg');
-    card.style.setProperty('--tilt-y', '0deg');
-    card.style.setProperty('--shine-x', '50%');
-    card.style.setProperty('--shine-y', '35%');
-  };
-
   return (
     <div
-      className={`ff-auth-page${motionEnabled ? '' : ' ff-auth-motion-off'}`}
+      className={`ff-auth-page ff-auth-page-locked${motionEnabled ? '' : ' ff-auth-motion-off'}`}
       onPointerMove={handlePagePointerMove}
     >
       <SeoHead
@@ -150,29 +130,24 @@ export default function RegisterPage() {
           </section>
 
           <div className="ff-auth-arrival">
-            <div className="ff-auth-float">
-              <div className="ff-auth-tilt-wrap">
-                <div
-                  className="ff-auth-card"
-                  onPointerMove={handleCardPointerMove}
-                  onPointerLeave={handleCardPointerLeave}
-                >
-                  <div className="ff-auth-card-shimmer" aria-hidden="true" />
-                  <div className="ff-auth-card-content">
-                    <div className="ff-auth-card-heading" style={{ marginBottom: '20px' }}>
-                      <div className="ff-auth-card-icon"><Leaf className="h-6 w-6" /></div>
-                      <h2>Create your account</h2>
-                      <p>Join the cold-chain network to track produce and cut food waste.</p>
-                    </div>
+            <div className="ff-auth-card ff-auth-card-scroll">
+              <div className="ff-auth-card-shimmer" aria-hidden="true" />
+              <div className="ff-auth-card-content">
+                <div className="ff-auth-card-heading shrink-0" style={{ marginBottom: '16px' }}>
+                  <div className="ff-auth-card-icon"><Leaf className="h-6 w-6" /></div>
+                  <h2>Create your account</h2>
+                  <p>Join the cold-chain network to track produce and cut food waste.</p>
+                </div>
 
-                    {error && (
-                      <div className="ff-auth-message ff-auth-message-error" role="alert">
-                        <AlertCircle className="h-4 w-4" />
-                        <span>{error}</span>
-                      </div>
-                    )}
+                {error && (
+                  <div className="ff-auth-message ff-auth-message-error shrink-0" role="alert">
+                    <AlertCircle className="h-4 w-4" />
+                    <span>{error}</span>
+                  </div>
+                )}
 
-                    <form onSubmit={handleSubmit} className="grid gap-3.5 sm:grid-cols-2">
+                <div className="ff-auth-card-body-scroll">
+                  <form onSubmit={handleSubmit} className="grid gap-3.5 sm:grid-cols-2 pb-1">
                       <div className="sm:col-span-2">
                         <label className="ff-auth-label">Full Name *</label>
                         <div className="ff-auth-field ff-auth-field-plain">
@@ -312,12 +287,11 @@ export default function RegisterPage() {
                       </div>
                     </form>
 
-                    <p className="ff-auth-register" style={{ marginTop: '20px' }}>
+                    <p className="ff-auth-register" style={{ marginTop: '18px' }}>
                       Already have an account?{' '}
                       <Link to="/login">Sign in</Link>
                     </p>
                   </div>
-                </div>
               </div>
             </div>
           </div>

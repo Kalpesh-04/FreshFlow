@@ -85,7 +85,18 @@
 .ff-auth-field-plain select { padding-left: 15px; }
 .ff-auth-field input:focus,
 .ff-auth-field select:focus { border-color: #78e6b6; background: #08241fe8; box-shadow: 0 0 0 3px #58e8a71f; }
-.ff-auth-main-register { grid-template-columns: minmax(0, .82fr) minmax(380px, 590px); gap: clamp(28px, 5vw, 88px); padding: 36px 0 32px; }
+.ff-auth-main-register { grid-template-columns: minmax(0, .82fr) minmax(380px, 590px); gap: clamp(28px, 5vw, 88px); padding: 18px 0 18px; min-height: 0; }
+.ff-auth-page-locked { height: 100vh; height: 100svh; overflow: hidden; }
+.ff-auth-page-locked .ff-auth-shell { height: 100svh; min-height: 0; overflow: hidden; padding-top: 22px; padding-bottom: 22px; }
+.ff-auth-page-locked .ff-auth-float,
+.ff-auth-page-locked .ff-auth-card { animation: none !important; transform: none !important; }
+.ff-auth-card-scroll { max-height: calc(100svh - 126px); display: flex; flex-direction: column; padding: clamp(22px, 2.5vw, 34px); }
+.ff-auth-card-scroll .ff-auth-card-content { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.ff-auth-card-body-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(135, 250, 200, 0.28) transparent; }
+.ff-auth-card-body-scroll::-webkit-scrollbar { width: 5px; }
+.ff-auth-card-body-scroll::-webkit-scrollbar-track { background: transparent; }
+.ff-auth-card-body-scroll::-webkit-scrollbar-thumb { background: rgba(135, 250, 200, 0.26); border-radius: 999px; }
+.ff-auth-card-body-scroll::-webkit-scrollbar-thumb:hover { background: rgba(135, 250, 200, 0.48); }
 @media (max-width: 980px) { .ff-auth-main-register { grid-template-columns: minmax(0, 1fr); } .ff-auth-main-register .ff-auth-intro { display: none; } }
 .ff-auth-field:focus-within > svg { color: #91f5c6; }
 .ff-auth-password input { padding-right: 49px; }
