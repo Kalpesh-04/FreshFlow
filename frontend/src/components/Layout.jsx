@@ -129,7 +129,7 @@ export default function Layout() {
 
   return (
     <div
-      className={`relative min-h-screen w-full transition-colors duration-300 ${
+      className={`relative min-h-screen md:h-screen md:overflow-hidden w-full transition-colors duration-300 ${
         darkMode ? 'ff-obsidian-shell bg-[#060608] text-white' : 'ff-pearl-shell bg-[#e8eaf4] text-gray-900'
       }`}
     >
@@ -154,10 +154,10 @@ export default function Layout() {
       </div>
 
       {/* OUTER PADDING SO THE GOLD-RIBBON BACKDROP FRAMES ALL 4 EDGES */}
-      <div className="relative z-10 flex min-h-screen w-full items-stretch justify-center p-2 sm:p-5 lg:p-8 xl:p-10">
+      <div className="relative z-10 flex min-h-screen md:h-full w-full items-stretch justify-center p-2 sm:p-4 lg:p-6 xl:p-7">
         {/* LUMINOUS GOLD-TO-VIOLET GRADIENT BORDER RIM AROUND THE SINGLE FLOATING GLASS WINDOW */}
         <div
-          className={`flex w-full max-w-[1480px] min-h-[calc(100vh-16px)] sm:min-h-[calc(100vh-40px)] lg:min-h-[calc(100vh-64px)] rounded-[28px] p-[1.5px] transition-all duration-300 ${
+          className={`flex w-full max-w-[1480px] min-h-[calc(100vh-16px)] md:h-full md:min-h-0 rounded-[28px] p-[1.5px] transition-all duration-300 ${
             darkMode
               ? 'bg-[linear-gradient(135deg,rgba(253,224,132,0.58)_0%,rgba(255,255,255,0.18)_24%,rgba(101,87,255,0.28)_52%,rgba(253,224,132,0.48)_100%)] shadow-[0_32px_95px_rgba(0,0,0,0.85),0_0_50px_rgba(245,190,90,0.10)]'
               : 'bg-[linear-gradient(135deg,rgba(217,179,98,0.48)_0%,rgba(255,255,255,0.85)_35%,rgba(99,85,255,0.30)_70%,rgba(217,179,98,0.42)_100%)] shadow-[0_24px_65px_rgba(32,26,90,0.18)]'
@@ -165,7 +165,7 @@ export default function Layout() {
         >
           {/* SINGLE FLOATING FROSTED GLASS APPLICATION FRAME */}
           <div
-            className={`relative flex w-full overflow-hidden rounded-[26.5px] backdrop-blur-2xl transition-colors duration-300 ${
+            className={`relative flex w-full md:h-full overflow-hidden rounded-[26.5px] backdrop-blur-2xl transition-colors duration-300 ${
               darkMode
                 ? 'bg-[#0e0f17]/80 shadow-[inset_0_1px_0_rgba(253,230,138,0.20),inset_0_-1px_0_rgba(255,255,255,0.06)]'
                 : 'bg-white/76 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
@@ -190,8 +190,8 @@ export default function Layout() {
               />
             </div>
 
-            {/* LEFT CURVED INDIGO-VIOLET BLADE SIDEBAR (Flush inside the rounded glass frame!) */}
-            <aside className="hidden md:flex relative z-10 w-[82px] shrink-0 flex-col items-center justify-center no-print select-none">
+            {/* LEFT CURVED INDIGO-VIOLET BLADE SIDEBAR (Fixed height inside glass frame — never scrolls!) */}
+            <aside className="hidden md:flex relative z-10 h-full w-[82px] shrink-0 flex-col items-center justify-center overflow-hidden no-print select-none">
               {/* Custom SVG S-Curve Blade Background + Thin Warm-Gold Rim Highlight */}
               <svg
                 viewBox="0 0 82 900"
@@ -225,7 +225,7 @@ export default function Layout() {
               </svg>
 
               {/* Centered Vertical Icon Stack inside the Curved Blade */}
-              <nav className="relative z-10 flex w-[76px] self-start flex-col items-center gap-1.5 py-5 pr-1.5">
+              <nav className="relative z-10 flex w-[76px] self-start flex-col items-center justify-center gap-1 py-4 pr-1.5">
                 {visibleRail.map((item) => {
                   const Icon = item.icon;
                   const isHighlightedBadge = item.badge === 'HUB';
@@ -239,24 +239,24 @@ export default function Layout() {
                       className={({ isActive }) =>
                         `relative flex shrink-0 items-center justify-center transition-all duration-200 ${
                           isActive
-                            ? 'h-12 w-12 rounded-[16px] bg-white text-[#4f41f2] ring-1 ring-[#161722] shadow-[0_8px_22px_rgba(0,0,0,0.30)] scale-[1.04]'
+                            ? 'h-10 w-10 lg:h-11 lg:w-11 rounded-[15px] bg-white text-[#4f41f2] ring-1 ring-[#161722] shadow-[0_8px_22px_rgba(0,0,0,0.30)] scale-[1.04]'
                             : isHighlightedBadge
-                            ? 'h-11 w-11 rounded-[14px] bg-white/[0.12] text-white hover:bg-white/[0.22]'
-                            : 'h-10 w-10 rounded-[14px] text-white/85 hover:bg-white/15 hover:text-white'
+                            ? 'h-9 w-9 lg:h-10 lg:w-10 rounded-[13px] bg-white/[0.12] text-white hover:bg-white/[0.22]'
+                            : 'h-8 w-8 lg:h-9 lg:w-9 rounded-[12px] text-white/85 hover:bg-white/15 hover:text-white'
                         }`
                       }
                     >
-                      <Icon className="h-[19px] w-[19px]" strokeWidth={1.85} />
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
                       {item.badge && (
-                        <span className="absolute -right-2 -top-1 rounded-full bg-[#2ee56e] px-1.5 py-[1px] text-[8.5px] font-black tracking-wide text-[#052e16] shadow-[0_0_12px_rgba(46,229,110,0.75)]">
+                        <span className="absolute -right-2 -top-1 rounded-full bg-[#2ee56e] px-1.5 py-[1px] text-[8px] font-black tracking-wide text-[#052e16] shadow-[0_0_12px_rgba(46,229,110,0.75)]">
                           PRO
                         </span>
                       )}
                       {isYellowDot && unreadCount > 0 && (
-                        <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#facc15] shadow-[0_0_8px_rgba(250,204,21,0.9)]" />
+                        <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-[#facc15] shadow-[0_0_8px_rgba(250,204,21,0.9)]" />
                       )}
                       {isTealDot && (
-                        <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#2dd4bf] shadow-[0_0_8px_rgba(45,212,191,0.9)]" />
+                        <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-[#2dd4bf] shadow-[0_0_8px_rgba(45,212,191,0.9)]" />
                       )}
                     </NavLink>
                   );
@@ -265,9 +265,9 @@ export default function Layout() {
                 <button
                   onClick={handleLogout}
                   title={`Sign Out (${user?.full_name})`}
-                  className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-white/75 transition hover:bg-rose-500/85 hover:text-white"
+                  className="mt-0.5 flex h-8 w-8 lg:h-9 lg:w-9 shrink-0 items-center justify-center rounded-[12px] text-white/75 transition hover:bg-rose-500/85 hover:text-white"
                 >
-                  <LogOut className="h-[19px] w-[19px]" strokeWidth={1.85} />
+                  <LogOut className="h-[17px] w-[17px]" strokeWidth={1.85} />
                 </button>
               </nav>
             </aside>
@@ -313,11 +313,11 @@ export default function Layout() {
               </div>
             )}
 
-            {/* RIGHT GLASS CONTENT WORKSPACE */}
-            <div className="relative z-10 flex-1 min-w-0 p-3 sm:p-4 lg:p-6">
+            {/* RIGHT GLASS CONTENT WORKSPACE (header stays pinned, only content scrolls!) */}
+            <div className="relative z-10 flex flex-1 min-w-0 min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5">
               {/* TOP COMMAND HEADER BAR (Translucent Frosted Glass!) */}
               <header
-                className={`mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-2 sm:px-4 backdrop-blur-xl no-print ${
+                className={`mb-4 shrink-0 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-2 sm:px-4 backdrop-blur-xl no-print ${
                   darkMode
                     ? 'bg-[#171824]/65 border-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
                     : 'bg-white/70 border-indigo-100/90 shadow-sm'
@@ -501,8 +501,12 @@ export default function Layout() {
                 </div>
               </header>
 
-              {/* PANEL CONTENT */}
-              <main className={isDashboard ? '' : `ff-obsidian-panel ${darkMode ? 'ff-obsidian-dark' : 'ff-obsidian-light'}`}>
+              {/* SCROLLABLE PANEL CONTENT (side panel & top header remain stationary!) */}
+              <main
+                className={`md:flex-1 md:min-h-0 md:overflow-y-auto md:pr-1.5 pb-2 ${
+                  darkMode ? 'ff-glass-scroll' : 'ff-glass-scroll-light'
+                } ${isDashboard ? '' : `ff-obsidian-panel ${darkMode ? 'ff-obsidian-dark' : 'ff-obsidian-light'}`}`}
+              >
                 <Outlet context={{ darkMode, setDarkMode }} />
               </main>
             </div>
