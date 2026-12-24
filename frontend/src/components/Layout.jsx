@@ -165,19 +165,19 @@ export default function Layout() {
         >
           {/* SINGLE FLOATING GLOSSY TRANSPARENT GLASS APPLICATION FRAME */}
           <div
-            className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] backdrop-blur-[16px] backdrop-saturate-[165%] transition-colors duration-300 ${
+            className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] backdrop-blur-[20px] backdrop-saturate-[155%] transition-colors duration-300 ${
               darkMode
-                ? 'bg-[linear-gradient(150deg,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0.025)_34%,rgba(8,10,18,0.18)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,245,220,0.22),inset_0_-1px_0_rgba(255,255,255,0.14)]'
-                : 'bg-[linear-gradient(150deg,rgba(255,255,255,0.54)_0%,rgba(248,249,255,0.28)_45%,rgba(238,240,255,0.34)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98)]'
+                ? 'bg-[linear-gradient(150deg,rgba(22,22,32,0.52)_0%,rgba(12,12,19,0.58)_45%,rgba(10,10,16,0.64)_100%)] shadow-[inset_0_1px_0_rgba(253,230,138,0.24),inset_1px_0_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(255,255,255,0.08)]'
+                : 'bg-[linear-gradient(150deg,rgba(255,255,255,0.68)_0%,rgba(248,249,255,0.46)_45%,rgba(238,240,255,0.52)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98)]'
             }`}
           >
-            {/* Crisp glossy top diagonal light reflection sheen */}
+            {/* Subtle glossy top diagonal reflection sheen */}
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[36%] z-0 no-print"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[32%] z-0 no-print"
               style={{
                 background: darkMode
-                  ? 'linear-gradient(168deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 48%, transparent 100%)'
-                  : 'linear-gradient(168deg, rgba(255,255,255,0.58) 0%, transparent 100%)',
+                  ? 'linear-gradient(172deg, rgba(255,255,255,0.055) 0%, transparent 100%)'
+                  : 'linear-gradient(172deg, rgba(255,255,255,0.52) 0%, transparent 100%)',
               }}
             />
             {/* Subtle Inner Warm-Gold & Indigo Glass Reflection Glows (matches reference screenshot!) */}
@@ -329,12 +329,10 @@ export default function Layout() {
 
             {/* RIGHT GLASS CONTENT WORKSPACE (header stays pinned, only content scrolls!) */}
             <div className="relative z-10 flex flex-1 min-w-0 min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5">
-              {/* TOP COMMAND HEADER BAR (Glossy transparent crystal bar!) */}
+              {/* TOP COMMAND HEADER BAR (Single seamless top strip matching screenshot!) */}
               <header
-                className={`mb-4 shrink-0 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-2 sm:px-4 backdrop-blur-lg backdrop-saturate-[165%] no-print ${
-                  darkMode
-                    ? 'bg-[linear-gradient(158deg,rgba(255,255,255,0.11)_0%,rgba(255,255,255,0.025)_46%,rgba(10,12,20,0.12)_100%)] border-white/[0.24] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.38),0_8px_24px_rgba(0,0,0,0.20)]'
-                    : 'bg-[linear-gradient(158deg,rgba(255,255,255,0.62)_0%,rgba(255,255,255,0.28)_100%)] border-white/90 shadow-[inset_0_1.5px_0_rgba(255,255,255,1),0_8px_20px_rgba(74,59,232,0.06)]'
+                className={`mb-4 shrink-0 flex flex-wrap items-center justify-between gap-3 border-b pb-3 pt-0.5 no-print ${
+                  darkMode ? 'border-white/[0.10]' : 'border-indigo-200/70'
                 }`}
               >
                 {/* Left: Mobile Menu + Segmented Nav Pills */}

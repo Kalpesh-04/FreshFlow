@@ -654,114 +654,97 @@
   color: rgba(255, 255, 255, 0.64);
 }
 
-/* Primary GLOSSY TRANSPARENT clear glass boxes (ALL panels!) */
+/* Primary GLOSSY glass panels — exact dark smoked crystal tone from reference screenshot */
 .ff-obsidian-dark .card,
 .ff-spec-glass {
   position: relative;
   background:
     linear-gradient(
-      152deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.045) 28%,
-      rgba(255, 255, 255, 0.01) 36%,
-      rgba(10, 12, 20, 0.12) 68%,
-      rgba(6, 8, 16, 0.18) 100%
+      160deg,
+      rgba(255, 255, 255, 0.065) 0%,
+      rgba(20, 21, 30, 0.44) 36%,
+      rgba(12, 13, 20, 0.56) 100%
     ),
-    radial-gradient(100% 75% at 96% 0%, rgba(253, 224, 132, 0.09) 0%, transparent 48%);
-  backdrop-filter: blur(18px) saturate(165%) brightness(1.06);
-  -webkit-backdrop-filter: blur(18px) saturate(165%) brightness(1.06);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 18px;
-  color: #f6f7fc;
+    radial-gradient(110% 80% at 96% 0%, rgba(253, 224, 132, 0.06) 0%, transparent 48%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  color: #f4f5fa;
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.28),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
-    inset 1px 0 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+    0 12px 32px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Warm-gold glossy transparent crystal shortcut tiles */
+/* Warm-gold glossy shortcut tiles */
 .ff-spec-gold-tile {
   background: linear-gradient(
-    152deg,
-    rgba(255, 248, 225, 0.16) 0%,
-    rgba(253, 224, 132, 0.05) 32%,
-    rgba(12, 12, 20, 0.12) 38%,
-    rgba(8, 10, 18, 0.18) 100%
+    160deg,
+    rgba(255, 244, 210, 0.075) 0%,
+    rgba(18, 18, 25, 0.52) 42%,
+    rgba(12, 12, 18, 0.58) 100%
   );
-  backdrop-filter: blur(18px) saturate(170%) brightness(1.06);
-  -webkit-backdrop-filter: blur(18px) saturate(170%) brightness(1.06);
-  border: 1px solid rgba(253, 224, 132, 0.50);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(250, 204, 107, 0.36);
   box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.24),
-    inset 0 1.5px 0 rgba(255, 248, 220, 0.48),
-    inset 1px 0 0 rgba(253, 230, 138, 0.26),
-    inset 0 0 22px rgba(250, 204, 107, 0.06);
+    0 10px 26px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(253, 230, 138, 0.26);
 }
 .ff-spec-gold-tile:hover {
-  border-color: rgba(253, 230, 138, 0.82);
+  border-color: rgba(253, 230, 138, 0.72);
   box-shadow:
-    0 16px 36px rgba(0, 0, 0, 0.34),
-    inset 0 1.5px 0 rgba(255, 250, 230, 0.62),
-    0 0 24px rgba(250, 204, 107, 0.22);
+    0 14px 32px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 248, 220, 0.42),
+    0 0 20px rgba(250, 204, 107, 0.18);
 }
 
 .ff-spec-gold-dashed {
-  background: linear-gradient(
-    152deg,
-    rgba(255, 246, 214, 0.14) 0%,
-    rgba(253, 211, 128, 0.04) 36%,
-    rgba(14, 12, 16, 0.14) 100%
-  );
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  border: 1px dashed rgba(253, 224, 132, 0.66);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 248, 220, 0.34),
-    inset 0 0 24px rgba(250, 204, 107, 0.08);
+  background:
+    radial-gradient(85% 110% at 50% 50%, rgba(253, 211, 128, 0.08) 0%, rgba(18, 15, 14, 0.46) 72%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px dashed rgba(250, 204, 107, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.18);
 }
 .ff-spec-gold-dashed:hover {
-  border-color: rgba(253, 230, 138, 0.92);
+  border-color: rgba(253, 230, 138, 0.85);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 250, 230, 0.48),
-    inset 0 0 32px rgba(250, 204, 107, 0.16),
-    0 0 24px rgba(250, 204, 107, 0.24);
+    inset 0 1px 0 rgba(255, 250, 230, 0.30),
+    0 0 22px rgba(250, 204, 107, 0.20);
 }
 
-/* Glossy transparent nested crystal panes */
+/* Crisp smoked nested glass panes */
 .ff-spec-inner {
   background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.025) 38%,
-    rgba(10, 11, 18, 0.10) 100%
+    160deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(16, 17, 25, 0.42) 100%
   );
-  backdrop-filter: blur(10px) saturate(155%);
-  -webkit-backdrop-filter: blur(10px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 4px 14px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-/* Glossy transparent Liquid-Indigo crystal CTA card */
+/* Vibrant Liquid-Indigo CTA card with warm-gold upper-right glow flare */
 .ff-spec-cta {
   background:
     linear-gradient(
       152deg,
-      rgba(255, 255, 255, 0.28) 0%,
-      rgba(255, 255, 255, 0.08) 28%,
-      rgba(255, 255, 255, 0) 35%
+      rgba(255, 255, 255, 0.20) 0%,
+      rgba(255, 255, 255, 0.04) 30%,
+      rgba(255, 255, 255, 0) 36%
     ),
-    radial-gradient(75% 85% at 88% 12%, rgba(253, 211, 128, 0.46) 0%, rgba(253, 211, 128, 0.08) 40%, transparent 74%),
-    linear-gradient(145deg, rgba(107, 94, 255, 0.62) 0%, rgba(80, 66, 242, 0.54) 55%, rgba(58, 44, 210, 0.64) 100%);
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid rgba(255, 248, 225, 0.48);
+    radial-gradient(75% 85% at 88% 12%, rgba(253, 211, 128, 0.48) 0%, rgba(253, 211, 128, 0.10) 38%, transparent 72%),
+    linear-gradient(145deg, rgba(107, 94, 255, 0.86) 0%, rgba(80, 66, 242, 0.82) 55%, rgba(58, 44, 210, 0.90) 100%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 248, 225, 0.34);
   box-shadow:
-    0 16px 42px rgba(79, 65, 242, 0.36),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.60),
-    inset 1px 0 0 rgba(255, 255, 255, 0.28);
+    0 16px 40px rgba(79, 65, 242, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44);
 }
 
 /* Strip opaque light Tailwind gradients inside dark glass cards */

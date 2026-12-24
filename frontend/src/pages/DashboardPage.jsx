@@ -261,15 +261,15 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* MAIN 3-COLUMN BENTO GRID (Matches reference layout exactly!) */}
-      <div className="grid gap-4 lg:grid-cols-12">
-        {/* === COLUMN 1 (Left, 4 cols): Notifications + Active Progress Bars === */}
-        <div className="space-y-4 lg:col-span-4">
+      {/* MAIN 3-COLUMN EQUAL-HEIGHT BENTO GRID (Matches reference layout exactly!) */}
+      <div className="grid gap-3.5 lg:grid-cols-12 lg:items-stretch">
+        {/* === COLUMN 1 (Left, 4 cols): Notifications + Cold-Hub Progress Bars === */}
+        <div className="flex flex-col gap-3.5 lg:col-span-4">
           {/* Notifications Card */}
           <div className={`${cardCls} p-4`}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-sm font-bold">
-                <Bell className="h-4 w-4 text-[#6b5eff]" /> Notifications
+                <Bell className="h-4 w-4 text-[#818cf8]" /> Notifications
               </h2>
               <Link to="/notifications" className={`text-xs font-semibold hover:underline ${mutedText}`}>
                 View all ({unreadCount})
@@ -279,11 +279,11 @@ export default function DashboardPage() {
               <EmptyState title="No alerts right now" description="All cold-chain readings are within safe limits." />
             ) : (
               <div className="space-y-2.5">
-                {tempAlerts.slice(0, 3).map((alert) => (
+                {tempAlerts.slice(0, 2).map((alert) => (
                   <Link
                     key={alert.id}
                     to="/temperature"
-                    className={`block p-3 transition hover:border-[#5d4ff8]/50 ${innerCardCls}`}
+                    className={`block p-3 transition hover:border-amber-300/40 ${innerCardCls}`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -292,10 +292,18 @@ export default function DashboardPage() {
                           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
                         </div>
                         <p className={`mt-0.5 text-[11px] ${mutedText}`}>
-                          Recorded {alert.temperature_c}°C (safe {alert.safe_min_c}°C–{alert.safe_max_c}°C)
+                          Recorded {alert.temperature_c}°C • Safe {alert.safe_min_c}°C–{alert.safe_max_c}°C
                         </p>
                       </div>
-                      <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                      <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                    </div>
+                    <div className={`mt-2 flex flex-wrap gap-1.5 text-[10px] ${mutedText}`}>
+                      <span className={`rounded-full border px-2 py-0.5 ${darkMode ? 'border-white/10 bg-white/[0.04]' : 'border-gray-200 bg-white/70'}`}>
+                        {alert.warehouse_name || 'Cold Hub'}
+                      </span>
+                      <span className={`rounded-full border px-2 py-0.5 ${darkMode ? 'border-white/10 bg-white/[0.04]' : 'border-gray-200 bg-white/70'}`}>
+                        Live Sensor
+                      </span>
                     </div>
                   </Link>
                 ))}
@@ -303,13 +311,32 @@ export default function DashboardPage() {
             )}
           </div>
 
-          {/* Cold-Hub Progress Bars ("Today tasks" equivalent!) */}
-          <div className={`${cardCls} p-4`}>
-            <div className="mb-3 flex items-center justify-between">
+          {/* Cold-Hub Utilization ("Today tasks" exact visual structure!) */}
+          <div className={`${cardCls} flex-1 p-4`}>
+            <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-sm font-bold">
                 <Package className="h-4 w-4 text-amber-300" /> Cold-Hub Utilization
               </h2>
-              <Link to="/warehouses" className={`text-xs font-semibold hover:underline ${mutedText}`}>Manage</Link>
+              <div className="flex items-center gap-2">
+                <div className="flex -space-x-1.5">
+                  {warehouseReport.slice(0, 2).map((w, idx) => (
+                    <span
+                      key={w.id}
+                      className={`flex h-5 w-5 items-center justify-center rounded-full border text-[9px] font-bold ${
+                        darkMode ? 'border-[#11121a]' : 'border-white'
+                      } ${idx === 0 ? 'bg-emerald-500 text-white' : 'bg-sky-500 text-white'}`}
+                    >
+                      {(w.name || 'H').charAt(0).toUpperCase()}
+                    </span>
+                  ))}
+                  {warehouseReport.length > 0 && (
+                    <span className={`flex h-5 w-5 items-center justify-center rounded-full border bg-[#5d4ff8] text-[9px] font-bold text-white ${darkMode ? 'border-[#11121a]' : 'border-white'}`}>
+                      +{warehouseReport.length}
+                    </span>
+                  )}
+                </div>
+                <Link to="/warehouses" className={`text-[11px] font-semibold hover:underline ${mutedText}`}>Manage</Link>
+              </div>
             </div>
             <div className="space-y-3">
               {(warehouseReport.length ? warehouseReport : []).map((w, idx) => {
@@ -317,24 +344,27 @@ export default function DashboardPage() {
                 const pct = Math.min(100, Math.round((Number(w.stock_kg || 0) / cap) * 100));
                 const barColor =
                   idx === 0
-                    ? 'bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.45)]'
+                    ? 'bg-[#00e5c3] shadow-[0_0_12px_rgba(0,229,195,0.55)]'
                     : idx === 1
-                    ? 'bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.45)]'
-                    : 'bg-amber-400';
+                    ? 'bg-[#4c82fb] shadow-[0_0_12px_rgba(76,130,251,0.55)]'
+                    : 'bg-[#f59e0b] shadow-[0_0_12px_rgba(245,158,11,0.5)]';
                 return (
                   <div key={w.id} className={`p-3 ${innerCardCls}`}>
                     <div className="flex items-center justify-between text-xs font-bold">
-                      <span>{w.name}</span>
-                      <span className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${darkMode ? 'bg-white/[0.08]' : 'bg-indigo-100 text-indigo-800'}`}>
+                      <span className="truncate">{w.name}</span>
+                      <span className={`shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-bold ${darkMode ? 'border-white/10 bg-white/[0.06] text-white/90' : 'border-indigo-200 bg-indigo-50 text-indigo-800'}`}>
                         {w.current_temp_c}°C
                       </span>
                     </div>
-                    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                      <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${Math.max(8, pct)}%` }} />
+                    <div className="mt-2.5 flex items-center gap-2.5">
+                      <div className={`h-1.5 flex-1 overflow-hidden rounded-full ${darkMode ? 'bg-white/10' : 'bg-gray-200'}`}>
+                        <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${Math.max(8, pct)}%` }} />
+                      </div>
+                      <span className="text-[11px] font-extrabold">{pct}%</span>
                     </div>
-                    <div className={`mt-1.5 flex items-center justify-between text-[11px] ${mutedText}`}>
-                      <span>{Number(w.stock_kg).toLocaleString()} kg / {cap.toLocaleString()} kg</span>
-                      <span className="font-bold text-white/90">{pct}%</span>
+                    <div className={`mt-1.5 flex items-center justify-between text-[10px] ${mutedText}`}>
+                      <span>{Number(w.stock_kg).toLocaleString()} kg stored</span>
+                      <span>Cap {cap.toLocaleString()} kg</span>
                     </div>
                   </div>
                 );
@@ -344,7 +374,7 @@ export default function DashboardPage() {
         </div>
 
         {/* === COLUMN 2 (Center, 4 cols): Priority Batches + Indigo Feature Card === */}
-        <div className="flex flex-col gap-4 lg:col-span-4">
+        <div className="flex flex-col gap-3.5 lg:col-span-4">
           <div className={`${cardCls} flex-1 p-4`}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-sm font-bold">
@@ -424,7 +454,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Vibrant Indigo Feature CTA Card with warm-gold upper-right glow flare! */}
-          <div className="ff-spec-cta relative overflow-hidden rounded-[18px] p-6 text-center text-white">
+          <div className="ff-spec-cta relative shrink-0 overflow-hidden rounded-[16px] p-5 text-center text-white">
             <div className="mx-auto mb-2.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
               <Gift className="h-6 w-6 text-amber-300" />
             </div>
@@ -442,12 +472,12 @@ export default function DashboardPage() {
         </div>
 
         {/* === COLUMN 3 (Right, 4 cols): Week Calendar + Dual Radial Gauges + Highlight === */}
-        <div className="space-y-4 lg:col-span-4">
+        <div className="flex flex-col gap-3.5 lg:col-span-4">
           {/* Calendar Strip Card */}
           <div className={`${cardCls} p-4`}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-sm font-bold">
-                <Calendar className="h-4 w-4 text-[#6b5eff]" /> {currentMonthLabel}
+                <Calendar className="h-4 w-4 text-[#818cf8]" /> {currentMonthLabel}
               </h2>
               <div className={`flex items-center gap-1 ${mutedText}`}>
                 <ChevronLeft className="h-4 w-4" />
@@ -460,9 +490,9 @@ export default function DashboardPage() {
                 <div key={d.label} className="flex flex-col items-center gap-1.5">
                   <span className={mutedText}>{d.label}</span>
                   <span
-                    className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition ${
+                    className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition ${
                       d.isToday
-                        ? 'bg-[#5d4ff8] text-white shadow-[0_0_16px_rgba(93,79,248,0.6)]'
+                        ? 'bg-[#5d4ff8] text-white shadow-[0_0_18px_rgba(93,79,248,0.7)]'
                         : darkMode
                         ? 'text-white/80 hover:bg-white/10'
                         : 'text-gray-700 hover:bg-indigo-50'
@@ -474,37 +504,49 @@ export default function DashboardPage() {
               ))}
             </div>
 
-            <div className={`mt-4 space-y-2 border-t pt-3 ${darkMode ? 'border-white/[0.08]' : 'border-gray-100'}`}>
-              {recentActivities.slice(0, 2).map((act) => (
-                <div key={act.id} className={`flex items-center justify-between p-2.5 text-xs ${innerCardCls}`}>
-                  <div className="min-w-0">
-                    <div className="truncate font-bold">{formatLabel(act.action)}</div>
-                    <div className={`truncate text-[10px] ${mutedText}`}>
-                      {act.user_name || 'System'} • {new Date(act.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            {/* Dashed timeline axis framing the live event card (matches screenshot!) */}
+            <div className="mt-3.5 space-y-2">
+              <div className="flex items-center gap-2">
+                <span className={`shrink-0 text-[9px] font-bold uppercase tracking-wider ${mutedText}`}>Recent Activity</span>
+                <div className={`flex-1 border-t border-dashed ${darkMode ? 'border-white/15' : 'border-gray-300'}`} />
+              </div>
+              {recentActivities.slice(0, 1).map((act) => (
+                <div key={act.id} className={`flex items-center justify-between gap-2 p-2.5 text-xs ${innerCardCls}`}>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${darkMode ? 'border-white/10 bg-white/[0.05] text-[#818cf8]' : 'border-indigo-100 bg-indigo-50 text-indigo-600'}`}>
+                      <Calendar className="h-3.5 w-3.5" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="truncate font-bold">{formatLabel(act.action)}</div>
+                      <div className={`truncate text-[10px] ${mutedText}`}>
+                        {act.user_name || 'System'} • {new Date(act.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </div>
                     </div>
                   </div>
-                  <span className="ml-2 h-2 w-2 shrink-0 rounded-full bg-[#5d4ff8]" />
+                  <span className={`text-xs ${mutedText}`}>•••</span>
                 </div>
               ))}
+              <div className={`border-t border-dashed ${darkMode ? 'border-white/15' : 'border-gray-300'}`} />
             </div>
           </div>
 
-          {/* 2 Side-by-Side Radial Gauge Cards (Exact match to 90% / 65% rings!) */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className={`${cardCls} flex flex-col items-center p-4 text-center`}>
-              <RadialRing percent={safePct} color="#10d9a0" />
-              <div className={`mt-2.5 text-[10px] font-bold uppercase tracking-wider ${mutedText}`}>Fresh Stock</div>
+          {/* Dual Radial Gauge Card (Single split panel matching 90% / 65%!) */}
+          <div className={`${cardCls} grid grid-cols-2 divide-x ${darkMode ? 'divide-white/[0.10]' : 'divide-indigo-100'}`}>
+            <div className="flex flex-col items-center p-4 text-center">
+              <RadialRing percent={safePct} color="#10d9a0" size={70} />
+              <div className={`mt-2 text-[9px] font-bold uppercase tracking-widest ${mutedText}`}>Fresh Stock</div>
               <div className="mt-0.5 text-xs font-bold">Safe Lots</div>
-              <div className={`mt-0.5 text-[11px] ${mutedText}`}>{riskMap.safe.count} batches safe</div>
+              <div className={`mt-0.5 text-[10px] ${mutedText}`}>{riskMap.safe.count} batches safe</div>
             </div>
 
-            <div className={`${cardCls} flex flex-col items-center p-4 text-center`}>
-              <RadialRing percent={urgentPct} color="#f43f7a" />
-              <div className={`mt-2.5 text-[10px] font-bold uppercase tracking-wider ${mutedText}`}>Spoilage Risk</div>
+            <div className="flex flex-col items-center p-4 text-center">
+              <RadialRing percent={urgentPct} color="#f43f7a" size={70} />
+              <div className={`mt-2 text-[9px] font-bold uppercase tracking-widest ${mutedText}`}>Spoilage Risk</div>
               <div className="mt-0.5 text-xs font-bold">Urgent Lots</div>
+              <div className={`mt-0.5 text-[10px] ${mutedText}`}>{riskMap.near_expiry.count + riskMap.high_risk.count} left</div>
               <Link
                 to="/spoilage-risk"
-                className="mt-2 inline-flex rounded-full bg-[#5d4ff8] px-3.5 py-1 text-[10px] font-bold text-white shadow transition hover:bg-[#6b5eff]"
+                className="mt-2 inline-flex rounded-full bg-[#5d4ff8] px-3.5 py-0.5 text-[10px] font-bold text-white shadow-[0_0_14px_rgba(93,79,248,0.45)] transition hover:bg-[#6b5eff]"
               >
                 Check
               </Link>
@@ -512,10 +554,10 @@ export default function DashboardPage() {
           </div>
 
           {/* Bottom Highlight Card ("Board meeting" equivalent!) */}
-          <div className={`${cardCls} flex flex-col justify-between p-4`}>
+          <div className={`${cardCls} flex flex-1 flex-col justify-between p-4`}>
             <div>
               <h2 className="flex items-center gap-2 text-sm font-bold">
-                <Mail className="h-4 w-4 text-sky-400" />
+                <Mail className="h-4 w-4 text-[#818cf8]" />
                 {user?.role === 'admin' ? 'Latest Inquiry' : 'Latest Update'}
               </h2>
               {user?.role === 'admin' && latestInquiry ? (
@@ -524,7 +566,7 @@ export default function DashboardPage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[#5d4ff8]" />
                     {latestInquiry.name} • {new Date(latestInquiry.created_at).toLocaleDateString()}
                   </p>
-                  <p className={`mt-1.5 line-clamp-2 text-xs leading-relaxed ${mutedText}`}>
+                  <p className={`mt-1.5 line-clamp-3 text-xs leading-relaxed ${mutedText}`}>
                     {latestInquiry.subject}: {latestInquiry.message}
                   </p>
                 </>
@@ -541,14 +583,15 @@ export default function DashboardPage() {
               )}
             </div>
             <div className="mt-4 flex items-center justify-end gap-2">
-              <Link to="/reports" className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${darkMode ? 'text-white/75 hover:bg-white/10' : 'text-gray-700 hover:bg-gray-100'}`}>
+              <Link to="/reports" className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${darkMode ? 'text-white/75 hover:bg-white/10' : 'text-gray-700 hover:bg-gray-100'}`}>
                 Reports
               </Link>
               <Link
                 to={user?.role === 'admin' ? '/contact' : '/donations'}
-                className="rounded-xl bg-[#5d4ff8] px-3.5 py-1.5 text-xs font-bold text-white shadow transition hover:bg-[#6b5eff]"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#5d4ff8] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_0_16px_rgba(93,79,248,0.4)] transition hover:bg-[#6b5eff]"
               >
                 {user?.role === 'admin' ? 'Open Contact' : 'Donations'}
+                <Check className="h-3 w-3" />
               </Link>
             </div>
           </div>
