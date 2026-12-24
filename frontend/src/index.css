@@ -68,6 +68,123 @@
     z-index: 0;
   }
 
+  /* Blended top-left wireframe Earth globe */
+  .ff-login-globe {
+    position: absolute;
+    top: -18%;
+    left: -14%;
+    width: min(68vw, 960px);
+    height: auto;
+    object-fit: cover;
+    opacity: 0.48;
+    mix-blend-mode: screen;
+    filter: saturate(1.15) hue-rotate(-6deg);
+    mask-image: radial-gradient(ellipse 68% 66% at 32% 36%, black 26%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 66% at 32% 36%, black 26%, transparent 78%);
+    will-change: transform, opacity;
+    animation: ff-globe-breathe 20s ease-in-out infinite;
+  }
+
+  /* Sweeping upper-right emerald-cyan aurora ribbon */
+  .ff-aurora-sweep {
+    position: absolute;
+    top: -8%;
+    right: -12%;
+    width: 62vw;
+    max-width: 820px;
+    height: 260px;
+    border-radius: 9999px;
+    background: linear-gradient(125deg, transparent 8%, rgba(16, 185, 129, 0.34) 42%, rgba(34, 211, 238, 0.24) 68%, transparent 92%);
+    filter: blur(52px);
+    transform: rotate(-16deg);
+    will-change: transform, opacity;
+    animation: ff-aurora-sweep-anim 16s ease-in-out infinite;
+  }
+
+  /* Bottom-left cold-storage warehouse & highway horizon */
+  .ff-horizon-scene {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(180px, 31vh, 300px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ff-horizon-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .ff-lane-streak {
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: ff-lane-drive linear infinite;
+  }
+
+  .ff-lane-streak-1 {
+    animation-duration: 9s;
+  }
+
+  .ff-lane-streak-2 {
+    animation-duration: 13s;
+    animation-delay: -5s;
+  }
+
+  @keyframes ff-globe-breathe {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.44;
+    }
+    50% {
+      transform: translate3d(14px, 10px, 0) scale(1.045);
+      opacity: 0.56;
+    }
+  }
+
+  @keyframes ff-aurora-sweep-anim {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) rotate(-16deg) scale(1);
+      opacity: 0.72;
+    }
+    50% {
+      transform: translate3d(-28px, 18px, 0) rotate(-10deg) scale(1.1);
+      opacity: 0.96;
+    }
+  }
+
+  @keyframes ff-lane-drive {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.78;
+    }
+    78% {
+      opacity: 0.55;
+    }
+    100% {
+      transform: translateX(1580px);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .ff-login-globe {
+      width: 120vw;
+      top: -8%;
+      left: -26%;
+      opacity: 0.34;
+    }
+    .ff-horizon-scene {
+      height: 170px;
+      opacity: 0.7;
+    }
+  }
+
   .ff-frost-glow {
     position: absolute;
     border-radius: 9999px;
@@ -107,6 +224,7 @@
   .ff-frost-crystals {
     position: absolute;
     inset: 0;
+    z-index: 2;
   }
 
   .ff-flake {
