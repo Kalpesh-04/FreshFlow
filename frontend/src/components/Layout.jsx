@@ -154,7 +154,7 @@ export default function Layout() {
       </div>
 
       {/* OUTER PADDING SO THE GOLD-RIBBON BACKDROP FRAMES ALL 4 EDGES */}
-      <div className="relative z-10 flex min-h-screen md:h-full w-full items-stretch justify-center p-2 sm:p-4 lg:p-6 xl:p-7">
+      <div className="relative z-10 flex min-h-screen md:h-full w-full items-stretch justify-center p-2 sm:p-3 lg:p-5">
         {/* LUMINOUS GOLD-TO-INDIGO HAIRLINE RIM AROUND THE SINGLE FLOATING GLASS WINDOW */}
         <div
           className={`flex w-full max-w-[1480px] min-h-[calc(100vh-16px)] md:h-full md:min-h-0 rounded-[24px] p-[1px] transition-all duration-300 ${
@@ -328,11 +328,11 @@ export default function Layout() {
             )}
 
             {/* RIGHT GLASS CONTENT WORKSPACE (header stays pinned, only content scrolls!) */}
-            <div className="relative z-10 flex flex-1 min-w-0 min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5">
+            <div className="relative z-10 flex flex-1 min-w-0 min-h-0 flex-col overflow-hidden p-2.5 sm:p-3.5 lg:p-4">
               {/* TOP COMMAND HEADER BAR (Single seamless top strip matching screenshot!) */}
               <header
-                className={`mb-4 shrink-0 flex flex-wrap items-center justify-between gap-3 border-b pb-3 pt-0.5 no-print ${
-                  darkMode ? 'border-white/[0.10]' : 'border-indigo-200/70'
+                className={`mb-3 shrink-0 flex flex-wrap items-center justify-between gap-2.5 border-b pb-2.5 pt-0.5 no-print ${
+                  darkMode ? 'border-white/[0.12]' : 'border-indigo-200/70'
                 }`}
               >
                 {/* Left: Mobile Menu + Segmented Nav Pills */}
