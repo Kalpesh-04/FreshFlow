@@ -246,8 +246,8 @@ export default function NotificationsPage() {
                     <span className="text-[11px] text-gray-400">{new Date(n.created_at).toLocaleString()}</span>
                   </div>
                   <p className="mt-1 text-xs text-gray-600">{n.message}</p>
-                  <div className="mt-2 flex items-center gap-3 text-[11px] text-gray-500">
-                    <span className="rounded bg-gray-100 px-2 py-0.5 font-medium">{formatLabel(n.type)}</span>
+                  <div className="mt-2 flex items-center gap-3 text-[11px]">
+                    <span className="rounded bg-gray-100 px-2 py-0.5 font-semibold text-black">{formatLabel(n.type)}</span>
                     {!n.is_read && (
                       <button onClick={() => markRead(n.id)} className="font-semibold text-forest-800 hover:underline">
                         Mark as read

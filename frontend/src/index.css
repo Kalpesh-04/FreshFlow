@@ -697,6 +697,30 @@
   color: rgba(200, 202, 218, 0.56);
 }
 
+/* Keep crisp BLACK text inside light gray badges & pills on dark glass */
+.ff-obsidian-dark .bg-gray-100,
+.ff-obsidian-dark .bg-gray-200,
+.ff-obsidian-dark .bg-slate-100,
+.ff-obsidian-dark .bg-gray-100 > :not(.bg-white):not(.bg-forest-800):not(.bg-emerald-600),
+.ff-obsidian-dark .bg-gray-200 > :not(.bg-white):not(.bg-forest-800):not(.bg-emerald-600),
+.ff-obsidian-dark .bg-slate-100 > :not(.bg-white):not(.bg-forest-800):not(.bg-emerald-600) {
+  color: #111827;
+}
+.ff-obsidian-dark .bg-gray-100 > .bg-white {
+  color: #ffffff;
+}
+
+/* Make dark-forest action links (e.g. "Mark as read") clearly readable on dark glass */
+.ff-obsidian-dark .text-forest-800,
+.ff-obsidian-dark .text-forest-700,
+.ff-obsidian-dark .text-forest-900 {
+  color: #34d399;
+}
+.ff-obsidian-dark .bg-emerald-100 .text-forest-800,
+.ff-obsidian-dark .bg-gray-100 .text-forest-800 {
+  color: #064e3b;
+}
+
 .ff-obsidian-dark .input-field,
 .ff-obsidian-dark select,
 .ff-obsidian-dark textarea {
