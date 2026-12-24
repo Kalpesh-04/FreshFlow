@@ -48,6 +48,201 @@
   .freshflow-ambient::before { left: -80px; top: 18%; } .freshflow-ambient::after { right: -90px; bottom: 5%; animation-delay: -6s; background: rgba(34, 211, 238, .17); }
   .freshflow-ambient span { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #6ee7b7; box-shadow: 0 0 14px 3px #34d399; animation: freshflow-drift 6s ease-in-out infinite; }
   .freshflow-ambient span:nth-child(1) { left: 8%; top: 22%; } .freshflow-ambient span:nth-child(2) { left: 26%; top: 14%; animation-delay: -1s; } .freshflow-ambient span:nth-child(3) { left: 44%; top: 78%; animation-delay: -2s; } .freshflow-ambient span:nth-child(4) { left: 63%; top: 18%; animation-delay: -3s; } .freshflow-ambient span:nth-child(5) { left: 82%; top: 31%; animation-delay: -4s; } .freshflow-ambient span:nth-child(6) { left: 91%; top: 72%; animation-delay: -2.5s; } .freshflow-ambient span:nth-child(7) { left: 18%; top: 86%; animation-delay: -4.5s; } .freshflow-ambient span:nth-child(8) { left: 72%; top: 89%; animation-delay: -5.5s; }
+  .freshflow-login-frost {
+    background:
+      radial-gradient(ellipse 80% 55% at 15% 15%, rgba(13, 148, 136, 0.28) 0%, transparent 60%),
+      radial-gradient(ellipse 65% 50% at 88% 82%, rgba(34, 211, 238, 0.16) 0%, transparent 60%),
+      linear-gradient(145deg, #021826 0%, #032d38 46%, #011320 100%);
+  }
+  .freshflow-login-frost::before,
+  .freshflow-login-frost::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .ff-frost-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ff-frost-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(85px);
+    will-change: transform, opacity;
+  }
+
+  .ff-frost-glow-top {
+    width: 65vw;
+    max-width: 820px;
+    height: 300px;
+    top: -120px;
+    left: 18%;
+    background: radial-gradient(ellipse, rgba(103, 232, 249, 0.22), rgba(16, 185, 129, 0.08) 55%, transparent 75%);
+    animation: ff-frost-breathe 14s ease-in-out infinite;
+  }
+
+  .ff-frost-glow-left {
+    width: 440px;
+    height: 440px;
+    left: -120px;
+    top: 22%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.26), transparent 68%);
+    animation: ff-blob-drift 18s ease-in-out infinite;
+  }
+
+  .ff-frost-glow-right {
+    width: 380px;
+    height: 380px;
+    right: -110px;
+    bottom: 8%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent 70%);
+    animation: ff-blob-drift 21s ease-in-out infinite reverse;
+  }
+
+  .ff-frost-particles,
+  .ff-frost-crystals {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ff-flake {
+    position: absolute;
+    top: -24px;
+    border-radius: 9999px;
+    will-change: transform, opacity;
+    animation: ff-snow-fall linear infinite;
+  }
+
+  .ff-flake-far {
+    background: #cffafe;
+  }
+
+  .ff-flake-mid {
+    background: radial-gradient(circle, #ecfeff 15%, rgba(165, 243, 252, 0.6) 65%, transparent 100%);
+    box-shadow: 0 0 8px rgba(103, 232, 249, 0.55);
+  }
+
+  .ff-flake-near {
+    background: radial-gradient(circle, rgba(207, 250, 254, 0.85) 0%, rgba(110, 231, 183, 0.35) 50%, transparent 100%);
+    filter: blur(2.2px);
+  }
+
+  .ff-crystal {
+    position: absolute;
+    top: -36px;
+    color: #a5f3fc;
+    filter: drop-shadow(0 0 6px rgba(103, 232, 249, 0.45));
+    will-change: transform, opacity;
+    animation: ff-snow-crystal linear infinite;
+  }
+
+  .ff-cryo-mist {
+    position: absolute;
+    left: -14%;
+    right: -14%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .ff-cryo-mist-back {
+    bottom: -60px;
+    height: 290px;
+    background:
+      radial-gradient(ellipse 46% 65% at 22% 95%, rgba(16, 185, 129, 0.2), transparent 72%),
+      radial-gradient(ellipse 48% 60% at 70% 95%, rgba(34, 211, 238, 0.22), transparent 72%);
+    filter: blur(48px);
+    animation: ff-mist-glide 18s ease-in-out infinite;
+  }
+
+  .ff-cryo-mist-front {
+    bottom: -75px;
+    height: 220px;
+    background:
+      radial-gradient(ellipse 42% 60% at 38% 100%, rgba(165, 243, 252, 0.22), transparent 70%),
+      radial-gradient(ellipse 38% 58% at 82% 100%, rgba(110, 231, 183, 0.16), transparent 70%);
+    filter: blur(36px);
+    animation: ff-mist-glide 13s ease-in-out infinite reverse;
+  }
+
+  .ff-frost-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 72% 50%, transparent 0%, rgba(1, 15, 24, 0.45) 100%);
+  }
+
+  @keyframes ff-snow-fall {
+    0% {
+      transform: translate3d(0, -4vh, 0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    88% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate3d(var(--drift, 32px), 108vh, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ff-snow-crystal {
+    0% {
+      transform: translate3d(0, -5vh, 0) rotate(0deg);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 0.85;
+    }
+    100% {
+      transform: translate3d(var(--drift, 36px), 110vh, 0) rotate(220deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ff-mist-glide {
+    0%, 100% {
+      transform: translate3d(-4%, 0, 0) scaleY(1);
+      opacity: 0.65;
+    }
+    50% {
+      transform: translate3d(4%, -8px, 0) scaleY(1.1);
+      opacity: 0.95;
+    }
+  }
+
+  @keyframes ff-frost-breathe {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.72;
+    }
+    50% {
+      transform: translate3d(24px, 14px, 0) scale(1.12);
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ff-flake-near,
+    .ff-crystal:nth-child(even) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .freshflow-login-frost .ff-frost-stage * {
+      animation: none !important;
+    }
+  }
+
   .freshflow-login-shell { position: relative; z-index: 1; }
   .freshflow-login-brand { overflow: hidden; }
   .freshflow-aurora { position: absolute; border-radius: 9999px; filter: blur(48px); animation: freshflow-drift 9s ease-in-out infinite; }

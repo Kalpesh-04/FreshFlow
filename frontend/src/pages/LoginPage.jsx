@@ -7,6 +7,7 @@ import { extractErrorMessage } from '../api/client';
 import { consumeAuthNotice } from '../utils/authStorage';
 import { getDashboardPathForRole } from '../utils/routeAccess';
 import SeoHead from '../components/SeoHead';
+import FrostSnowBackdrop from '../components/FrostSnowBackdrop';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -68,18 +69,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="freshflow-login flex min-h-screen items-center px-4 py-8 sm:px-8 lg:px-12">
-      <div className="freshflow-ambient" aria-hidden="true">
-        <span /><span /><span /><span /><span /><span /><span /><span />
-      </div>
+    <div className="freshflow-login freshflow-login-frost flex min-h-screen items-center px-4 py-8 sm:px-8 lg:px-12">
+      <FrostSnowBackdrop />
       <SeoHead
         title="Login"
         description="Sign in to your FreshFlow cold-chain account to manage batches, monitor temperatures, predict spoilage risk, and coordinate food redistribution."
       />
       <div className="freshflow-login-shell mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1fr_0.82fr] lg:gap-16">
         <section className="freshflow-login-brand relative hidden min-h-[520px] items-center lg:flex">
-          <div className="freshflow-aurora freshflow-aurora-one" />
-          <div className="freshflow-aurora freshflow-aurora-two" />
           <div className="relative z-10">
             <Link to="/" className="inline-flex items-center gap-3 text-white">
               <div className="freshflow-brand-mark"><Leaf className="h-9 w-9" /></div>
