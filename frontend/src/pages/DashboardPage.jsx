@@ -152,14 +152,14 @@ export default function DashboardPage() {
   const firstName = user?.full_name?.split(' ')[0] || 'User';
 
   const cardCls = darkMode
-    ? 'ff-spec-glass text-white'
+    ? 'ff-spec-glass text-[#F5F5F7]'
     : 'rounded-[18px] border border-white/75 bg-[linear-gradient(145deg,rgba(255,255,255,0.70)_0%,rgba(244,245,255,0.56)_100%)] backdrop-blur-xl text-gray-900 shadow-[0_10px_30px_rgba(74,59,232,0.08),inset_0_1px_0_rgba(255,255,255,0.9)]';
 
   const innerCardCls = darkMode
     ? 'rounded-xl ff-spec-inner'
     : 'rounded-xl border border-white/80 bg-white/60 backdrop-blur-md';
 
-  const mutedText = darkMode ? 'text-white/55' : 'text-gray-500';
+  const mutedText = darkMode ? 'text-[#A0A0AC]' : 'text-gray-500';
 
   const filteredProducts = useMemo(() => {
     if (priorityFilter === 'high') return productReport.filter((p) => Number(p.avg_risk) >= 60);
