@@ -44,7 +44,65 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      {/* Protected Authenticated App Shell */}
+      {/* Full-bleed Spatial Glassmorphic Role Dashboards (strictly protected & role-checked) */}
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <RoleDashboardRedirect />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/supplier/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['supplier']}>
+            <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/warehouse/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['warehouse_manager']}>
+            <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/transporter/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['transporter']}>
+            <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/retailer/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['retailer']}>
+            <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/ngo/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['ngo']}>
+            <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Protected Authenticated App Shell for inner management modules */}
       <Route
         element={
           <ProtectedRoute>
@@ -52,59 +110,6 @@ export default function App() {
           </ProtectedRoute>
         }
       >
-        {/* Smart role redirect */}
-        <Route path="/dashboard" element={<RoleDashboardRedirect />} />
-
-        {/* Dedicated role-based dashboards (strictly role-checked) */}
-        <Route
-          path="/admin/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={['admin']}>
-              <DashboardPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/supplier/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={['supplier']}>
-              <DashboardPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/warehouse/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={['warehouse_manager']}>
-              <DashboardPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/transporter/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={['transporter']}>
-              <DashboardPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/retailer/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={['retailer']}>
-              <DashboardPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/ngo/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={['ngo']}>
-              <DashboardPage />
-            </ProtectedRoute>
-          }
-        />
-
         {/* Private modules with strict RBAC */}
         <Route
           path="/batches/new"
