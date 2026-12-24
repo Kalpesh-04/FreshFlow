@@ -12,9 +12,6 @@ import {
   Loader2,
   Pause,
   Play,
-  Radio,
-  Warehouse,
-  Truck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -24,12 +21,6 @@ import { getDashboardPathForRole } from '../utils/routeAccess';
 import SeoHead from '../components/SeoHead';
 import LoginCinematicBackdrop, { LOGIN_SCENES, useLoginMotion } from '../components/LoginCinematicBackdrop';
 import './LoginCinematic.css';
-
-const SCENE_ICONS = {
-  iot: Radio,
-  storage: Warehouse,
-  transport: Truck,
-};
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -285,27 +276,6 @@ export default function LoginPage() {
             </div>
           </div>
         </main>
-
-        <footer className="ff-auth-footer">
-          <div className="ff-auth-scenes" role="tablist" aria-label="Login background scenes">
-            {LOGIN_SCENES.map((scene, index) => {
-              const Icon = SCENE_ICONS[scene.id] || Radio;
-              return (
-                <button
-                  key={scene.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeScene === index}
-                  className={`ff-auth-scene-button${activeScene === index ? ' is-current' : ''}`}
-                  onClick={() => setActiveScene(index)}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{scene.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </footer>
       </div>
     </div>
   );

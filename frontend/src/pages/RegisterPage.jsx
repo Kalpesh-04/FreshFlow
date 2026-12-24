@@ -9,9 +9,6 @@ import {
   Loader2,
   Pause,
   Play,
-  Radio,
-  Warehouse,
-  Truck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -28,12 +25,6 @@ const ROLE_OPTIONS = [
   { value: 'transporter', label: 'Transporter (Requires Admin Approval)' },
   { value: 'ngo', label: 'NGO (Requires Admin Approval)' },
 ];
-
-const SCENE_ICONS = {
-  iot: Radio,
-  storage: Warehouse,
-  transport: Truck,
-};
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -346,27 +337,6 @@ export default function RegisterPage() {
             </div>
           </div>
         </main>
-
-        <footer className="ff-auth-footer">
-          <div className="ff-auth-scenes" role="tablist" aria-label="Register background scenes">
-            {LOGIN_SCENES.map((scene, index) => {
-              const Icon = SCENE_ICONS[scene.id] || Radio;
-              return (
-                <button
-                  key={scene.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeScene === index}
-                  className={`ff-auth-scene-button${activeScene === index ? ' is-current' : ''}`}
-                  onClick={() => setActiveScene(index)}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{scene.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </footer>
       </div>
     </div>
   );
