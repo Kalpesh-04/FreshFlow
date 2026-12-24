@@ -77,9 +77,16 @@
 .ff-auth-label { display: block; color: #dcece5; margin-bottom: 9px; font-size: 13px; font-weight: 610; }
 .ff-auth-field { position: relative; display: flex; align-items: center; }
 .ff-auth-field > svg { position: absolute; left: 15px; color: #88b6a3; pointer-events: none; transition: color .2s; }
-.ff-auth-field input { display: block; width: 100%; min-width: 0; height: 53px; padding: 0 15px 0 45px; border-radius: 11px; border: 1px solid #b2e8ce2c; background: #061a1dc7; color: #f2fff9; font: inherit; font-size: 14px; outline: none; transition: border-color .22s, box-shadow .22s, background .22s; }
+.ff-auth-field input,
+.ff-auth-field select { display: block; width: 100%; min-width: 0; height: 53px; padding: 0 15px 0 45px; border-radius: 11px; border: 1px solid #b2e8ce2c; background: #061a1dc7; color: #f2fff9; font: inherit; font-size: 14px; outline: none; transition: border-color .22s, box-shadow .22s, background .22s; }
 .ff-auth-field input::placeholder { color: #89a39a; }
-.ff-auth-field input:focus { border-color: #78e6b6; background: #08241fe8; box-shadow: 0 0 0 3px #58e8a71f; }
+.ff-auth-field select option { background: #06211e; color: #f2fff9; }
+.ff-auth-field-plain input,
+.ff-auth-field-plain select { padding-left: 15px; }
+.ff-auth-field input:focus,
+.ff-auth-field select:focus { border-color: #78e6b6; background: #08241fe8; box-shadow: 0 0 0 3px #58e8a71f; }
+.ff-auth-main-register { grid-template-columns: minmax(0, .82fr) minmax(380px, 590px); gap: clamp(28px, 5vw, 88px); padding: 36px 0 32px; }
+@media (max-width: 980px) { .ff-auth-main-register { grid-template-columns: minmax(0, 1fr); } .ff-auth-main-register .ff-auth-intro { display: none; } }
 .ff-auth-field:focus-within > svg { color: #91f5c6; }
 .ff-auth-password input { padding-right: 49px; }
 .ff-auth-password-toggle { display: grid; place-items: center; position: absolute; right: 6px; padding: 10px; border-radius: 7px; color: #b6d4c7; background: transparent; }

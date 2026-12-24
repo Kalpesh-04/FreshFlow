@@ -1,11 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Leaf, Eye, EyeOff, ArrowRight } from 'lucide-react';
+import {
+  Leaf,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  AlertCircle,
+  Loader2,
+  Pause,
+  Play,
+  Radio,
+  Warehouse,
+  Truck,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { extractErrorMessage } from '../api/client';
 import { getDashboardPathForRole } from '../utils/routeAccess';
 import SeoHead from '../components/SeoHead';
+import LoginCinematicBackdrop, { LOGIN_SCENES, useLoginMotion } from '../components/LoginCinematicBackdrop';
+import './LoginCinematic.css';
 
 const ROLE_OPTIONS = [
   { value: 'supplier', label: 'Supplier (Farm / Producer)' },
@@ -15,10 +29,18 @@ const ROLE_OPTIONS = [
   { value: 'ngo', label: 'NGO (Requires Admin Approval)' },
 ];
 
+const SCENE_ICONS = {
+  iot: Radio,
+  storage: Warehouse,
+  transport: Truck,
+};
+
 export default function RegisterPage() {
   const { register } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
+  const { reduced: reducedMotion, visible: pageVisible } = useLoginMotion();
+
   const [form, setForm] = useState({
     full_name: '',
     email: '',
@@ -32,6 +54,18 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [activeScene, setActiveScene] = useState(0);
+  const [motionPaused, setMotionPaused] = useState(false);
+
+  const motionEnabled = !reducedMotion && !motionPaused && pageVisible;
+
+  useEffect(() => {
+    if (!motionEnabled) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveScene((prev) => (prev + 1) % LOGIN_SCENES.length);
+    }, 12000);
+    return () => window.clearInterval(timer);
+  }, [motionEnabled]);
 
   const handleChange = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
 
@@ -58,125 +92,281 @@ export default function RegisterPage() {
     }
   };
 
+  const handlePagePointerMove = (event) => {
+    if (!motionEnabled) return;
+    const page = event.currentTarget;
+    const rect = page.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    page.style.setProperty('--pointer-x', `${x.toFixed(1)}%`);
+    page.style.setProperty('--pointer-y', `${y.toFixed(1)}%`);
+  };
+
+  const handleCardPointerMove = (event) => {
+    if (!motionEnabled) return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    card.style.setProperty('--tilt-x', `${(-y * 2.4).toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${(x * 2.4).toFixed(2)}deg`);
+    card.style.setProperty('--shine-x', `${((x + 1) * 50).toFixed(1)}%`);
+    card.style.setProperty('--shine-y', `${((y + 1) * 50).toFixed(1)}%`);
+  };
+
+  const handleCardPointerLeave = (event) => {
+    const card = event.currentTarget;
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+    card.style.setProperty('--shine-x', '50%');
+    card.style.setProperty('--shine-y', '35%');
+  };
+
   return (
-    <div className="freshflow-login flex min-h-screen items-center justify-center px-4 py-10 sm:px-8">
-      <div className="freshflow-ambient" aria-hidden="true">
-        <span /><span /><span /><span /><span /><span /><span /><span />
-      </div>
+    <div
+      className={`ff-auth-page${motionEnabled ? '' : ' ff-auth-motion-off'}`}
+      onPointerMove={handlePagePointerMove}
+    >
       <SeoHead
         title="Register"
         description="Create your FreshFlow account as a supplier, warehouse manager, transporter, retailer, or NGO partner."
       />
-      <div
-        className="freshflow-login-shell w-full max-w-2xl"
-      >
-      <div
-        className="freshflow-login-card w-full p-7 sm:p-9"
-        onPointerMove={(event) => {
-          const card = event.currentTarget;
-          const rect = card.getBoundingClientRect();
-          const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-          const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-          card.style.setProperty('--card-rotate-x', `${(-y * 2.5).toFixed(2)}deg`);
-          card.style.setProperty('--card-rotate-y', `${(x * 2.5).toFixed(2)}deg`);
-          card.style.setProperty('--card-shine-x', `${((x + 1) * 50).toFixed(1)}%`);
-          card.style.setProperty('--card-shine-y', `${((y + 1) * 50).toFixed(1)}%`);
-        }}
-        onPointerLeave={(event) => {
-          event.currentTarget.style.setProperty('--card-rotate-x', '0deg');
-          event.currentTarget.style.setProperty('--card-rotate-y', '0deg');
-          event.currentTarget.style.setProperty('--card-shine-x', '50%');
-          event.currentTarget.style.setProperty('--card-shine-y', '50%');
-        }}
-      >
-        <Link to="/" className="mb-7 inline-flex items-center gap-3">
-          <div className="freshflow-brand-mark h-11 w-11">
-            <Leaf className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="text-xl font-extrabold text-white">Fresh<span className="text-emerald-400">Flow</span></div>
-            <div className="text-[11px] font-medium tracking-wide text-emerald-300">Cold-Chain Management SaaS</div>
-          </div>
-        </Link>
 
-        <h2 className="text-3xl font-bold text-white">Create your account</h2>
-        <p className="mt-1 text-sm text-white/70">Join the cold-chain network to track produce and cut food waste.</p>
+      <LoginCinematicBackdrop
+        activeScene={activeScene}
+        motionEnabled={motionEnabled}
+        reducedMotion={reducedMotion}
+      />
 
-        {error && (
-          <div className="mt-4 rounded-lg border border-red-300/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">{error}</div>
-        )}
+      <div className="ff-auth-shell">
+        <header className="ff-auth-header">
+          <Link to="/" className="ff-auth-brand">
+            <span className="ff-auth-logo"><Leaf className="h-6 w-6" /></span>
+            <span>Fresh<span className="ff-auth-accent">Flow</span></span>
+          </Link>
 
-        <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
-          <div className="sm:col-span-2">
-            <label className="freshflow-label">Full Name *</label>
-            <input name="full_name" required value={form.full_name} onChange={handleChange} className="freshflow-input" placeholder="e.g., Arjun Mehta" />
-          </div>
-          <div>
-            <label className="freshflow-label">Email *</label>
-            <input name="email" type="email" required value={form.email} onChange={handleChange} className="freshflow-input" placeholder="arjun@example.com" />
-          </div>
-          <div>
-            <label className="freshflow-label">Password *</label>
-            <div className="relative">
-              <input
-                name="password"
-                type={showPassword ? 'text' : 'password'}
-                required
-                minLength={6}
-                value={form.password}
-                onChange={handleChange}
-                className="freshflow-input px-3.5 pr-11"
-                placeholder="Min. 6 characters"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-2.5 rounded-md p-0.5 text-white/60 transition hover:text-emerald-300 focus:outline-none"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                title={showPassword ? 'Hide password' : 'Show password'}
-              >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
+          <button
+            type="button"
+            className="ff-auth-motion-toggle"
+            onClick={() => setMotionPaused((prev) => !prev)}
+            disabled={reducedMotion}
+            aria-pressed={motionPaused}
+            title={reducedMotion ? 'Reduced motion is enabled in your system preferences' : undefined}
+          >
+            {motionPaused || reducedMotion ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            <span>{reducedMotion ? 'Reduced motion' : motionPaused ? 'Resume motion' : 'Pause motion'}</span>
+          </button>
+        </header>
+
+        <main className="ff-auth-main ff-auth-main-register">
+          <section className="ff-auth-intro">
+            <div className="ff-auth-kicker">
+              <span className="ff-auth-kicker-dot" />
+              Cold-Chain Food Safety &amp; Redistribution
+            </div>
+            <h1>
+              Join the <span>fresh</span><br />network.
+            </h1>
+            <p>
+              Connect your farm, store, warehouse, fleet, or NGO to track perishable batches,
+              prevent spoilage, and redistribute surplus food safely.
+            </p>
+          </section>
+
+          <div className="ff-auth-arrival">
+            <div className="ff-auth-float">
+              <div className="ff-auth-tilt-wrap">
+                <div
+                  className="ff-auth-card"
+                  onPointerMove={handleCardPointerMove}
+                  onPointerLeave={handleCardPointerLeave}
+                >
+                  <div className="ff-auth-card-shimmer" aria-hidden="true" />
+                  <div className="ff-auth-card-content">
+                    <div className="ff-auth-card-heading" style={{ marginBottom: '20px' }}>
+                      <div className="ff-auth-card-icon"><Leaf className="h-6 w-6" /></div>
+                      <h2>Create your account</h2>
+                      <p>Join the cold-chain network to track produce and cut food waste.</p>
+                    </div>
+
+                    {error && (
+                      <div className="ff-auth-message ff-auth-message-error" role="alert">
+                        <AlertCircle className="h-4 w-4" />
+                        <span>{error}</span>
+                      </div>
+                    )}
+
+                    <form onSubmit={handleSubmit} className="grid gap-3.5 sm:grid-cols-2">
+                      <div className="sm:col-span-2">
+                        <label className="ff-auth-label">Full Name *</label>
+                        <div className="ff-auth-field ff-auth-field-plain">
+                          <input
+                            name="full_name"
+                            required
+                            value={form.full_name}
+                            onChange={handleChange}
+                            placeholder="e.g., Arjun Mehta"
+                            style={{ height: '46px' }}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="ff-auth-label">Email *</label>
+                        <div className="ff-auth-field ff-auth-field-plain">
+                          <input
+                            name="email"
+                            type="email"
+                            required
+                            value={form.email}
+                            onChange={handleChange}
+                            placeholder="arjun@example.com"
+                            style={{ height: '46px' }}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="ff-auth-label">Password *</label>
+                        <div className="ff-auth-field ff-auth-field-plain ff-auth-password">
+                          <input
+                            name="password"
+                            type={showPassword ? 'text' : 'password'}
+                            required
+                            minLength={6}
+                            value={form.password}
+                            onChange={handleChange}
+                            placeholder="Min. 6 characters"
+                            style={{ height: '46px' }}
+                          />
+                          <button
+                            type="button"
+                            className="ff-auth-password-toggle"
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            title={showPassword ? 'Hide password' : 'Show password'}
+                          >
+                            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="ff-auth-label">Role *</label>
+                        <div className="ff-auth-field ff-auth-field-plain">
+                          <select
+                            name="role"
+                            value={form.role}
+                            onChange={handleChange}
+                            style={{ height: '46px' }}
+                          >
+                            {ROLE_OPTIONS.map((r) => (
+                              <option key={r.value} value={r.value}>{r.label}</option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="ff-auth-label">Phone</label>
+                        <div className="ff-auth-field ff-auth-field-plain">
+                          <input
+                            name="phone"
+                            value={form.phone}
+                            onChange={handleChange}
+                            placeholder="+91-98XXXXXXXX"
+                            style={{ height: '46px' }}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="ff-auth-label">Organization / Store / NGO Name</label>
+                        <div className="ff-auth-field ff-auth-field-plain">
+                          <input
+                            name="organization_name"
+                            value={form.organization_name}
+                            onChange={handleChange}
+                            placeholder="Organization name"
+                            style={{ height: '46px' }}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="ff-auth-label">City</label>
+                        <div className="ff-auth-field ff-auth-field-plain">
+                          <input
+                            name="city"
+                            value={form.city}
+                            onChange={handleChange}
+                            placeholder="Bengaluru"
+                            style={{ height: '46px' }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="sm:col-span-2">
+                        <label className="ff-auth-label">Address</label>
+                        <div className="ff-auth-field ff-auth-field-plain">
+                          <input
+                            name="address"
+                            value={form.address}
+                            onChange={handleChange}
+                            placeholder="Street, area"
+                            style={{ height: '46px' }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="sm:col-span-2 pt-1">
+                        <button type="submit" disabled={submitting} className="ff-auth-submit w-full">
+                          {submitting ? (
+                            <>
+                              <Loader2 className="h-4 w-4 ff-auth-spinner" />
+                              <span>Creating account...</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>Register</span>
+                              <ArrowRight className="h-4 w-4" />
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </form>
+
+                    <p className="ff-auth-register" style={{ marginTop: '20px' }}>
+                      Already have an account?{' '}
+                      <Link to="/login">Sign in</Link>
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <div>
-            <label className="freshflow-label">Role *</label>
-            <select name="role" value={form.role} onChange={handleChange} className="freshflow-input">
-              {ROLE_OPTIONS.map((r) => (
-                <option key={r.value} value={r.value}>{r.label}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="freshflow-label">Phone</label>
-            <input name="phone" value={form.phone} onChange={handleChange} className="freshflow-input" placeholder="+91-98XXXXXXXX" />
-          </div>
-          <div>
-            <label className="freshflow-label">Organization / Store / NGO Name</label>
-            <input name="organization_name" value={form.organization_name} onChange={handleChange} className="freshflow-input" placeholder="Organization name" />
-          </div>
-          <div>
-            <label className="freshflow-label">City</label>
-            <input name="city" value={form.city} onChange={handleChange} className="freshflow-input" placeholder="Bengaluru" />
-          </div>
-          <div className="sm:col-span-2">
-            <label className="freshflow-label">Address</label>
-            <input name="address" value={form.address} onChange={handleChange} className="freshflow-input" placeholder="Street, area" />
-          </div>
-          <div className="sm:col-span-2">
-            <button type="submit" disabled={submitting} className="freshflow-submit w-full py-3">
-              {submitting ? 'Creating account...' : 'Register'} <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
-        </form>
+        </main>
 
-        <p className="mt-6 text-center text-sm text-white/70">
-          Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-emerald-300 hover:text-emerald-200 hover:underline">
-            Sign in
-          </Link>
-        </p>
-      </div>
+        <footer className="ff-auth-footer">
+          <div className="ff-auth-scenes" role="tablist" aria-label="Register background scenes">
+            {LOGIN_SCENES.map((scene, index) => {
+              const Icon = SCENE_ICONS[scene.id] || Radio;
+              return (
+                <button
+                  key={scene.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeScene === index}
+                  className={`ff-auth-scene-button${activeScene === index ? ' is-current' : ''}`}
+                  onClick={() => setActiveScene(index)}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{scene.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </footer>
       </div>
     </div>
   );

@@ -15,9 +15,6 @@ import {
   Radio,
   Warehouse,
   Truck,
-  ShieldCheck,
-  Thermometer,
-  Snowflake,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -184,11 +181,6 @@ export default function LoginPage() {
               Monitor product batches, live storage temperatures, spoilage risk predictions,
               retailer markdowns, and NGO food donations from one secure workspace.
             </p>
-            <div className="ff-auth-capabilities">
-              <span><Thermometer className="h-4 w-4" /> Safe Temp Ranges</span>
-              <span><Snowflake className="h-4 w-4" /> FEFO Tracking</span>
-              <span><ShieldCheck className="h-4 w-4" /> Role-Based Access</span>
-            </div>
           </section>
 
           <div className="ff-auth-arrival">
@@ -312,10 +304,6 @@ export default function LoginPage() {
                 </button>
               );
             })}
-          </div>
-          <div className="ff-auth-footer-caption">
-            <ShieldCheck className="h-4 w-4" />
-            <span>Protected by JWT &amp; role-based access</span>
           </div>
         </footer>
       </div>
