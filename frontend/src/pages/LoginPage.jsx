@@ -1,24 +1,55 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Leaf, Lock, Mail, Eye, EyeOff, ArrowRight, Info, Truck, Snowflake, Thermometer, Warehouse } from 'lucide-react';
+import {
+  Leaf,
+  Lock,
+  Mail,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  Info,
+  AlertCircle,
+  Loader2,
+  Pause,
+  Play,
+  Radio,
+  Warehouse,
+  Truck,
+  ShieldCheck,
+  Thermometer,
+  Snowflake,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { extractErrorMessage } from '../api/client';
 import { consumeAuthNotice } from '../utils/authStorage';
 import { getDashboardPathForRole } from '../utils/routeAccess';
 import SeoHead from '../components/SeoHead';
-import FrostSnowBackdrop from '../components/FrostSnowBackdrop';
+import LoginCinematicBackdrop, { LOGIN_SCENES, useLoginMotion } from '../components/LoginCinematicBackdrop';
+import './LoginCinematic.css';
+
+const SCENE_ICONS = {
+  iot: Radio,
+  storage: Warehouse,
+  transport: Truck,
+};
 
 export default function LoginPage() {
   const { login } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
   const location = useLocation();
+  const { reduced: reducedMotion, visible: pageVisible } = useLoginMotion();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [activeScene, setActiveScene] = useState(0);
+  const [motionPaused, setMotionPaused] = useState(false);
+
+  const motionEnabled = !reducedMotion && !motionPaused && pageVisible;
 
   const searchParams = new URLSearchParams(location.search);
   const rawRedirect = searchParams.get('redirect') || '';
@@ -36,7 +67,14 @@ export default function LoginPage() {
     return '';
   });
 
-  const redirectReason = notice;
+  // Gentle auto-advance across the 3 scenes when motion is active
+  useEffect(() => {
+    if (!motionEnabled) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveScene((prev) => (prev + 1) % LOGIN_SCENES.length);
+    }, 12000);
+    return () => window.clearInterval(timer);
+  }, [motionEnabled]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -59,8 +97,7 @@ export default function LoginPage() {
         cleanPath === '/login' ||
         cleanPath === '/register';
 
-      const target = isGeneric ? roleHome : requestedPath;
-      navigate(target, { replace: true });
+      navigate(isGeneric ? roleHome : requestedPath, { replace: true });
     } catch (err) {
       setError(extractErrorMessage(err, 'Invalid email or password'));
     } finally {
@@ -68,132 +105,219 @@ export default function LoginPage() {
     }
   };
 
+  const handlePagePointerMove = (event) => {
+    if (!motionEnabled) return;
+    const page = event.currentTarget;
+    const rect = page.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    page.style.setProperty('--pointer-x', `${x.toFixed(1)}%`);
+    page.style.setProperty('--pointer-y', `${y.toFixed(1)}%`);
+  };
+
+  const handleCardPointerMove = (event) => {
+    if (!motionEnabled) return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    card.style.setProperty('--tilt-x', `${(-y * 3.2).toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${(x * 3.2).toFixed(2)}deg`);
+    card.style.setProperty('--shine-x', `${((x + 1) * 50).toFixed(1)}%`);
+    card.style.setProperty('--shine-y', `${((y + 1) * 50).toFixed(1)}%`);
+  };
+
+  const handleCardPointerLeave = (event) => {
+    const card = event.currentTarget;
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+    card.style.setProperty('--shine-x', '50%');
+    card.style.setProperty('--shine-y', '35%');
+  };
+
   return (
-    <div className="freshflow-login freshflow-login-frost flex min-h-screen items-center px-4 py-8 sm:px-8 lg:px-12">
-      <FrostSnowBackdrop />
+    <div
+      className={`ff-auth-page${motionEnabled ? '' : ' ff-auth-motion-off'}`}
+      onPointerMove={handlePagePointerMove}
+    >
       <SeoHead
         title="Login"
         description="Sign in to your FreshFlow cold-chain account to manage batches, monitor temperatures, predict spoilage risk, and coordinate food redistribution."
       />
-      <div className="freshflow-login-shell mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1fr_0.82fr] lg:gap-16">
-        <section className="freshflow-login-brand relative hidden min-h-[520px] items-center lg:flex">
-          <div className="relative z-10">
-            <Link to="/" className="inline-flex items-center gap-3 text-white">
-              <div className="freshflow-brand-mark"><Leaf className="h-9 w-9" /></div>
-              <span className="text-5xl font-extrabold tracking-tight">Fresh<span className="text-emerald-400">Flow</span></span>
-            </Link>
-            <div className="mt-5 h-1 w-16 rounded-full bg-emerald-400" />
-            <p className="mt-6 text-3xl font-light tracking-wide text-white/90">Keep it fresh, all the way</p>
-            <div className="freshflow-chain mt-24">
-              <div className="freshflow-chain-line" />
-              <div className="freshflow-chain-node"><Leaf /></div>
-              <div className="freshflow-chain-node"><Truck /></div>
-              <div className="freshflow-chain-node"><Thermometer /></div>
-              <div className="freshflow-chain-node"><Warehouse /></div>
-              <div className="freshflow-chain-node"><Snowflake /></div>
-            </div>
-          </div>
-        </section>
 
-        <div
-          className="freshflow-login-card p-7 sm:p-9"
-          onPointerMove={(event) => {
-            const card = event.currentTarget;
-            const rect = card.getBoundingClientRect();
-            const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-            const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-            card.style.setProperty('--card-rotate-x', `${(-y * 2.5).toFixed(2)}deg`);
-            card.style.setProperty('--card-rotate-y', `${(x * 2.5).toFixed(2)}deg`);
-            card.style.setProperty('--card-shine-x', `${((x + 1) * 50).toFixed(1)}%`);
-            card.style.setProperty('--card-shine-y', `${((y + 1) * 50).toFixed(1)}%`);
-          }}
-          onPointerLeave={(event) => {
-            event.currentTarget.style.setProperty('--card-rotate-x', '0deg');
-            event.currentTarget.style.setProperty('--card-rotate-y', '0deg');
-            event.currentTarget.style.setProperty('--card-shine-x', '50%');
-            event.currentTarget.style.setProperty('--card-shine-y', '50%');
-          }}
-        >
-          <Link to="/" className="mb-7 flex items-center gap-3 lg:hidden">
-            <div className="freshflow-brand-mark h-11 w-11"><Leaf className="h-6 w-6" /></div>
-            <div>
-              <div className="text-xl font-extrabold text-white">Fresh<span className="text-emerald-400">Flow</span></div>
-              <div className="text-[11px] font-medium tracking-wide text-emerald-300">Cold-Chain Management SaaS</div>
-            </div>
+      <LoginCinematicBackdrop
+        activeScene={activeScene}
+        motionEnabled={motionEnabled}
+        reducedMotion={reducedMotion}
+      />
+
+      <div className="ff-auth-shell">
+        <header className="ff-auth-header">
+          <Link to="/" className="ff-auth-brand">
+            <span className="ff-auth-logo"><Leaf className="h-6 w-6" /></span>
+            <span>Fresh<span className="ff-auth-accent">Flow</span></span>
           </Link>
 
-          <div className="mb-6 hidden text-center lg:block">
-            <Leaf className="mx-auto mb-2 h-10 w-10 text-emerald-400" />
-            <div className="text-xl font-extrabold text-white">Fresh<span className="text-emerald-400">Flow</span></div>
-            <div className="mt-1 text-[10px] uppercase tracking-[0.28em] text-white/60">Cold-Chain Management SaaS</div>
-          </div>
+          <button
+            type="button"
+            className="ff-auth-motion-toggle"
+            onClick={() => setMotionPaused((prev) => !prev)}
+            disabled={reducedMotion}
+            aria-pressed={motionPaused}
+            title={reducedMotion ? 'Reduced motion is enabled in your system preferences' : undefined}
+          >
+            {motionPaused || reducedMotion ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            <span>{reducedMotion ? 'Reduced motion' : motionPaused ? 'Resume motion' : 'Pause motion'}</span>
+          </button>
+        </header>
 
-          <h2 className="text-3xl font-bold text-white">Sign in</h2>
-          <p className="mt-1 text-sm text-white/70">Access your FreshFlow workspace</p>
-
-          {redirectReason && !error && (
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-amber-300/30 bg-amber-400/10 px-4 py-2.5 text-sm font-medium text-amber-200">
-              <Info className="h-4 w-4 shrink-0 text-amber-300" />
-              <span>{redirectReason}</span>
+        <main className="ff-auth-main">
+          <section className="ff-auth-intro">
+            <div className="ff-auth-kicker">
+              <span className="ff-auth-kicker-dot" />
+              Cold-Chain Food Safety &amp; Redistribution
             </div>
-          )}
-
-          {error && (
-            <div className="mt-4 rounded-lg border border-red-300/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">
-              {error}
+            <h1>
+              Keep it <span>fresh</span>,<br />all the way.
+            </h1>
+            <p>
+              Monitor product batches, live storage temperatures, spoilage risk predictions,
+              retailer markdowns, and NGO food donations from one secure workspace.
+            </p>
+            <div className="ff-auth-capabilities">
+              <span><Thermometer className="h-4 w-4" /> Safe Temp Ranges</span>
+              <span><Snowflake className="h-4 w-4" /> FEFO Tracking</span>
+              <span><ShieldCheck className="h-4 w-4" /> Role-Based Access</span>
             </div>
-          )}
+          </section>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
-            <div>
-              <label className="freshflow-label">Email Address</label>
-              <div className="freshflow-input-wrap relative">
-                <Mail className="absolute left-4 top-3 h-4 w-4 text-white/60" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="freshflow-input pl-10"
-                  placeholder="you@freshflow.in"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="freshflow-label">Password</label>
-              <div className="freshflow-input-wrap relative">
-                <Lock className="absolute left-4 top-3 h-4 w-4 text-white/60" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="freshflow-input pl-10 pr-11"
-                  placeholder="••••••••"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-2.5 rounded-md p-0.5 text-white/60 transition hover:text-emerald-300 focus:outline-none"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  title={showPassword ? 'Hide password' : 'Show password'}
+          <div className="ff-auth-arrival">
+            <div className="ff-auth-float">
+              <div className="ff-auth-tilt-wrap">
+                <div
+                  className="ff-auth-card"
+                  onPointerMove={handleCardPointerMove}
+                  onPointerLeave={handleCardPointerLeave}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
+                  <div className="ff-auth-card-shimmer" aria-hidden="true" />
+                  <div className="ff-auth-card-content">
+                    <div className="ff-auth-card-heading">
+                      <div className="ff-auth-card-icon"><Leaf className="h-6 w-6" /></div>
+                      <h2>Sign in</h2>
+                      <p>Access your FreshFlow workspace</p>
+                    </div>
+
+                    {notice && !error && (
+                      <div className="ff-auth-message ff-auth-message-notice" role="status">
+                        <Info className="h-4 w-4" />
+                        <span>{notice}</span>
+                      </div>
+                    )}
+
+                    {error && (
+                      <div className="ff-auth-message ff-auth-message-error" role="alert">
+                        <AlertCircle className="h-4 w-4" />
+                        <span>{error}</span>
+                      </div>
+                    )}
+
+                    <form onSubmit={handleSubmit} className="ff-auth-form">
+                      <div className="ff-auth-reveal" style={{ '--reveal-delay': '.12s' }}>
+                        <label htmlFor="ff-login-email" className="ff-auth-label">Email Address</label>
+                        <div className="ff-auth-field">
+                          <Mail className="h-4 w-4" />
+                          <input
+                            id="ff-login-email"
+                            type="email"
+                            required
+                            autoComplete="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="you@freshflow.in"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="ff-auth-reveal" style={{ '--reveal-delay': '.2s' }}>
+                        <label htmlFor="ff-login-password" className="ff-auth-label">Password</label>
+                        <div className="ff-auth-field ff-auth-password">
+                          <Lock className="h-4 w-4" />
+                          <input
+                            id="ff-login-password"
+                            type={showPassword ? 'text' : 'password'}
+                            required
+                            autoComplete="current-password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="••••••••"
+                          />
+                          <button
+                            type="button"
+                            className="ff-auth-password-toggle"
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            title={showPassword ? 'Hide password' : 'Show password'}
+                          >
+                            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                          </button>
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="ff-auth-submit ff-auth-reveal"
+                        style={{ '--reveal-delay': '.28s' }}
+                      >
+                        {submitting ? (
+                          <>
+                            <Loader2 className="h-4 w-4 ff-auth-spinner" />
+                            <span>Signing in...</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>Sign In</span>
+                            <ArrowRight className="h-4 w-4" />
+                          </>
+                        )}
+                      </button>
+                    </form>
+
+                    <p className="ff-auth-register ff-auth-reveal" style={{ '--reveal-delay': '.36s' }}>
+                      New to FreshFlow?{' '}
+                      <Link to="/register">Create an account</Link>
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
-            <button type="submit" disabled={submitting} className="freshflow-submit w-full py-3">
-              {submitting ? 'Signing in...' : 'Sign In'} <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
+          </div>
+        </main>
 
-          <p className="mt-6 text-center text-sm text-white/70">
-            New to FreshFlow?{' '}
-            <Link to="/register" className="font-semibold text-emerald-300 hover:text-emerald-200 hover:underline">
-              Create an account
-            </Link>
-          </p>
-        </div>
+        <footer className="ff-auth-footer">
+          <div className="ff-auth-scenes" role="tablist" aria-label="Login background scenes">
+            {LOGIN_SCENES.map((scene, index) => {
+              const Icon = SCENE_ICONS[scene.id] || Radio;
+              return (
+                <button
+                  key={scene.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeScene === index}
+                  className={`ff-auth-scene-button${activeScene === index ? ' is-current' : ''}`}
+                  onClick={() => setActiveScene(index)}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{scene.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="ff-auth-footer-caption">
+            <ShieldCheck className="h-4 w-4" />
+            <span>Protected by JWT &amp; role-based access</span>
+          </div>
+        </footer>
       </div>
     </div>
   );
