@@ -62,8 +62,8 @@
 .ff-auth-float { animation: ff-auth-card-float 7s 1s ease-in-out infinite; }
 .ff-auth-float:hover, .ff-auth-float:focus-within { animation-play-state: paused; }
 .ff-auth-tilt-wrap { perspective: 1200px; }
-.ff-auth-card { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.1vw, 42px); border: 1px solid rgba(163, 255, 214, 0.34); border-radius: 27px; background: rgba(4, 18, 22, 0.22); backdrop-filter: blur(4px) saturate(118%); -webkit-backdrop-filter: blur(4px) saturate(118%); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16); transition: border-color .25s ease-out; }
-.ff-auth-card:hover { border-color: rgba(163, 255, 214, 0.50); }
+.ff-auth-card { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.1vw, 42px); border: 1px solid rgba(163, 255, 214, 0.36); border-radius: 27px; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14); transition: border-color .25s ease-out; text-shadow: 0 1px 8px rgba(0, 12, 16, 0.65); }
+.ff-auth-card:hover { border-color: rgba(163, 255, 214, 0.54); }
 .ff-auth-card::before,
 .ff-auth-card-shimmer { display: none; }
 .ff-auth-card-content { position: relative; }
@@ -77,13 +77,13 @@
 .ff-auth-field { position: relative; display: flex; align-items: center; }
 .ff-auth-field > svg { position: absolute; left: 15px; color: #88b6a3; pointer-events: none; transition: color .2s; }
 .ff-auth-field input,
-.ff-auth-field select { display: block; width: 100%; min-width: 0; height: 53px; padding: 0 15px 0 45px; border-radius: 11px; border: 1px solid rgba(178, 232, 206, 0.28); background: rgba(3, 16, 19, 0.26); color: #f2fff9; font: inherit; font-size: 14px; outline: none; transition: border-color .22s, box-shadow .22s, background .22s; }
-.ff-auth-field input::placeholder { color: #b5cfc5; }
+.ff-auth-field select { display: block; width: 100%; min-width: 0; height: 53px; padding: 0 15px 0 45px; border-radius: 11px; border: 1px solid rgba(178, 232, 206, 0.42); background: transparent; color: #f2fff9; font: inherit; font-size: 14px; outline: none; transition: border-color .22s, box-shadow .22s, background .22s; }
+.ff-auth-field input::placeholder { color: #cce3da; }
 .ff-auth-field select option { background: #06211e; color: #f2fff9; }
 .ff-auth-field-plain input,
 .ff-auth-field-plain select { padding-left: 15px; }
 .ff-auth-field input:focus,
-.ff-auth-field select:focus { border-color: #78e6b6; background: rgba(4, 24, 26, 0.44); box-shadow: 0 0 0 3px #58e8a71f; }
+.ff-auth-field select:focus { border-color: #78e6b6; background: rgba(4, 24, 26, 0.28); box-shadow: 0 0 0 3px #58e8a71f; }
 .ff-auth-main-register { grid-template-columns: minmax(0, .82fr) minmax(380px, 590px); gap: clamp(28px, 5vw, 88px); padding: 18px 0 18px; min-height: 0; }
 .ff-auth-page-locked { height: 100vh; height: 100svh; overflow: hidden; }
 .ff-auth-page-locked .ff-auth-shell { height: 100svh; min-height: 0; overflow: hidden; padding-top: 22px; padding-bottom: 22px; }
@@ -147,7 +147,7 @@
   .ff-auth-main { grid-template-columns: minmax(0,1fr); padding: 34px 0 30px; gap: 22px; justify-items: center; }
   .ff-auth-intro { display: none; }
   .ff-auth-arrival { max-width: 440px; }
-  .ff-auth-card { padding: 30px 25px; border-radius: 23px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .ff-auth-card { padding: 30px 25px; border-radius: 23px; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .ff-auth-scrim { background: linear-gradient(180deg, #031819a8, #03181953 37%, #031819b3 68%, #031819db); }
   .ff-auth-brand { font-size: 22px; gap: 8px; }
   .ff-auth-logo { width: 37px; height: 37px; flex-basis: 37px; border-radius: 11px; }
