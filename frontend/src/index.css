@@ -654,79 +654,76 @@
   color: rgba(255, 255, 255, 0.64);
 }
 
-/* Primary ULTRA-TRANSPARENT macOS Glassmorphism cards (ALL main panels & dashboard cards!) */
+/* Primary DARK transparent glass cards (75% dark atmosphere, 20% glass, 5% soft glow) */
 .ff-obsidian-dark .card,
 .ff-spec-glass {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 12, 22, 0.55);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 16px;
-  color: #f4f5fa;
+  color: #f0f1f6;
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 1px 0 0 rgba(255, 255, 255, 0.08);
+    0 10px 30px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Warm-gold ultra-transparent top shortcut tiles */
+/* Restrained warm-gold hairline top shortcut tiles */
 .ff-spec-gold-tile {
-  background: rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(250, 204, 107, 0.36);
+  background: rgba(14, 14, 24, 0.58);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid rgba(250, 204, 107, 0.24);
   box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.20),
-    inset 0 1px 0 rgba(253, 230, 138, 0.26);
+    0 8px 22px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(253, 230, 138, 0.12);
 }
 .ff-spec-gold-tile:hover {
-  background: rgba(255, 244, 210, 0.075);
-  border-color: rgba(253, 230, 138, 0.72);
+  background: rgba(20, 20, 32, 0.66);
+  border-color: rgba(250, 204, 107, 0.48);
   box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 248, 220, 0.38),
-    0 0 24px rgba(250, 204, 107, 0.20);
+    0 10px 26px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(253, 230, 138, 0.20);
 }
 
 .ff-spec-gold-dashed {
-  background: rgba(253, 211, 128, 0.03);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px dashed rgba(250, 204, 107, 0.52);
-  box-shadow: inset 0 0 22px rgba(250, 204, 107, 0.05);
+  background: rgba(16, 14, 20, 0.56);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border: 1px dashed rgba(250, 204, 107, 0.34);
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.08);
 }
 .ff-spec-gold-dashed:hover {
-  background: rgba(253, 211, 128, 0.075);
-  border-color: rgba(253, 230, 138, 0.85);
-  box-shadow: 0 0 24px rgba(250, 204, 107, 0.22);
+  background: rgba(24, 20, 26, 0.64);
+  border-color: rgba(250, 204, 107, 0.62);
 }
 
-/* Ultra-transparent inner cards (no solid grey or solid purple!) */
+/* Dark transparent nested inner cards */
 .ff-spec-inner {
-  background: rgba(255, 255, 255, 0.025);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: rgba(18, 19, 30, 0.52);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .ff-spec-inner:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(26, 27, 42, 0.62);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
-/* Translucent liquid-purple glass CTA card with golden ambient glow */
+/* Rich dark-toned translucent purple CTA card with subtle warm corner orb */
 .ff-spec-cta {
   background:
-    radial-gradient(65% 85% at 88% 14%, rgba(253, 211, 128, 0.42) 0%, rgba(253, 211, 128, 0.08) 42%, transparent 76%),
-    linear-gradient(145deg, rgba(109, 94, 255, 0.48) 0%, rgba(76, 60, 232, 0.42) 55%, rgba(56, 42, 206, 0.48) 100%);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.26);
+    radial-gradient(60% 80% at 88% 14%, rgba(253, 211, 128, 0.28) 0%, rgba(253, 211, 128, 0.04) 42%, transparent 74%),
+    linear-gradient(145deg, rgba(96, 82, 245, 0.80) 0%, rgba(72, 56, 224, 0.76) 55%, rgba(52, 38, 196, 0.84) 100%);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 16px 40px rgba(79, 65, 242, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    0 12px 32px rgba(64, 50, 220, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 /* Strip opaque light Tailwind gradients inside dark glass cards */
@@ -735,13 +732,13 @@
   background-image: none;
 }
 
-/* Ultra-clear glossy transparent surfaces for tables, panels & nested containers */
+/* Dark transparent glass surfaces for tables, panels & nested containers */
 .ff-obsidian-dark .bg-white,
 .ff-obsidian-dark tbody.bg-white,
 .ff-obsidian-dark thead.bg-white {
-  background-color: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(12, 12, 22, 0.48);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
 }
 
 .ff-obsidian-dark .bg-gray-50,
@@ -752,9 +749,9 @@
 .ff-obsidian-dark .bg-forest-50\/30,
 .ff-obsidian-dark .bg-forest-50\/60,
 .ff-obsidian-dark .bg-forest-50\/70 {
-  background-color: rgba(255, 255, 255, 0.055);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(18, 19, 30, 0.50);
+  backdrop-filter: blur(12px) saturate(115%);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
 }
 
 /* Translucent tinted GLASS callouts & summary cards (Warehouses, Spoilage, Compliance, Temp, Admin) */

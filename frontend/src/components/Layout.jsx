@@ -133,93 +133,88 @@ export default function Layout() {
         darkMode ? 'ff-obsidian-shell bg-[#060608] text-white' : 'ff-pearl-shell bg-[#e8eaf4] text-gray-900'
       }`}
     >
-      {/* FULL-VIEWPORT ATMOSPHERIC BACKGROUND: Deep navy/black + obsidian-gold ribbons + purple/blue/gold light */}
+      {/* FULL-VIEWPORT DARK ATMOSPHERIC BACKGROUND: Deep black + obsidian-gold ribbons */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0 no-print">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-[1.03]"
           style={{
             backgroundImage: darkMode
-              ? "url('/images/obsidian-gold-bg.jpg'), radial-gradient(ellipse at 18% 22%, rgba(109, 40, 217, 0.55), transparent 52%), radial-gradient(ellipse at 82% 18%, rgba(245, 158, 11, 0.28), transparent 48%), linear-gradient(135deg, #050712 0%, #0b0d24 45%, #070610 100%)"
+              ? "url('/images/obsidian-gold-bg.jpg'), linear-gradient(135deg, #060609 0%, #0a0b14 55%, #050508 100%)"
               : "url('/images/obsidian-gold-bg.jpg'), linear-gradient(125deg, #f3f0ea 0%, #e7e2f8 50%, #f5efe3 100%)",
           }}
         />
-        {/* Deep navy-purple atmospheric lighting visible right THROUGH every transparent glass card */}
+        {/* Deep dark scrim preserving the obsidian atmosphere (very subtle tint only) */}
         <div
           className={`absolute inset-0 transition-colors duration-300 ${
             darkMode
-              ? 'bg-[radial-gradient(ellipse_at_18%_35%,rgba(109,94,255,0.28)_0%,transparent_52%),radial-gradient(ellipse_at_52%_55%,rgba(37,99,235,0.22)_0%,transparent_55%),radial-gradient(ellipse_at_88%_22%,rgba(245,180,70,0.22)_0%,transparent_46%),linear-gradient(180deg,rgba(6,8,20,0.28)_0%,rgba(5,6,15,0.40)_100%)]'
+              ? 'bg-[radial-gradient(ellipse_at_50%_50%,rgba(5,6,12,0.34)_0%,rgba(4,4,8,0.68)_100%)]'
               : 'bg-gradient-to-br from-[#eef0fa]/60 via-[#f7f4ec]/45 to-[#e8eaf6]/62 backdrop-blur-[1px]'
           }`}
         />
       </div>
 
-      {/* OUTER PADDING SO THE ATMOSPHERIC BACKDROP FRAMES ALL 4 EDGES */}
+      {/* OUTER PADDING SO THE DARK GOLD-RIBBON BACKDROP FRAMES ALL 4 EDGES */}
       <div className="relative z-10 flex min-h-screen md:h-full w-full items-stretch justify-center p-2 sm:p-3 lg:p-5">
-        {/* LUMINOUS GOLD-TO-INDIGO HAIRLINE RIM AROUND THE SINGLE FLOATING GLASS WINDOW */}
+        {/* SUBTLE DARK GOLD-TO-INDIGO HAIRLINE RIM AROUND THE FLOATING GLASS WINDOW */}
         <div
           className={`flex w-full max-w-[1480px] min-h-[calc(100vh-16px)] md:h-full md:min-h-0 rounded-[24px] p-[1px] transition-all duration-300 ${
             darkMode
-              ? 'bg-[linear-gradient(135deg,rgba(253,224,132,0.68)_0%,rgba(255,255,255,0.22)_20%,rgba(109,94,255,0.42)_50%,rgba(255,255,255,0.18)_74%,rgba(253,224,132,0.64)_100%)] shadow-[0_34px_100px_rgba(0,0,0,0.88),0_0_56px_rgba(99,85,255,0.18)]'
+              ? 'bg-[linear-gradient(135deg,rgba(250,204,107,0.38)_0%,rgba(255,255,255,0.12)_22%,rgba(99,85,255,0.20)_52%,rgba(255,255,255,0.10)_76%,rgba(250,204,107,0.30)_100%)] shadow-[0_32px_96px_rgba(0,0,0,0.92)]'
               : 'bg-[linear-gradient(135deg,rgba(217,179,98,0.52)_0%,rgba(255,255,255,0.90)_35%,rgba(99,85,255,0.32)_70%,rgba(217,179,98,0.44)_100%)] shadow-[0_24px_65px_rgba(32,26,90,0.18)]'
           }`}
         >
-          {/* ULTRA-TRANSPARENT FLOATING CONTAINER (no heavy dark fill, so cards blur real light pools!) */}
+          {/* DARK MACOS-STYLE FLOATING GLASS FRAME (75% dark atmosphere, 20% glass, 5% ambient glow) */}
           <div
             className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] transition-colors duration-300 ${
               darkMode
-                ? 'bg-[rgba(7,9,22,0.22)] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_1px_0_0_rgba(255,255,255,0.10)]'
+                ? 'bg-[rgba(10,10,18,0.72)] shadow-[inset_0_1px_0_rgba(255,255,255,0.10),inset_1px_0_0_rgba(255,255,255,0.05)]'
                 : 'bg-[linear-gradient(150deg,rgba(255,255,255,0.58)_0%,rgba(248,249,255,0.36)_100%)] backdrop-blur-[18px] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98)]'
             }`}
           >
-            {/* Vivid soft radial light pools INSIDE the frame — directly blurred behind every card */}
+            {/* Whisper-soft ambient glow orbs (greatly dialed back for dark obsidian tone!) */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden z-0 no-print">
               <div
-                className={`absolute -left-16 top-[8%] h-[540px] w-[520px] rounded-full blur-[95px] ${
-                  darkMode ? 'bg-[#7c3aed]/38' : 'bg-[#5446f5]/14'
+                className={`absolute -left-20 top-[14%] h-[460px] w-[420px] rounded-full blur-[120px] ${
+                  darkMode ? 'bg-[#6355ff]/13' : 'bg-[#5446f5]/14'
                 }`}
               />
               <div
-                className={`absolute left-[32%] top-[24%] h-[440px] w-[520px] rounded-full blur-[105px] ${
-                  darkMode ? 'bg-[#2563eb]/32' : 'bg-sky-200/20'
+                className={`absolute left-[36%] top-[30%] h-[380px] w-[460px] rounded-full blur-[130px] ${
+                  darkMode ? 'bg-[#2563eb]/07' : 'bg-sky-200/20'
                 }`}
               />
               <div
-                className={`absolute left-[18%] bottom-[-80px] h-[360px] w-[480px] rounded-full blur-[100px] ${
-                  darkMode ? 'bg-[#0ea5e9]/24' : 'bg-indigo-200/20'
+                className={`absolute right-[-50px] top-[-40px] h-[300px] w-[340px] rounded-full blur-[120px] ${
+                  darkMode ? 'bg-[#f59e0b]/06' : 'bg-amber-200/26'
                 }`}
               />
               <div
-                className={`absolute right-[-40px] top-[-30px] h-[380px] w-[420px] rounded-full blur-[95px] ${
-                  darkMode ? 'bg-[#f59e0b]/28' : 'bg-amber-200/26'
-                }`}
-              />
-              <div
-                className={`absolute right-[6%] bottom-[-50px] h-[360px] w-[420px] rounded-full blur-[105px] ${
-                  darkMode ? 'bg-[#6366f1]/32' : 'bg-violet-200/22'
+                className={`absolute right-[8%] bottom-[-60px] h-[320px] w-[380px] rounded-full blur-[125px] ${
+                  darkMode ? 'bg-[#5846f6]/09' : 'bg-violet-200/22'
                 }`}
               />
             </div>
 
-            {/* LEFT CURVED TRANSLUCENT PURPLE GLASS SIDEBAR (Fixed height, all icons cleanly inside!) */}
+            {/* LEFT CURVED SLIGHTLY TRANSLUCENT PURPLE SIDEBAR (restrained glow, original colors!) */}
             <aside className="hidden md:flex relative z-10 h-full w-[84px] shrink-0 flex-col items-center justify-center overflow-hidden no-print select-none">
-              {/* Custom SVG S-Curve Translucent Purple Glass Blade + Thin Warm-Gold Rim Highlight */}
+              {/* Custom SVG S-Curve Purple Glass Blade */}
               <svg
                 viewBox="0 0 84 900"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[14px_0_36px_rgba(99,85,255,0.48)]"
+                className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[8px_0_24px_rgba(79,65,242,0.26)]"
                 aria-hidden="true"
               >
                 <defs>
                   <linearGradient id="ffBladeGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#7c6cff" stopOpacity="0.62" />
-                    <stop offset="48%" stopColor="#5846f6" stopOpacity="0.52" />
-                    <stop offset="100%" stopColor="#402fd6" stopOpacity="0.58" />
+                    <stop offset="0%" stopColor="#6557ff" stopOpacity="0.84" />
+                    <stop offset="48%" stopColor="#4c3de8" stopOpacity="0.76" />
+                    <stop offset="100%" stopColor="#3729c9" stopOpacity="0.80" />
                   </linearGradient>
                   <linearGradient id="ffBladeRim" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="rgba(253,230,138,0.88)" />
-                    <stop offset="14%" stopColor="rgba(255,255,255,0.42)" />
-                    <stop offset="86%" stopColor="rgba(255,255,255,0.34)" />
-                    <stop offset="100%" stopColor="rgba(253,230,138,0.78)" />
+                    <stop offset="0%" stopColor="rgba(250,204,107,0.52)" />
+                    <stop offset="14%" stopColor="rgba(255,255,255,0.22)" />
+                    <stop offset="86%" stopColor="rgba(255,255,255,0.18)" />
+                    <stop offset="100%" stopColor="rgba(250,204,107,0.44)" />
                   </linearGradient>
                 </defs>
                 <path
@@ -230,7 +225,7 @@ export default function Layout() {
                   d="M 0 0 C 0 36, 74 44, 74 88 L 74 812 C 74 856, 0 864, 0 900"
                   fill="none"
                   stroke="url(#ffBladeRim)"
-                  strokeWidth="1.5"
+                  strokeWidth="1.25"
                 />
               </svg>
 
@@ -249,7 +244,7 @@ export default function Layout() {
                       className={({ isActive }) =>
                         `relative flex shrink-0 items-center justify-center transition-all duration-200 ${
                           isActive
-                            ? 'h-[38px] w-[38px] xl:h-11 xl:w-11 rounded-[13px] xl:rounded-[15px] bg-white text-[#4f41f2] ring-1 ring-white/80 shadow-[0_0_22px_rgba(255,255,255,0.45),0_8px_22px_rgba(0,0,0,0.28)]'
+                            ? 'h-[38px] w-[38px] xl:h-11 xl:w-11 rounded-[13px] xl:rounded-[15px] bg-white text-[#4f41f2] ring-1 ring-[#161722] shadow-[0_8px_20px_rgba(0,0,0,0.32)]'
                             : isHighlightedBadge
                             ? 'h-[32px] w-[32px] xl:h-10 xl:w-10 rounded-[11px] xl:rounded-[13px] bg-white/[0.14] text-white hover:bg-white/[0.24]'
                             : 'h-[30px] w-[30px] xl:h-9 xl:w-9 rounded-[10px] xl:rounded-[12px] text-white/88 hover:bg-white/15 hover:text-white'
