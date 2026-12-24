@@ -143,12 +143,12 @@ export default function Layout() {
               : "url('/images/obsidian-gold-bg.jpg'), linear-gradient(125deg, #f3f0ea 0%, #e7e2f8 50%, #f5efe3 100%)",
           }}
         />
-        {/* Atmosphere tint so floating glass frame pops cleanly in Dark & Light modes */}
+        {/* Subtle atmosphere tint so glowing gold ribbons stay visible right through the glass */}
         <div
           className={`absolute inset-0 transition-colors duration-300 ${
             darkMode
-              ? 'bg-[radial-gradient(ellipse_at_50%_50%,rgba(6,6,8,0.18)_0%,rgba(6,6,8,0.52)_100%)]'
-              : 'bg-gradient-to-br from-[#eef0fa]/78 via-[#f7f4ec]/70 to-[#e8eaf6]/80 backdrop-blur-[2px]'
+              ? 'bg-[radial-gradient(ellipse_at_50%_50%,rgba(6,6,8,0.06)_0%,rgba(6,6,8,0.22)_100%)]'
+              : 'bg-gradient-to-br from-[#eef0fa]/60 via-[#f7f4ec]/45 to-[#e8eaf6]/62 backdrop-blur-[1px]'
           }`}
         />
       </div>
@@ -163,21 +163,21 @@ export default function Layout() {
               : 'bg-[linear-gradient(135deg,rgba(217,179,98,0.52)_0%,rgba(255,255,255,0.90)_35%,rgba(99,85,255,0.32)_70%,rgba(217,179,98,0.44)_100%)] shadow-[0_24px_65px_rgba(32,26,90,0.18)]'
           }`}
         >
-          {/* SINGLE FLOATING PURE GLOSSY CRYSTAL-GLASS APPLICATION FRAME */}
+          {/* SINGLE FLOATING GLOSSY TRANSPARENT GLASS APPLICATION FRAME */}
           <div
-            className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] backdrop-blur-2xl backdrop-saturate-[185%] transition-colors duration-300 ${
+            className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] backdrop-blur-[16px] backdrop-saturate-[165%] transition-colors duration-300 ${
               darkMode
-                ? 'bg-[linear-gradient(155deg,rgba(255,255,255,0.09)_0%,rgba(14,15,24,0.44)_30%,rgba(9,10,16,0.58)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.34),inset_1px_0_0_rgba(255,245,220,0.18),inset_0_-1px_0_rgba(255,255,255,0.10)]'
-                : 'bg-[linear-gradient(155deg,rgba(255,255,255,0.72)_0%,rgba(248,249,255,0.48)_45%,rgba(238,240,255,0.56)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98)]'
+                ? 'bg-[linear-gradient(150deg,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0.025)_34%,rgba(8,10,18,0.18)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,245,220,0.22),inset_0_-1px_0_rgba(255,255,255,0.14)]'
+                : 'bg-[linear-gradient(150deg,rgba(255,255,255,0.54)_0%,rgba(248,249,255,0.28)_45%,rgba(238,240,255,0.34)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98)]'
             }`}
           >
-            {/* Subtle glossy top diagonal light reflection sheen */}
+            {/* Crisp glossy top diagonal light reflection sheen */}
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[38%] z-0 no-print"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[36%] z-0 no-print"
               style={{
                 background: darkMode
-                  ? 'linear-gradient(170deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 50%, transparent 100%)'
-                  : 'linear-gradient(170deg, rgba(255,255,255,0.55) 0%, transparent 100%)',
+                  ? 'linear-gradient(168deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 48%, transparent 100%)'
+                  : 'linear-gradient(168deg, rgba(255,255,255,0.58) 0%, transparent 100%)',
               }}
             />
             {/* Subtle Inner Warm-Gold & Indigo Glass Reflection Glows (matches reference screenshot!) */}
@@ -329,12 +329,12 @@ export default function Layout() {
 
             {/* RIGHT GLASS CONTENT WORKSPACE (header stays pinned, only content scrolls!) */}
             <div className="relative z-10 flex flex-1 min-w-0 min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5">
-              {/* TOP COMMAND HEADER BAR (Pure glossy crystal bar!) */}
+              {/* TOP COMMAND HEADER BAR (Glossy transparent crystal bar!) */}
               <header
-                className={`mb-4 shrink-0 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-2 sm:px-4 backdrop-blur-xl backdrop-saturate-[175%] no-print ${
+                className={`mb-4 shrink-0 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-2 sm:px-4 backdrop-blur-lg backdrop-saturate-[165%] no-print ${
                   darkMode
-                    ? 'bg-[linear-gradient(160deg,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.035)_45%,rgba(10,11,18,0.22)_100%)] border-white/[0.20] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.24)]'
-                    : 'bg-[linear-gradient(160deg,rgba(255,255,255,0.82)_0%,rgba(255,255,255,0.46)_100%)] border-white/90 shadow-[inset_0_1.5px_0_rgba(255,255,255,1),0_8px_20px_rgba(74,59,232,0.06)]'
+                    ? 'bg-[linear-gradient(158deg,rgba(255,255,255,0.11)_0%,rgba(255,255,255,0.025)_46%,rgba(10,12,20,0.12)_100%)] border-white/[0.24] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.38),0_8px_24px_rgba(0,0,0,0.20)]'
+                    : 'bg-[linear-gradient(158deg,rgba(255,255,255,0.62)_0%,rgba(255,255,255,0.28)_100%)] border-white/90 shadow-[inset_0_1.5px_0_rgba(255,255,255,1),0_8px_20px_rgba(74,59,232,0.06)]'
                 }`}
               >
                 {/* Left: Mobile Menu + Segmented Nav Pills */}
