@@ -100,26 +100,6 @@ export default function LoginPage() {
     page.style.setProperty('--pointer-y', `${y.toFixed(1)}%`);
   };
 
-  const handleCardPointerMove = (event) => {
-    if (!motionEnabled) return;
-    const card = event.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-    card.style.setProperty('--tilt-x', `${(-y * 3.2).toFixed(2)}deg`);
-    card.style.setProperty('--tilt-y', `${(x * 3.2).toFixed(2)}deg`);
-    card.style.setProperty('--shine-x', `${((x + 1) * 50).toFixed(1)}%`);
-    card.style.setProperty('--shine-y', `${((y + 1) * 50).toFixed(1)}%`);
-  };
-
-  const handleCardPointerLeave = (event) => {
-    const card = event.currentTarget;
-    card.style.setProperty('--tilt-x', '0deg');
-    card.style.setProperty('--tilt-y', '0deg');
-    card.style.setProperty('--shine-x', '50%');
-    card.style.setProperty('--shine-y', '35%');
-  };
-
   return (
     <div
       className={`ff-auth-page${motionEnabled ? '' : ' ff-auth-motion-off'}`}
@@ -162,11 +142,7 @@ export default function LoginPage() {
           <div className="ff-auth-arrival">
             <div className="ff-auth-float">
               <div className="ff-auth-tilt-wrap">
-                <div
-                  className="ff-auth-card"
-                  onPointerMove={handleCardPointerMove}
-                  onPointerLeave={handleCardPointerLeave}
-                >
+                <div className="ff-auth-card">
                   <div className="ff-auth-card-shimmer" aria-hidden="true" />
                   <div className="ff-auth-card-content">
                     <div className="ff-auth-card-heading">

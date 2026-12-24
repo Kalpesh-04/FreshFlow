@@ -62,11 +62,10 @@
 .ff-auth-float { animation: ff-auth-card-float 7s 1s ease-in-out infinite; }
 .ff-auth-float:hover, .ff-auth-float:focus-within { animation-play-state: paused; }
 .ff-auth-tilt-wrap { perspective: 1200px; }
-.ff-auth-card { --tilt-x: 0deg; --tilt-y: 0deg; --shine-x: 50%; --shine-y: 35%; position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.1vw, 42px); border: 1px solid transparent; border-radius: 27px; background: linear-gradient(145deg, rgba(10,32,30,.36), rgba(4,18,22,.46)) padding-box, conic-gradient(from var(--ff-edge-angle), #a3ffd68a, #accfc322 68deg, #3aa28740 153deg, #77eaff80 205deg, #accfc322 280deg, #a3ffd68a) border-box; backdrop-filter: blur(14px) saturate(125%); -webkit-backdrop-filter: blur(14px) saturate(125%); box-shadow: 0 36px 90px #0009, 0 0 40px #33c18c0e, inset 0 1px #fff3; transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transform-origin: center; transition: transform .25s ease-out, box-shadow .3s; animation: ff-auth-edge 10s linear infinite; }
-.ff-auth-card:hover { box-shadow: 0 36px 95px #000a, 0 0 48px #33daaa24, inset 0 1px #fff3; }
-.ff-auth-card:focus-within { transform: none; }
-.ff-auth-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(250px circle at var(--shine-x) var(--shine-y), #ccffec15, transparent 80%); }
-.ff-auth-card-shimmer { position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 34%, #e0ffee11 49%, #b5ffe50c 51%, transparent 66%); transform: translateX(-115%); animation: ff-auth-card-shimmer 10s 2s ease-in-out infinite; }
+.ff-auth-card { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 3.1vw, 42px); border: 1px solid rgba(163, 255, 214, 0.34); border-radius: 27px; background: rgba(4, 18, 22, 0.22); backdrop-filter: blur(4px) saturate(118%); -webkit-backdrop-filter: blur(4px) saturate(118%); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16); transition: border-color .25s ease-out; }
+.ff-auth-card:hover { border-color: rgba(163, 255, 214, 0.50); }
+.ff-auth-card::before,
+.ff-auth-card-shimmer { display: none; }
 .ff-auth-card-content { position: relative; }
 .ff-auth-card-heading { margin-bottom: 28px; }
 .ff-auth-card-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: #9df4ce; background: #6fe5b318; border: 1px solid #98ffd044; margin-bottom: 17px; }
@@ -78,13 +77,13 @@
 .ff-auth-field { position: relative; display: flex; align-items: center; }
 .ff-auth-field > svg { position: absolute; left: 15px; color: #88b6a3; pointer-events: none; transition: color .2s; }
 .ff-auth-field input,
-.ff-auth-field select { display: block; width: 100%; min-width: 0; height: 53px; padding: 0 15px 0 45px; border-radius: 11px; border: 1px solid #b2e8ce38; background: rgba(4, 20, 24, 0.36); color: #f2fff9; font: inherit; font-size: 14px; outline: none; transition: border-color .22s, box-shadow .22s, background .22s; }
-.ff-auth-field input::placeholder { color: #9fc0b4; }
+.ff-auth-field select { display: block; width: 100%; min-width: 0; height: 53px; padding: 0 15px 0 45px; border-radius: 11px; border: 1px solid rgba(178, 232, 206, 0.28); background: rgba(3, 16, 19, 0.26); color: #f2fff9; font: inherit; font-size: 14px; outline: none; transition: border-color .22s, box-shadow .22s, background .22s; }
+.ff-auth-field input::placeholder { color: #b5cfc5; }
 .ff-auth-field select option { background: #06211e; color: #f2fff9; }
 .ff-auth-field-plain input,
 .ff-auth-field-plain select { padding-left: 15px; }
 .ff-auth-field input:focus,
-.ff-auth-field select:focus { border-color: #78e6b6; background: rgba(6, 28, 30, 0.56); box-shadow: 0 0 0 3px #58e8a71f; }
+.ff-auth-field select:focus { border-color: #78e6b6; background: rgba(4, 24, 26, 0.44); box-shadow: 0 0 0 3px #58e8a71f; }
 .ff-auth-main-register { grid-template-columns: minmax(0, .82fr) minmax(380px, 590px); gap: clamp(28px, 5vw, 88px); padding: 18px 0 18px; min-height: 0; }
 .ff-auth-page-locked { height: 100vh; height: 100svh; overflow: hidden; }
 .ff-auth-page-locked .ff-auth-shell { height: 100svh; min-height: 0; overflow: hidden; padding-top: 22px; padding-bottom: 22px; }
@@ -92,11 +91,11 @@
 .ff-auth-page-locked .ff-auth-card { animation: none !important; transform: none !important; }
 .ff-auth-card-scroll { max-height: calc(100svh - 126px); display: flex; flex-direction: column; padding: clamp(22px, 2.5vw, 34px); }
 .ff-auth-card-scroll .ff-auth-card-content { display: flex; flex-direction: column; min-height: 0; flex: 1; }
-.ff-auth-card-body-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(135, 250, 200, 0.28) transparent; }
-.ff-auth-card-body-scroll::-webkit-scrollbar { width: 5px; }
+.ff-auth-card-body-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(163, 255, 214, 0.25) transparent; }
+.ff-auth-card-body-scroll::-webkit-scrollbar { width: 4px; }
 .ff-auth-card-body-scroll::-webkit-scrollbar-track { background: transparent; }
-.ff-auth-card-body-scroll::-webkit-scrollbar-thumb { background: rgba(135, 250, 200, 0.26); border-radius: 999px; }
-.ff-auth-card-body-scroll::-webkit-scrollbar-thumb:hover { background: rgba(135, 250, 200, 0.48); }
+.ff-auth-card-body-scroll::-webkit-scrollbar-thumb { background: rgba(163, 255, 214, 0.24); border-radius: 999px; }
+.ff-auth-card-body-scroll::-webkit-scrollbar-thumb:hover { background: rgba(163, 255, 214, 0.44); }
 @media (max-width: 980px) { .ff-auth-main-register { grid-template-columns: minmax(0, 1fr); } .ff-auth-main-register .ff-auth-intro { display: none; } }
 .ff-auth-field:focus-within > svg { color: #91f5c6; }
 .ff-auth-password input { padding-right: 49px; }
@@ -148,7 +147,7 @@
   .ff-auth-main { grid-template-columns: minmax(0,1fr); padding: 34px 0 30px; gap: 22px; justify-items: center; }
   .ff-auth-intro { display: none; }
   .ff-auth-arrival { max-width: 440px; }
-  .ff-auth-card { padding: 30px 25px; border-radius: 23px; backdrop-filter: blur(13px); }
+  .ff-auth-card { padding: 30px 25px; border-radius: 23px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
   .ff-auth-scrim { background: linear-gradient(180deg, #031819a8, #03181953 37%, #031819b3 68%, #031819db); }
   .ff-auth-brand { font-size: 22px; gap: 8px; }
   .ff-auth-logo { width: 37px; height: 37px; flex-basis: 37px; border-radius: 11px; }
