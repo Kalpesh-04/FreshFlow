@@ -619,7 +619,7 @@ export default function DashboardPage() {
           ) : (
             <div className={`divide-y ${darkMode ? 'divide-white/[0.08]' : 'divide-gray-100'}`}>
               {contactMessages.map((msg) => (
-                <div key={msg.id} className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-start">
+                <div key={msg.id} className="flex flex-col justify-between gap-3 p-4 transition hover:bg-white/[0.035] sm:flex-row sm:items-start">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-bold">{msg.subject}</span>
@@ -652,7 +652,7 @@ export default function DashboardPage() {
                     {msg.status !== 'replied' && (
                       <button
                         onClick={() => updateMsgStatus(msg.id, 'replied')}
-                        className="rounded-xl bg-[#5d4ff8] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#6b5eff]"
+                        className="rounded-xl bg-gradient-to-r from-[#6d5eff] to-[#4c3ce8] px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_16px_rgba(93,79,248,0.4)] transition hover:brightness-110"
                       >
                         Replied
                       </button>

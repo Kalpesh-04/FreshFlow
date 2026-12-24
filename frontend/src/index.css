@@ -654,89 +654,79 @@
   color: rgba(255, 255, 255, 0.64);
 }
 
-/* Primary TRANSPARENT GLASSMORPHISM cards (exact Image 1 velvety see-through glass!) */
+/* Primary ULTRA-TRANSPARENT macOS Glassmorphism cards (ALL main panels & dashboard cards!) */
 .ff-obsidian-dark .card,
 .ff-spec-glass {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.065) 0%,
-    rgba(255, 255, 255, 0.025) 100%
-  );
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 16px;
   color: #f4f5fa;
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 12px 32px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Warm-gold transparent glass shortcut tiles (no harsh plastic stripe) */
+/* Warm-gold ultra-transparent top shortcut tiles */
 .ff-spec-gold-tile {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 244, 210, 0.07) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border: 1px solid rgba(250, 204, 107, 0.34);
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(250, 204, 107, 0.36);
   box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(253, 230, 138, 0.20);
+    0 10px 26px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(253, 230, 138, 0.26);
 }
 .ff-spec-gold-tile:hover {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 244, 210, 0.12) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  border-color: rgba(253, 230, 138, 0.65);
+  background: rgba(255, 244, 210, 0.075);
+  border-color: rgba(253, 230, 138, 0.72);
   box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.30),
-    inset 0 1px 0 rgba(255, 248, 220, 0.34),
-    0 0 22px rgba(250, 204, 107, 0.16);
+    0 12px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 248, 220, 0.38),
+    0 0 24px rgba(250, 204, 107, 0.20);
 }
 
 .ff-spec-gold-dashed {
-  background: rgba(253, 211, 128, 0.045);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px dashed rgba(250, 204, 107, 0.48);
-  box-shadow: inset 0 0 24px rgba(250, 204, 107, 0.05);
+  background: rgba(253, 211, 128, 0.03);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px dashed rgba(250, 204, 107, 0.52);
+  box-shadow: inset 0 0 22px rgba(250, 204, 107, 0.05);
 }
 .ff-spec-gold-dashed:hover {
-  background: rgba(253, 211, 128, 0.085);
-  border-color: rgba(253, 230, 138, 0.80);
-  box-shadow: 0 0 22px rgba(250, 204, 107, 0.18);
+  background: rgba(253, 211, 128, 0.075);
+  border-color: rgba(253, 230, 138, 0.85);
+  box-shadow: 0 0 24px rgba(250, 204, 107, 0.22);
 }
 
-/* Soft see-through nested glass cards */
+/* Ultra-transparent inner cards (no solid grey or solid purple!) */
 .ff-spec-inner {
-  background: rgba(255, 255, 255, 0.042);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 .ff-spec-inner:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
-/* Smooth translucent purple-indigo CTA card with warm golden corner orb */
+/* Translucent liquid-purple glass CTA card with golden ambient glow */
 .ff-spec-cta {
   background:
-    radial-gradient(65% 85% at 88% 14%, rgba(253, 211, 128, 0.46) 0%, rgba(253, 211, 128, 0.10) 40%, transparent 74%),
-    linear-gradient(145deg, rgba(107, 94, 255, 0.80) 0%, rgba(79, 64, 240, 0.72) 55%, rgba(56, 42, 206, 0.78) 100%);
-  backdrop-filter: blur(20px) saturate(155%);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+    radial-gradient(65% 85% at 88% 14%, rgba(253, 211, 128, 0.42) 0%, rgba(253, 211, 128, 0.08) 42%, transparent 76%),
+    linear-gradient(145deg, rgba(109, 94, 255, 0.48) 0%, rgba(76, 60, 232, 0.42) 55%, rgba(56, 42, 206, 0.48) 100%);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   box-shadow:
-    0 16px 40px rgba(79, 65, 242, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    0 16px 40px rgba(79, 65, 242, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 /* Strip opaque light Tailwind gradients inside dark glass cards */
