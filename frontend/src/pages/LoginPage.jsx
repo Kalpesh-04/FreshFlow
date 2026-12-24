@@ -20,7 +20,6 @@ import { consumeAuthNotice } from '../utils/authStorage';
 import { getDashboardPathForRole } from '../utils/routeAccess';
 import SeoHead from '../components/SeoHead';
 import LoginCinematicBackdrop, { LOGIN_SCENES, useLoginMotion } from '../components/LoginCinematicBackdrop';
-import FreshFlowShield3D from '../components/FreshFlowShield3D';
 import './LoginCinematic.css';
 
 export default function LoginPage() {
@@ -102,8 +101,6 @@ export default function LoginPage() {
     const y = ((event.clientY - rect.top) / rect.height) * 100;
     page.style.setProperty('--pointer-x', `${x.toFixed(1)}%`);
     page.style.setProperty('--pointer-y', `${y.toFixed(1)}%`);
-    page.style.setProperty('--shield-x', `${((x - 50) * 0.24).toFixed(1)}px`);
-    page.style.setProperty('--shield-y', `${((y - 50) * 0.24).toFixed(1)}px`);
   };
 
   const handleCardPointerMove = (event) => {
@@ -162,7 +159,21 @@ export default function LoginPage() {
           </button>
         </header>
 
-        <main className="ff-auth-main ff-auth-main-shield">
+        <main className="ff-auth-main">
+          <section className="ff-auth-intro">
+            <div className="ff-auth-kicker">
+              <span className="ff-auth-kicker-dot" />
+              Cold-Chain Food Safety &amp; Redistribution
+            </div>
+            <h1>
+              Keep it <span>fresh</span>,<br />all the way.
+            </h1>
+            <p>
+              Monitor product batches, live storage temperatures, spoilage risk predictions,
+              retailer markdowns, and NGO food donations from one secure workspace.
+            </p>
+          </section>
+
           <div className="ff-auth-arrival">
             <div className="ff-auth-float">
               <div className="ff-auth-tilt-wrap">
@@ -264,23 +275,6 @@ export default function LoginPage() {
               </div>
             </div>
           </div>
-
-          <section className="ff-auth-visual">
-            <FreshFlowShield3D />
-            <div className="ff-auth-visual-copy">
-              <div className="ff-auth-kicker">
-                <span className="ff-auth-kicker-dot" />
-                Cold-Chain Food Safety &amp; Redistribution
-              </div>
-              <h1>
-                Keep it <span>fresh</span>,<br />all the way.
-              </h1>
-              <p>
-                Monitor product batches, live storage temperatures, spoilage risk predictions,
-                retailer markdowns, and NGO food donations from one secure workspace.
-              </p>
-            </div>
-          </section>
         </main>
       </div>
     </div>

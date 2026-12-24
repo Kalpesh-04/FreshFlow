@@ -91,20 +91,18 @@ export default function LoginCinematicBackdrop({ activeScene, motionEnabled, red
         </div>
       ))}
       <div className="ff-auth-scrim" />
-      <div className="ff-auth-spotlight" />
       <div className="ff-auth-grid" />
       <div className="ff-auth-aurora" />
       <div className="ff-auth-mist" />
       <div className="ff-auth-sweep" />
       <div className="ff-auth-pointer-light" />
       <div className="ff-auth-particles">
-        {Array.from({ length: 18 }, (_, i) => (
+        {Array.from({ length: 12 }, (_, i) => (
           <span key={i} style={{
-            '--x': `${5 + ((i * 17) % 90)}%`,
-            '--y': `${12 + ((i * 11) % 78)}%`,
-            '--delay': `${-i * 0.95}s`,
-            '--duration': `${8 + (i % 5) * 2}s`,
-            '--size': `${i % 3 === 0 ? 4 : i % 2 === 0 ? 3 : 2}px`,
+            '--x': `${8 + ((i * 19) % 85)}%`,
+            '--y': `${22 + ((i * 13) % 68)}%`,
+            '--delay': `${-i * 1.25}s`,
+            '--duration': `${9 + (i % 5) * 2}s`,
           }} />
         ))}
       </div>
