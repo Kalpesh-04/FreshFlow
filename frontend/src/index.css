@@ -68,6 +68,167 @@
     z-index: 0;
   }
 
+  /* Cinematic Cold-Chain Warehouse Login Backdrop */
+  .ff-cc-photo {
+    position: absolute;
+    inset: -3%;
+    width: 106%;
+    height: 106%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.72) contrast(1.06) saturate(1.1);
+    will-change: transform;
+    animation: ff-cc-kenburns 26s ease-in-out infinite alternate;
+  }
+
+  .ff-cc-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(95deg, rgba(1, 20, 32, 0.72) 0%, rgba(2, 26, 38, 0.4) 44%, rgba(1, 18, 29, 0.78) 100%),
+      linear-gradient(180deg, rgba(1, 16, 26, 0.48) 0%, transparent 32%, rgba(1, 17, 26, 0.56) 100%);
+    z-index: 1;
+  }
+
+  .ff-cc-streams {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    opacity: 0.9;
+  }
+
+  .ff-cc-pulse {
+    stroke-dasharray: 180 680;
+    stroke-linecap: round;
+    animation: ff-cc-flow 5.6s linear infinite;
+  }
+
+  .ff-cc-pulse-2 {
+    stroke-dasharray: 120 560;
+    animation-duration: 7.2s;
+    animation-delay: -2.2s;
+  }
+
+  .ff-cc-pulse-3 {
+    stroke-dasharray: 160 640;
+    animation-duration: 6.4s;
+    animation-delay: -3.5s;
+  }
+
+  .ff-cc-pulse-4 {
+    stroke-dasharray: 110 420;
+    animation-duration: 4.8s;
+    animation-delay: -1.4s;
+  }
+
+  .ff-cc-ping {
+    transform-origin: center;
+    transform-box: fill-box;
+    opacity: 0.55;
+    animation: ff-cc-beacon 2.8s ease-in-out infinite;
+  }
+
+  .ff-cc-ping-delay-1 { animation-delay: -0.7s; }
+  .ff-cc-ping-delay-2 { animation-delay: -1.5s; }
+  .ff-cc-ping-delay-3 { animation-delay: -2.1s; }
+
+  .ff-cc-mist {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+    filter: blur(44px);
+    will-change: transform, opacity;
+  }
+
+  .ff-cc-mist-dock {
+    width: 48vw;
+    height: 210px;
+    left: 38%;
+    bottom: 18%;
+    background: radial-gradient(ellipse, rgba(165, 243, 252, 0.28), rgba(16, 185, 129, 0.14) 55%, transparent 78%);
+    animation: ff-cc-steam 12s ease-in-out infinite;
+  }
+
+  .ff-cc-mist-floor {
+    left: -10%;
+    right: -10%;
+    bottom: -45px;
+    height: 200px;
+    background:
+      radial-gradient(ellipse 46% 65% at 30% 95%, rgba(34, 211, 238, 0.2), transparent 72%),
+      radial-gradient(ellipse 50% 65% at 72% 95%, rgba(16, 185, 129, 0.2), transparent 72%);
+    animation: ff-mist-glide 16s ease-in-out infinite;
+  }
+
+  .ff-cc-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 2;
+    will-change: opacity, transform;
+    animation: ff-frost-breathe 8s ease-in-out infinite;
+  }
+
+  .ff-cc-glow-truck {
+    width: 240px;
+    height: 180px;
+    right: 24%;
+    bottom: 26%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.2), transparent 70%);
+  }
+
+  .ff-cc-glow-crate {
+    width: 260px;
+    height: 200px;
+    right: 6%;
+    bottom: 6%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 70%);
+    animation-delay: -3.5s;
+  }
+
+  @keyframes ff-cc-kenburns {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.07) translate3d(-1.4%, -0.8%, 0);
+    }
+  }
+
+  @keyframes ff-cc-flow {
+    from {
+      stroke-dashoffset: 860;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes ff-cc-beacon {
+    0%, 100% {
+      transform: scale(0.9);
+      opacity: 0.45;
+    }
+    50% {
+      transform: scale(1.9);
+      opacity: 1;
+    }
+  }
+
+  @keyframes ff-cc-steam {
+    0%, 100% {
+      transform: translate3d(-4%, 6px, 0) scale(1);
+      opacity: 0.52;
+    }
+    50% {
+      transform: translate3d(5%, -14px, 0) scale(1.14);
+      opacity: 0.85;
+    }
+  }
+
   /* Blended top-left wireframe Earth globe */
   .ff-login-globe {
     position: absolute;
