@@ -152,12 +152,12 @@ export default function DashboardPage() {
   const firstName = user?.full_name?.split(' ')[0] || 'User';
 
   const cardCls = darkMode
-    ? 'rounded-2xl border border-white/[0.09] bg-[#181924]/62 backdrop-blur-lg text-white shadow-[0_10px_30px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.06)]'
-    : 'rounded-2xl border border-indigo-100/90 bg-white/75 backdrop-blur-lg text-gray-900 shadow-sm';
+    ? 'rounded-[20px] border border-white/[0.11] bg-[linear-gradient(145deg,rgba(28,30,44,0.56)_0%,rgba(18,19,30,0.46)_100%)] backdrop-blur-xl text-white shadow-[0_14px_36px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.12)]'
+    : 'rounded-[20px] border border-white/75 bg-[linear-gradient(145deg,rgba(255,255,255,0.70)_0%,rgba(244,245,255,0.56)_100%)] backdrop-blur-xl text-gray-900 shadow-[0_10px_30px_rgba(74,59,232,0.08),inset_0_1px_0_rgba(255,255,255,0.9)]';
 
   const innerCardCls = darkMode
-    ? 'rounded-xl border border-white/[0.07] bg-[#1f2030]/60 backdrop-blur-md'
-    : 'rounded-xl border border-gray-200/80 bg-[#f7f8fc]/80';
+    ? 'rounded-xl border border-white/[0.08] bg-[#1e2030]/50 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+    : 'rounded-xl border border-white/80 bg-white/60 backdrop-blur-md';
 
   const mutedText = darkMode ? 'text-white/55' : 'text-gray-500';
 
