@@ -24,7 +24,11 @@
 .ff-auth-scene.is-current { opacity: 1; }
 .ff-auth-scene-photo, .ff-auth-video { width: 100%; height: 100%; object-fit: cover; object-position: center; background-size: cover; background-position: center; }
 .ff-auth-scene-iot .ff-auth-scene-photo, .ff-auth-video { filter: brightness(.94) saturate(.94); }
-.ff-auth-scene-storage .ff-auth-scene-photo, .ff-auth-scene-transport .ff-auth-scene-photo { filter: brightness(.64) saturate(.66) contrast(1.05); transform: scale(1.045); }
+.ff-auth-scene-storage .ff-auth-scene-photo,
+.ff-auth-scene-transport .ff-auth-scene-photo,
+.ff-auth-scene-globe .ff-auth-scene-photo,
+.ff-auth-scene-produce .ff-auth-scene-photo,
+.ff-auth-scene-dock .ff-auth-scene-photo { filter: brightness(.74) saturate(.84) contrast(1.06); transform: scale(1.045); }
 .ff-auth-scene.is-current:not(.ff-auth-scene-iot) .ff-auth-scene-photo { animation: ff-auth-kenburns 21s ease-in-out infinite alternate; }
 .ff-auth-scene:not(.is-current) * { animation-play-state: paused !important; }
 .ff-auth-network { width: 100%; height: 100%; opacity: .65; }

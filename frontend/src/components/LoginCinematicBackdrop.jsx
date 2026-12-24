@@ -3,9 +3,9 @@ import React, { useEffect, useRef, useState } from 'react';
 const assets = `${import.meta.env.BASE_URL}images/`;
 
 export const LOGIN_SCENES = [
-  { id: 'iot', label: 'Connected IoT', image: `${assets}login-iot-poster.jpg`, video: `${assets}login-coldchain-bg-moving.mp4` },
-  { id: 'storage', label: 'Cold storage', image: `${assets}cold-storage.jpg` },
-  { id: 'transport', label: 'Reefer transport', image: `${assets}reefer-truck.jpg` },
+  { id: 'globe', label: 'Global Cold Chain', image: `${assets}login-globe-bg.jpg` },
+  { id: 'produce', label: 'Chilled Produce', image: `${assets}hero-produce.jpg` },
+  { id: 'dock', label: 'Smart Cold Dock', image: `${assets}login-coldchain-bg.jpg` },
 ];
 
 /** Respect reduced motion, pause when the tab is hidden, and clean up on unmount. */
