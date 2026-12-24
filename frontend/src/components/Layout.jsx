@@ -133,24 +133,21 @@ export default function Layout() {
         darkMode ? 'ff-obsidian-shell bg-[#060608] text-white' : 'ff-pearl-shell bg-[#e8eaf4] text-gray-900'
       }`}
     >
-      {/* FULL-VIEWPORT DARK ATMOSPHERIC BACKGROUND: Deep black + obsidian-gold ribbons */}
+      {/* FULL-VIEWPORT BLACK & GOLD METALLIC RIBBON BACKGROUND (no dark overlay, full brightness!) */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0 no-print">
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-[1.03]"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: darkMode
-              ? "url('/images/obsidian-gold-bg.jpg'), linear-gradient(135deg, #060609 0%, #0a0b14 55%, #050508 100%)"
+              ? "url('/images/obsidian-gold-bg.jpg')"
               : "url('/images/obsidian-gold-bg.jpg'), linear-gradient(125deg, #f3f0ea 0%, #e7e2f8 50%, #f5efe3 100%)",
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
           }}
         />
-        {/* Deep dark scrim preserving the obsidian atmosphere (very subtle tint only) */}
-        <div
-          className={`absolute inset-0 transition-colors duration-300 ${
-            darkMode
-              ? 'bg-[radial-gradient(ellipse_at_50%_50%,rgba(5,6,12,0.34)_0%,rgba(4,4,8,0.68)_100%)]'
-              : 'bg-gradient-to-br from-[#eef0fa]/60 via-[#f7f4ec]/45 to-[#e8eaf6]/62 backdrop-blur-[1px]'
-          }`}
-        />
+        {!darkMode && (
+          <div className="absolute inset-0 bg-gradient-to-br from-[#eef0fa]/60 via-[#f7f4ec]/45 to-[#e8eaf6]/62 backdrop-blur-[1px]" />
+        )}
       </div>
 
       {/* OUTER PADDING SO THE DARK GOLD-RIBBON BACKDROP FRAMES ALL 4 EDGES */}
