@@ -397,9 +397,9 @@ export default function DashboardPage() {
                   onClick={() => setPriorityFilter(f.key)}
                   className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold transition ${
                     priorityFilter === f.key
-                      ? 'bg-[#5d4ff8] text-white shadow-[0_0_12px_rgba(93,79,248,0.5)]'
+                      ? 'bg-gradient-to-r from-[#6d5eff] to-[#4c3ce8] text-white shadow-[0_0_14px_rgba(93,79,248,0.45)]'
                       : darkMode
-                      ? 'border border-white/15 bg-white/[0.06] text-white/75 hover:text-white'
+                      ? 'border border-white/15 bg-white/[0.05] text-white/75 hover:bg-white/[0.10] hover:text-white'
                       : 'border border-gray-200 bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
@@ -545,7 +545,7 @@ export default function DashboardPage() {
               <div className={`text-[10px] ${mutedText}`}>{riskMap.near_expiry.count + riskMap.high_risk.count} left</div>
               <Link
                 to="/spoilage-risk"
-                className="mt-1.5 inline-flex rounded-full bg-[#5d4ff8] px-3 py-0.5 text-[9.5px] font-bold text-white shadow-[0_0_12px_rgba(93,79,248,0.5)] transition hover:bg-[#6b5eff]"
+                className="mt-1.5 inline-flex rounded-full bg-gradient-to-r from-[#6d5eff] to-[#4c3ce8] px-3 py-0.5 text-[9.5px] font-bold text-white shadow-[0_0_14px_rgba(93,79,248,0.5)] transition hover:brightness-110"
               >
                 Check
               </Link>
@@ -587,7 +587,7 @@ export default function DashboardPage() {
               </Link>
               <Link
                 to={user?.role === 'admin' ? '/contact' : '/donations'}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#5d4ff8] px-3 py-1 text-[11px] font-bold text-white shadow-[0_0_16px_rgba(93,79,248,0.45)] transition hover:bg-[#6b5eff]"
+                className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#6d5eff] to-[#4c3ce8] px-3 py-1 text-[11px] font-bold text-white shadow-[0_0_16px_rgba(93,79,248,0.45)] transition hover:brightness-110"
               >
                 {user?.role === 'admin' ? 'Open Contact' : 'Donations'}
                 <Check className="h-3 w-3" />

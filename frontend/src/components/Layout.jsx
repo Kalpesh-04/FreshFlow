@@ -163,67 +163,63 @@ export default function Layout() {
               : 'bg-[linear-gradient(135deg,rgba(217,179,98,0.52)_0%,rgba(255,255,255,0.90)_35%,rgba(99,85,255,0.32)_70%,rgba(217,179,98,0.44)_100%)] shadow-[0_24px_65px_rgba(32,26,90,0.18)]'
           }`}
         >
-          {/* SINGLE FLOATING GLOSSY TRANSPARENT GLASS APPLICATION FRAME */}
+          {/* SINGLE FLOATING TRANSPARENT GLASSMORPHISM FRAME (subtle purple/blue/gold atmosphere) */}
           <div
-            className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] backdrop-blur-[20px] backdrop-saturate-[155%] transition-colors duration-300 ${
+            className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] backdrop-blur-[22px] backdrop-saturate-[145%] transition-colors duration-300 ${
               darkMode
-                ? 'bg-[linear-gradient(150deg,rgba(22,22,32,0.52)_0%,rgba(12,12,19,0.58)_45%,rgba(10,10,16,0.64)_100%)] shadow-[inset_0_1px_0_rgba(253,230,138,0.24),inset_1px_0_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(255,255,255,0.08)]'
+                ? 'bg-[linear-gradient(145deg,rgba(26,22,48,0.52)_0%,rgba(14,17,32,0.56)_50%,rgba(18,16,32,0.58)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),inset_1px_0_0_rgba(255,255,255,0.08)]'
                 : 'bg-[linear-gradient(150deg,rgba(255,255,255,0.68)_0%,rgba(248,249,255,0.46)_45%,rgba(238,240,255,0.52)_100%)] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98)]'
             }`}
           >
-            {/* Subtle glossy top diagonal reflection sheen */}
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[32%] z-0 no-print"
-              style={{
-                background: darkMode
-                  ? 'linear-gradient(172deg, rgba(255,255,255,0.055) 0%, transparent 100%)'
-                  : 'linear-gradient(172deg, rgba(255,255,255,0.52) 0%, transparent 100%)',
-              }}
-            />
-            {/* Subtle Inner Warm-Gold & Indigo Glass Reflection Glows (matches reference screenshot!) */}
+            {/* Ambient Purple, Blue & Golden Lighting BEHIND the transparent glass cards */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden z-0 no-print">
               <div
-                className={`absolute -left-16 top-[20%] h-[500px] w-[420px] rounded-full blur-[110px] ${
-                  darkMode ? 'bg-[#5d4ff8]/28' : 'bg-[#5446f5]/12'
+                className={`absolute -left-10 top-[14%] h-[520px] w-[480px] rounded-full blur-[110px] ${
+                  darkMode ? 'bg-[#6355ff]/34' : 'bg-[#5446f5]/12'
                 }`}
               />
               <div
-                className={`absolute left-[18%] -top-24 h-[260px] w-[420px] rounded-full blur-[95px] ${
-                  darkMode ? 'bg-amber-300/14' : 'bg-amber-200/24'
+                className={`absolute left-[34%] top-[28%] h-[420px] w-[480px] rounded-full blur-[125px] ${
+                  darkMode ? 'bg-[#3b66f5]/22' : 'bg-sky-200/18'
                 }`}
               />
               <div
-                className={`absolute right-[-60px] -top-16 h-[320px] w-[360px] rounded-full blur-[105px] ${
-                  darkMode ? 'bg-amber-300/18' : 'bg-amber-200/26'
+                className={`absolute left-[14%] -top-24 h-[280px] w-[460px] rounded-full blur-[100px] ${
+                  darkMode ? 'bg-amber-300/20' : 'bg-amber-200/24'
                 }`}
               />
               <div
-                className={`absolute bottom-[-90px] right-[18%] h-[280px] w-[340px] rounded-full blur-[110px] ${
-                  darkMode ? 'bg-[#4f41f2]/20' : 'bg-indigo-200/22'
+                className={`absolute right-[-40px] -top-12 h-[340px] w-[390px] rounded-full blur-[105px] ${
+                  darkMode ? 'bg-amber-300/22' : 'bg-amber-200/26'
+                }`}
+              />
+              <div
+                className={`absolute bottom-[-60px] right-[12%] h-[340px] w-[420px] rounded-full blur-[120px] ${
+                  darkMode ? 'bg-[#5e4cf5]/28' : 'bg-indigo-200/22'
                 }`}
               />
             </div>
 
-            {/* LEFT CURVED INDIGO-VIOLET BLADE SIDEBAR (Fixed height, all icons cleanly inside curve!) */}
+            {/* LEFT CURVED TRANSLUCENT PURPLE GLASS SIDEBAR (Fixed height, all icons cleanly inside!) */}
             <aside className="hidden md:flex relative z-10 h-full w-[84px] shrink-0 flex-col items-center justify-center overflow-hidden no-print select-none">
-              {/* Custom SVG S-Curve Blade Background + Thin Warm-Gold Rim Highlight */}
+              {/* Custom SVG S-Curve Translucent Purple Glass Blade + Thin Warm-Gold Rim Highlight */}
               <svg
                 viewBox="0 0 84 900"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[10px_0_30px_rgba(79,65,242,0.36)]"
+                className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[12px_0_34px_rgba(92,76,245,0.44)]"
                 aria-hidden="true"
               >
                 <defs>
                   <linearGradient id="ffBladeGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#6a5cff" />
-                    <stop offset="48%" stopColor="#5042f2" />
-                    <stop offset="100%" stopColor="#3b2ed4" />
+                    <stop offset="0%" stopColor="#6f60ff" stopOpacity="0.86" />
+                    <stop offset="48%" stopColor="#5243f2" stopOpacity="0.78" />
+                    <stop offset="100%" stopColor="#3c2ed6" stopOpacity="0.82" />
                   </linearGradient>
                   <linearGradient id="ffBladeRim" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="rgba(253,230,138,0.88)" />
-                    <stop offset="12%" stopColor="rgba(255,255,255,0.32)" />
-                    <stop offset="88%" stopColor="rgba(255,255,255,0.26)" />
-                    <stop offset="100%" stopColor="rgba(253,230,138,0.78)" />
+                    <stop offset="0%" stopColor="rgba(253,230,138,0.85)" />
+                    <stop offset="14%" stopColor="rgba(255,255,255,0.34)" />
+                    <stop offset="86%" stopColor="rgba(255,255,255,0.28)" />
+                    <stop offset="100%" stopColor="rgba(253,230,138,0.75)" />
                   </linearGradient>
                 </defs>
                 <path
