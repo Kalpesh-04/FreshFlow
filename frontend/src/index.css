@@ -758,6 +758,14 @@
   border-radius: 12px;
 }
 
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* ==========================================================================
    FreshFlow Animated Section Backgrounds (GPU-friendly, reduced-motion safe)
    ========================================================================== */

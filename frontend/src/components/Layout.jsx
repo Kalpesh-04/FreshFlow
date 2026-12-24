@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation, Outlet } from 'react-router-dom';
 import {
-  LayoutGrid,
   LayoutDashboard,
   Package,
   Warehouse,
@@ -157,56 +156,86 @@ export default function Layout() {
 
       {/* Main Layout Container */}
       <div className="relative z-10 flex min-h-screen w-full">
-        {/* LEFT VIBRANT INDIGO-VIOLET ICON RAIL */}
-        <aside className="hidden md:flex sticky top-0 h-screen w-[76px] shrink-0 flex-col items-center justify-between bg-gradient-to-b from-[#5d4ff8] via-[#4a3be8] to-[#3a2dc8] py-5 text-white shadow-[8px_0_40px_rgba(74,59,232,0.28)] no-print">
-          {/* Top Brand Grid Icon */}
-          <Link
-            to={getDashboardPathForRole(user?.role)}
-            title="FreshFlow Home"
-            className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur transition hover:bg-white/25 hover:scale-105"
+        {/* LEFT CURVED INDIGO-VIOLET BLADE SIDEBAR (exact reference silhouette) */}
+        <aside className="hidden md:flex sticky top-0 h-screen w-[86px] shrink-0 flex-col items-center justify-center no-print select-none relative">
+          {/* Custom SVG S-Curve Blade Background + Thin Warm Rim Highlight */}
+          <svg
+            viewBox="0 0 86 900"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[10px_0_32px_rgba(78,64,242,0.34)]"
+            aria-hidden="true"
           >
-            <LayoutGrid className="h-5 w-5" />
-          </Link>
+            <defs>
+              <linearGradient id="ffBladeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#6557ff" />
+                <stop offset="50%" stopColor="#4f41f2" />
+                <stop offset="100%" stopColor="#3c2ed4" />
+              </linearGradient>
+              <linearGradient id="ffBladeRim" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="rgba(253,230,138,0.8)" />
+                <stop offset="22%" stopColor="rgba(255,255,255,0.28)" />
+                <stop offset="78%" stopColor="rgba(255,255,255,0.22)" />
+                <stop offset="100%" stopColor="rgba(253,230,138,0.7)" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 0 0 C 0 80, 74 108, 74 195 L 74 705 C 74 792, 0 820, 0 900 Z"
+              fill="url(#ffBladeGrad)"
+            />
+            <path
+              d="M 0 0 C 0 80, 74 108, 74 195 L 74 705 C 74 792, 0 820, 0 900"
+              fill="none"
+              stroke="url(#ffBladeRim)"
+              strokeWidth="1.5"
+            />
+          </svg>
 
-          {/* Module Icons */}
-          <nav className="my-4 flex flex-1 flex-col items-center gap-2 overflow-y-auto px-2 scrollbar-none">
+          {/* Centered Vertical Icon Stack inside the Curved Blade */}
+          <nav className="relative z-10 flex w-[74px] self-start flex-col items-center gap-2 py-6 max-h-[76vh] overflow-y-auto scrollbar-none">
             {visibleRail.map((item) => {
               const Icon = item.icon;
+              const isHighlightedBadge = item.badge === 'HUB';
+              const isYellowDot = item.to === '/notifications';
+              const isTealDot = item.to === '/temperature';
               return (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   title={item.label}
                   className={({ isActive }) =>
-                    `relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-all duration-200 ${
+                    `relative flex shrink-0 items-center justify-center transition-all duration-200 ${
                       isActive
-                        ? 'bg-white text-[#4a3be8] shadow-[0_8px_22px_rgba(255,255,255,0.35)] scale-105'
-                        : 'text-white/80 hover:bg-white/15 hover:text-white'
+                        ? 'h-12 w-12 rounded-[16px] bg-white text-[#4f41f2] ring-1 ring-[#161722] shadow-[0_8px_22px_rgba(0,0,0,0.28)] scale-[1.04]'
+                        : isHighlightedBadge
+                        ? 'h-11 w-11 rounded-[14px] bg-white/[0.12] text-white hover:bg-white/[0.22]'
+                        : 'h-10 w-10 rounded-[14px] text-white/85 hover:bg-white/15 hover:text-white'
                     }`
                   }
                 >
-                  <Icon className="h-[19px] w-[19px]" />
+                  <Icon className="h-[20px] w-[20px]" strokeWidth={1.85} />
                   {item.badge && (
-                    <span className="absolute -right-1 -top-1 rounded-md bg-emerald-400 px-1 py-[1px] text-[8px] font-black text-[#0a2d20] shadow">
-                      {item.badge}
+                    <span className="absolute -right-2.5 -top-1 rounded-full bg-[#2ee56e] px-1.5 py-[1px] text-[8.5px] font-black tracking-wide text-[#052e16] shadow-[0_0_12px_rgba(46,229,110,0.75)]">
+                      PRO
                     </span>
                   )}
-                  {item.showDot && unreadCount > 0 && (
-                    <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-400 ring-2 ring-[#4a3be8]" />
+                  {isYellowDot && unreadCount > 0 && (
+                    <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#facc15] shadow-[0_0_8px_rgba(250,204,21,0.9)]" />
+                  )}
+                  {isTealDot && (
+                    <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#2dd4bf] shadow-[0_0_8px_rgba(45,212,191,0.9)]" />
                   )}
                 </NavLink>
               );
             })}
-          </nav>
 
-          {/* Logout */}
-          <button
-            onClick={handleLogout}
-            title={`Sign Out (${user?.full_name})`}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white/85 transition hover:bg-rose-500 hover:text-white"
-          >
-            <LogOut className="h-[18px] w-[18px]" />
-          </button>
+            <button
+              onClick={handleLogout}
+              title={`Sign Out (${user?.full_name})`}
+              className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-white/75 transition hover:bg-rose-500/85 hover:text-white"
+            >
+              <LogOut className="h-[19px] w-[19px]" strokeWidth={1.85} />
+            </button>
+          </nav>
         </aside>
 
         {/* Mobile Slide-Out Sidebar */}
