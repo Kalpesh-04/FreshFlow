@@ -639,34 +639,123 @@
   animation: floatSlow 14s ease-in-out infinite reverse;
 }
 
-/* Spatial Glassmorphic Panel Harmony (applies clean crisp contrast to every inner module inside Layout) */
-.ff-spatial-panel .card {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(255, 255, 255, 0.65);
-  border-radius: 22px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
-  color: #1f2937;
+/* Spatial / Obsidian Indigo Unified Theme across ALL FreshFlow inner panels */
+.ff-obsidian-dark h2,
+.ff-obsidian-dark h3,
+.ff-obsidian-dark h4 {
+  color: #f4f4f8;
 }
 
-.ff-spatial-dark > div > div > h2,
-.ff-spatial-dark > div > h2,
-.ff-spatial-dark > div > div > h3,
-.ff-spatial-dark > div > h3,
-.ff-spatial-dark > div > div > div > h2 {
+.ff-obsidian-dark > div > div > p,
+.ff-obsidian-dark > div > p,
+.ff-obsidian-dark > div > div > div > p {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ff-obsidian-dark .card {
+  background: #181922;
+  border-color: rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  color: #e6e7ef;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.ff-obsidian-dark .bg-white {
+  background-color: #181922;
+}
+
+.ff-obsidian-dark .bg-gray-50,
+.ff-obsidian-dark .bg-gray-50\/50,
+.ff-obsidian-dark .bg-forest-50,
+.ff-obsidian-dark .bg-forest-50\/50,
+.ff-obsidian-dark .bg-forest-50\/40,
+.ff-obsidian-dark .bg-forest-50\/30 {
+  background-color: #1f202c;
+}
+
+.ff-obsidian-dark .border-gray-200,
+.ff-obsidian-dark .border-gray-100,
+.ff-obsidian-dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+.ff-obsidian-dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.ff-obsidian-dark .text-gray-900,
+.ff-obsidian-dark .text-gray-800 {
+  color: #f4f4f8;
+}
+
+.ff-obsidian-dark .text-gray-700,
+.ff-obsidian-dark .text-gray-600 {
+  color: rgba(228, 229, 238, 0.78);
+}
+
+.ff-obsidian-dark .text-gray-500,
+.ff-obsidian-dark .text-gray-400 {
+  color: rgba(200, 202, 218, 0.56);
+}
+
+.ff-obsidian-dark .input-field,
+.ff-obsidian-dark select,
+.ff-obsidian-dark textarea {
+  background-color: #12131a;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f4f4f8;
+}
+
+.ff-obsidian-dark .input-field:focus {
+  border-color: #5d4ff8;
+  box-shadow: 0 0 0 2px rgba(93, 79, 248, 0.25);
+}
+
+.ff-obsidian-dark .label {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.ff-obsidian-dark .table-th {
+  color: rgba(200, 202, 218, 0.62);
+}
+
+.ff-obsidian-dark .table-td {
+  color: #e4e5ee;
+}
+
+.ff-obsidian-dark tr:hover {
+  background-color: rgba(93, 79, 248, 0.08) !important;
+}
+
+.ff-obsidian-dark .btn-primary {
+  background: linear-gradient(135deg, #5d4ff8, #4a3be8);
   color: #ffffff;
+  border-radius: 12px;
 }
 
-.ff-spatial-dark > div > div > p,
-.ff-spatial-dark > div > p,
-.ff-spatial-dark > div > div > div > p {
-  color: rgba(255, 255, 255, 0.72);
+.ff-obsidian-dark .btn-primary:hover {
+  background: linear-gradient(135deg, #6b5eff, #5446f5);
 }
 
-.ff-spatial-dark .card p,
-.ff-spatial-dark .card h2,
-.ff-spatial-dark .card h3,
-.ff-spatial-dark .card h4 {
-  color: inherit;
+.ff-obsidian-dark .btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f4f4f8;
+  border-radius: 12px;
+}
+
+.ff-obsidian-dark .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Pearl Light Mode consistency */
+.ff-obsidian-light .card {
+  border-radius: 18px;
+  border-color: #e4e7f2;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(74, 59, 232, 0.05);
+}
+
+.ff-obsidian-light .btn-primary {
+  background: linear-gradient(135deg, #5d4ff8, #4a3be8);
+  border-radius: 12px;
 }
 
 /* ==========================================================================
