@@ -164,7 +164,7 @@ export default function Layout() {
           <div
             className={`relative flex w-full md:h-full overflow-hidden rounded-[23px] transition-colors duration-300 ${
               darkMode
-                ? 'bg-[rgba(10,10,18,0.72)] shadow-[inset_0_1px_0_rgba(255,255,255,0.10),inset_1px_0_0_rgba(255,255,255,0.05)]'
+                ? 'bg-[rgba(10,10,18,0.22)] shadow-[inset_0_1px_0_rgba(255,255,255,0.10),inset_1px_0_0_rgba(255,255,255,0.05)]'
                 : 'bg-[linear-gradient(150deg,rgba(255,255,255,0.58)_0%,rgba(248,249,255,0.36)_100%)] backdrop-blur-[18px] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98)]'
             }`}
           >
