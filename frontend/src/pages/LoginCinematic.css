@@ -19,56 +19,12 @@
 .ff-auth-backdrop, .ff-auth-scene, .ff-auth-scene-photo, .ff-auth-video, .ff-auth-scrim,
 .ff-auth-grid, .ff-auth-aurora, .ff-auth-mist, .ff-auth-sweep, .ff-auth-pointer-light,
 .ff-auth-particles, .ff-auth-network { position: absolute; inset: 0; pointer-events: none; }
-.ff-auth-backdrop { z-index: -1; overflow: hidden; background: #030d0c; }
-.ff-auth-design-bg .ff-design-base {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 68% 58% at 18% 24%, rgba(16, 185, 129, 0.24) 0%, transparent 62%),
-    radial-gradient(ellipse 56% 52% at 84% 78%, rgba(6, 182, 212, 0.20) 0%, transparent 60%),
-    radial-gradient(ellipse 46% 42% at 72% 16%, rgba(13, 148, 136, 0.14) 0%, transparent 60%),
-    linear-gradient(135deg, #02080a 0%, #041715 46%, #031118 76%, #020609 100%);
-}
-.ff-design-wave {
-  position: absolute; pointer-events: none; border-radius: 9999px;
-  border: 1px solid rgba(110, 231, 183, 0.16);
-  filter: blur(0.4px);
-}
-.ff-design-wave-a {
-  width: 118vw; height: 68vh; left: -24vw; top: 46vh;
-  background: linear-gradient(125deg, rgba(16, 185, 129, 0.14) 0%, rgba(13, 148, 136, 0.04) 45%, transparent 78%);
-  transform: rotate(-11deg);
-  animation: ff-design-drift-a 19s ease-in-out infinite alternate;
-}
-.ff-design-wave-b {
-  width: 96vw; height: 54vh; right: -22vw; top: -18vh;
-  background: linear-gradient(215deg, rgba(34, 211, 238, 0.12) 0%, rgba(16, 185, 129, 0.04) 48%, transparent 80%);
-  transform: rotate(-16deg);
-  animation: ff-design-drift-b 23s ease-in-out infinite alternate;
-}
-.ff-design-wave-c {
-  width: 72vw; height: 42vh; left: 12vw; bottom: -22vh;
-  background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.16) 0%, transparent 68%);
-  border-color: rgba(165, 243, 252, 0.10);
-  animation: ff-design-drift-a 26s ease-in-out infinite alternate-reverse;
-}
-.ff-design-network { opacity: .72; }
-@keyframes ff-design-drift-a {
-  from { transform: rotate(-11deg) translate3d(-1.5%, 0, 0); }
-  to { transform: rotate(-9deg) translate3d(2%, -2.5%, 0); }
-}
-@keyframes ff-design-drift-b {
-  from { transform: rotate(-16deg) translate3d(1.5%, -1%, 0); }
-  to { transform: rotate(-13deg) translate3d(-2%, 2%, 0); }
-}
+.ff-auth-backdrop { z-index: -1; overflow: hidden; background: #031511; }
 .ff-auth-scene { opacity: 0; transition: opacity 1.6s cubic-bezier(.4,0,.2,1); overflow: hidden; }
 .ff-auth-scene.is-current { opacity: 1; }
 .ff-auth-scene-photo, .ff-auth-video { width: 100%; height: 100%; object-fit: cover; object-position: center; background-size: cover; background-position: center; }
 .ff-auth-scene-iot .ff-auth-scene-photo, .ff-auth-video { filter: brightness(.94) saturate(.94); }
-.ff-auth-scene-storage .ff-auth-scene-photo,
-.ff-auth-scene-transport .ff-auth-scene-photo,
-.ff-auth-scene-globe .ff-auth-scene-photo,
-.ff-auth-scene-produce .ff-auth-scene-photo,
-.ff-auth-scene-dock .ff-auth-scene-photo { filter: brightness(.74) saturate(.84) contrast(1.06); transform: scale(1.045); }
+.ff-auth-scene-storage .ff-auth-scene-photo, .ff-auth-scene-transport .ff-auth-scene-photo { filter: brightness(.64) saturate(.66) contrast(1.05); transform: scale(1.045); }
 .ff-auth-scene.is-current:not(.ff-auth-scene-iot) .ff-auth-scene-photo { animation: ff-auth-kenburns 21s ease-in-out infinite alternate; }
 .ff-auth-scene:not(.is-current) * { animation-play-state: paused !important; }
 .ff-auth-network { width: 100%; height: 100%; opacity: .65; }
