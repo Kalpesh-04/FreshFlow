@@ -204,11 +204,11 @@ export default function Layout() {
               />
             </div>
 
-            {/* LEFT CURVED INDIGO-VIOLET BLADE SIDEBAR (Fixed height inside glass frame — never scrolls!) */}
-            <aside className="hidden md:flex relative z-10 h-full w-[82px] shrink-0 flex-col items-center justify-center overflow-hidden no-print select-none">
+            {/* LEFT CURVED INDIGO-VIOLET BLADE SIDEBAR (Fixed height, all icons cleanly inside curve!) */}
+            <aside className="hidden md:flex relative z-10 h-full w-[84px] shrink-0 flex-col items-center justify-center overflow-hidden no-print select-none">
               {/* Custom SVG S-Curve Blade Background + Thin Warm-Gold Rim Highlight */}
               <svg
-                viewBox="0 0 82 900"
+                viewBox="0 0 84 900"
                 preserveAspectRatio="none"
                 className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[10px_0_30px_rgba(79,65,242,0.36)]"
                 aria-hidden="true"
@@ -221,25 +221,25 @@ export default function Layout() {
                   </linearGradient>
                   <linearGradient id="ffBladeRim" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="rgba(253,230,138,0.88)" />
-                    <stop offset="18%" stopColor="rgba(255,255,255,0.32)" />
-                    <stop offset="82%" stopColor="rgba(255,255,255,0.26)" />
+                    <stop offset="12%" stopColor="rgba(255,255,255,0.32)" />
+                    <stop offset="88%" stopColor="rgba(255,255,255,0.26)" />
                     <stop offset="100%" stopColor="rgba(253,230,138,0.78)" />
                   </linearGradient>
                 </defs>
                 <path
-                  d="M 0 0 C 0 74, 70 100, 70 185 L 70 715 C 70 800, 0 826, 0 900 Z"
+                  d="M 0 0 C 0 36, 74 44, 74 88 L 74 812 C 74 856, 0 864, 0 900 Z"
                   fill="url(#ffBladeGrad)"
                 />
                 <path
-                  d="M 0 0 C 0 74, 70 100, 70 185 L 70 715 C 70 800, 0 826, 0 900"
+                  d="M 0 0 C 0 36, 74 44, 74 88 L 74 812 C 74 856, 0 864, 0 900"
                   fill="none"
                   stroke="url(#ffBladeRim)"
                   strokeWidth="1.5"
                 />
               </svg>
 
-              {/* Centered Vertical Icon Stack inside the Curved Blade */}
-              <nav className="relative z-10 flex w-[76px] self-start flex-col items-center justify-center gap-1 py-4 pr-1.5">
+              {/* Centered Vertical Icon Stack strictly inside the straight 0..74px / 88..812 blade zone */}
+              <nav className="relative z-10 flex w-[74px] self-start flex-col items-center justify-center gap-[3px] xl:gap-1 py-2">
                 {visibleRail.map((item) => {
                   const Icon = item.icon;
                   const isHighlightedBadge = item.badge === 'HUB';
@@ -253,24 +253,24 @@ export default function Layout() {
                       className={({ isActive }) =>
                         `relative flex shrink-0 items-center justify-center transition-all duration-200 ${
                           isActive
-                            ? 'h-10 w-10 lg:h-11 lg:w-11 rounded-[15px] bg-white text-[#4f41f2] ring-1 ring-[#161722] shadow-[0_8px_22px_rgba(0,0,0,0.30)] scale-[1.04]'
+                            ? 'h-[38px] w-[38px] xl:h-11 xl:w-11 rounded-[13px] xl:rounded-[15px] bg-white text-[#4f41f2] ring-1 ring-[#161722] shadow-[0_8px_22px_rgba(0,0,0,0.30)]'
                             : isHighlightedBadge
-                            ? 'h-9 w-9 lg:h-10 lg:w-10 rounded-[13px] bg-white/[0.12] text-white hover:bg-white/[0.22]'
-                            : 'h-8 w-8 lg:h-9 lg:w-9 rounded-[12px] text-white/85 hover:bg-white/15 hover:text-white'
+                            ? 'h-[32px] w-[32px] xl:h-10 xl:w-10 rounded-[11px] xl:rounded-[13px] bg-white/[0.14] text-white hover:bg-white/[0.24]'
+                            : 'h-[30px] w-[30px] xl:h-9 xl:w-9 rounded-[10px] xl:rounded-[12px] text-white/88 hover:bg-white/15 hover:text-white'
                         }`
                       }
                     >
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+                      <Icon className="h-[16px] w-[16px] xl:h-[18px] xl:w-[18px]" strokeWidth={1.85} />
                       {item.badge && (
-                        <span className="absolute -right-2 -top-1 rounded-full bg-[#2ee56e] px-1.5 py-[1px] text-[8px] font-black tracking-wide text-[#052e16] shadow-[0_0_12px_rgba(46,229,110,0.75)]">
+                        <span className="absolute -right-1.5 -top-1 rounded-full bg-[#2ee56e] px-1 py-[1px] text-[7.5px] font-black tracking-wide text-[#052e16] shadow-[0_0_10px_rgba(46,229,110,0.75)]">
                           PRO
                         </span>
                       )}
                       {isYellowDot && unreadCount > 0 && (
-                        <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-[#facc15] shadow-[0_0_8px_rgba(250,204,21,0.9)]" />
+                        <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-[#facc15] shadow-[0_0_8px_rgba(250,204,21,0.9)]" />
                       )}
                       {isTealDot && (
-                        <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-[#2dd4bf] shadow-[0_0_8px_rgba(45,212,191,0.9)]" />
+                        <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-[#2dd4bf] shadow-[0_0_8px_rgba(45,212,191,0.9)]" />
                       )}
                     </NavLink>
                   );
@@ -279,9 +279,9 @@ export default function Layout() {
                 <button
                   onClick={handleLogout}
                   title={`Sign Out (${user?.full_name})`}
-                  className="mt-0.5 flex h-8 w-8 lg:h-9 lg:w-9 shrink-0 items-center justify-center rounded-[12px] text-white/75 transition hover:bg-rose-500/85 hover:text-white"
+                  className="mt-0.5 flex h-[30px] w-[30px] xl:h-9 xl:w-9 shrink-0 items-center justify-center rounded-[10px] xl:rounded-[12px] text-white/75 transition hover:bg-rose-500/85 hover:text-white"
                 >
-                  <LogOut className="h-[17px] w-[17px]" strokeWidth={1.85} />
+                  <LogOut className="h-[16px] w-[16px] xl:h-[17px] xl:w-[17px]" strokeWidth={1.85} />
                 </button>
               </nav>
             </aside>
