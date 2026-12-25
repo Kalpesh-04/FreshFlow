@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Target,
@@ -311,26 +310,6 @@ export default function AboutPage() {
             <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-900">
               <strong>Disclaimer:</strong> FreshFlow is an academic software project and does not replace official FSSAI certification, inspection or legal advice.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Project & Team Section */}
-      <section className="py-20">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-forest-100 text-forest-800">
-            <GraduationCap className="h-7 w-7" />
-          </div>
-          <h2 className="mt-4 text-3xl font-extrabold text-gray-900">Project Information</h2>
-          <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
-            <strong>FreshFlow: Cold-Chain Food Spoilage Prediction and Redistribution System</strong> is developed as an
-            <strong> MCA Software Project-II</strong> submission demonstrating full-stack architecture, secure role-based
-            APIs, relational database design, predictive logic, data visualization, and automated testing.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <Link to="/contact" className="btn-primary px-7 py-3">
-              Get in Touch
-            </Link>
           </div>
         </div>
       </section>
