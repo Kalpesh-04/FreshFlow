@@ -195,21 +195,23 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Main Benefits + Tech Stack */}
+      {/* Main Benefits */}
       <section className="bg-gray-50 py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="card p-8">
-            <h3 className="text-xl font-bold text-gray-900">Key Benefits</h3>
-            <ul className="mt-5 space-y-3">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="card p-8 sm:p-10">
+            <h3 className="text-center text-2xl font-extrabold text-gray-900">Key Benefits</h3>
+            <ul className="mt-7 grid gap-4 sm:grid-cols-2">
               {benefits.map((b) => (
-                <li key={b} className="flex items-start gap-3 text-sm text-gray-700">
+                <li
+                  key={b}
+                  className="flex items-start gap-3 rounded-xl border border-emerald-100 bg-emerald-50/40 px-4 py-3.5 text-sm text-gray-700"
+                >
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                   <span>{b}</span>
                 </li>
               ))}
             </ul>
           </div>
-
         </div>
       </section>
 
